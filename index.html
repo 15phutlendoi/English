@@ -482,6 +482,102 @@ button.daily-hotspot:focus-visible{outline:4px solid #fff;outline-offset:-5px;bo
 .v2-listen .listen-twelve .wv{width:100%;height:100%;max-width:100%;max-height:100%;aspect-ratio:auto;border-radius:16px!important;flex:none}
 .v2-listen .listen-twelve .wv img,.v2-listen .listen-twelve .wv svg{width:100%;height:100%;object-fit:contain}
 }
+/* Sticker Palace: separate swipe from drag; keep the artwork transparent. */
+body:has(.wrap.album) #bgFx{display:none}
+.album .alb-dock{background:#fff;box-shadow:0 3px 0 var(--line)}
+.album .alb-strip{scroll-snap-type:none;mask-image:none;-webkit-mask-image:none;touch-action:pan-x;padding:5px 8px 8px;gap:8px}
+.album .alb-card{touch-action:none;flex:0 0 auto;width:calc(var(--th) + 22px);min-height:0;padding:5px 3px;gap:2px;border:2px solid transparent;border-radius:16px;background:transparent;box-shadow:none;animation:none;transition:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:grab}
+.album .alb-card:active{transform:none;box-shadow:none}.album .alb-card.selected{border-color:#e45b99;background:#fff0f7}.album .alb-card.locked{opacity:.45;filter:grayscale(1)}
+.album .alb-card.lifted{opacity:.35}.album .alb-card *, .album .scene-item *,.alb-ghost *{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.stk-art{display:grid;place-items:center;flex:none}.stk-art img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}.stk-art .stk-fallback{display:none}.stk-art.failed .stk-fallback{display:block}.stk-art.failed img{display:none}
+.album .scene-item{filter:none;transition:none;touch-action:none}.album .scene-item:active{transform:translate(-50%,-50%)}.album .scene-item.moving{will-change:transform;z-index:2}.album .scene-item.drop{animation:none}
+.alb-ghost{transform:translate3d(var(--gx,-200px),var(--gy,-200px),0) translate(-50%,-50%);filter:none;will-change:transform;touch-action:none}
+.album .alb-stage.hot{box-shadow:0 0 0 3px var(--pri)}.album .alb-stage{transition:none;touch-action:none}.album .scene-svg{pointer-events:none}
+.alb-status{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:0 8px;font-size:clamp(12px,2vmin,16px);font-weight:700;min-height:34px}.alb-status #albStatus{flex:1;min-width:0}.alb-status button{min-height:34px;padding:2px 10px;font-size:14px;border-width:2px;box-shadow:none}.alb-status button:disabled{opacity:.3}.alb-page{display:flex;align-items:center;gap:6px;white-space:nowrap}.alb-card .alb-cnt{font-size:11px;right:1px;top:1px}.alb-hint{max-width:95%;white-space:normal;text-align:center}
+
+/* My Stickers: only the artwork, with a white die-cut edge following PNG alpha. */
+.album .alb-card{padding:7px 5px;gap:0}
+.album .stk-art img,.alb-ghost .stk-art img{
+  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+}
+/* Built-in vector stickers already have a white outline. No new tile background. */
+/* Full sticker silhouettes: reserve a safe gutter for the white alpha outline,
+   keep a fixed-size row, and prevent flex/grid intrinsic image sizing from cropping. */
+.album .alb-dock{flex:0 0 auto;min-width:0}
+.album .alb-strip{--th:clamp(58px,10vmin,88px);flex:0 0 auto;box-sizing:border-box;
+  height:calc(var(--th) + 36px);min-height:calc(var(--th) + 36px);
+  align-items:center;gap:8px;padding:6px 12px;overflow-x:auto;overflow-y:hidden;
+  scroll-padding-inline:12px;mask-image:none;-webkit-mask-image:none}
+.album .alb-card{box-sizing:border-box;flex:0 0 calc(var(--th) + 32px);
+  width:calc(var(--th) + 32px);height:calc(var(--th) + 24px);min-width:0;min-height:0;
+  padding:10px 14px;overflow:visible;justify-content:center;align-items:center}
+.album .alb-card>div{flex:0 0 auto;min-width:0;min-height:0;overflow:visible}
+.album .alb-card .stk-art{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:visible}
+.album .alb-card .stk-art img{box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+.album .alb-card.locked{opacity:1;filter:none;cursor:default}
+.album .alb-card.locked>div{opacity:.36;filter:grayscale(.7)}
+.album .alb-card.locked .alb-cnt{background:#e8e1ed;color:#695c75;opacity:1}
+.album .alb-card .alb-cnt{right:0;top:0;min-width:18px;padding:0 4px;line-height:18px}
+@media(max-height:520px){.album .alb-strip{--th:48px;height:calc(var(--th) + 28px);min-height:calc(var(--th) + 28px);padding-block:3px}.album .alb-stage-col{min-height:90px}}
+
+/* My Stickers: overlay tray from the left so the scene keeps full size. */
+.album .alb-stage-col{position:relative;overflow:hidden}
+.album .alb-work{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0}
+.album .alb-work .alb-stage{position:relative;z-index:1}
+.album .alb-dock{position:absolute;left:max(8px,env(safe-area-inset-left));top:8px;bottom:8px;z-index:7;width:clamp(220px,27vw,300px);max-width:min(82vw,300px);min-width:0;border-radius:26px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px;transform:translateX(calc(-100% - 18px));opacity:0;pointer-events:none;transition:transform .24s ease,opacity .22s ease,background .15s;box-shadow:0 12px 28px rgba(84,60,104,.18),0 4px 0 #ead9e5;background:rgba(255,255,255,.98);backdrop-filter:blur(4px)}
+.album .alb-dock.open{transform:translateX(0);opacity:1;pointer-events:auto}
+.album .alb-dock.armed{background:#fff3f7;outline:3px dashed var(--cut);outline-offset:-3px}
+.album .alb-dock.trash::after{border-radius:22px}
+.album .alb-dock-head{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:0 4px 0 6px;min-height:34px}
+.album .alb-dock-head strong{font-size:15px;color:#6a536f;white-space:nowrap}
+.album .alb-dock-head button{min-height:34px;padding:2px 12px;font-size:13px;border-width:2px;box-shadow:none}
+.album .alb-groups{padding:2px 2px 4px;gap:6px}
+.album .alb-groups button{min-height:34px;padding:2px 12px;font-size:14px;border-width:3px}
+.album .alb-status{padding:0 4px;font-size:13px;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+.album .alb-status #albStatus{flex:1 1 100%;font-size:13px;line-height:1.2}
+.album .alb-status #albCancel{order:2}
+.album .alb-status .alb-page{margin-left:auto;order:3}
+.album .alb-strip{--th:clamp(58px,8.5vmin,82px);height:calc(var(--th) + 34px);min-height:calc(var(--th) + 34px);padding:8px 10px 10px;gap:8px;scroll-padding-inline:10px}
+.album .alb-card{flex:0 0 calc(var(--th) + 28px);width:calc(var(--th) + 28px);height:calc(var(--th) + 22px);padding:10px 12px}
+.album .alb-tray-toggle{position:absolute;left:max(8px,env(safe-area-inset-left));top:50%;z-index:8;transform:translateY(-50%);min-width:68px;min-height:68px;padding:10px 10px 8px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(255,255,255,.96);box-shadow:0 10px 24px rgba(84,60,104,.18),0 4px 0 #ead9e5;font-weight:800;color:#6a536f;transition:left .24s ease,transform .14s ease,box-shadow .18s ease,background .18s ease}
+.album .alb-tray-toggle .i{font-size:28px;line-height:1}
+.album .alb-tray-toggle .t{font-size:12px;line-height:1.05;white-space:nowrap}
+.album .alb-tray-toggle.open{left:calc(min(82vw,300px) + 16px)}
+.album .alb-tray-toggle.armed{background:#fff0f7;box-shadow:0 0 0 3px #ffd2e7,0 10px 24px rgba(84,60,104,.18),0 4px 0 #ead9e5}
+.album .alb-tray-toggle:active{transform:translateY(-50%) scale(.97)}
+@media (max-width:900px){
+  .album .alb-dock{width:min(80vw,280px)}
+  .album .alb-tray-toggle.open{left:calc(min(80vw,280px) + 16px)}
+}
+@media (max-height:620px){
+  .album .alb-dock{top:6px;bottom:6px}
+  .album .alb-dock-head strong{font-size:14px}
+  .album .alb-strip{--th:52px;height:calc(var(--th) + 28px);min-height:calc(var(--th) + 28px);padding-block:6px}
+}
+
+/* My Stickers vertical drawer: two columns, all remaining height used for scrolling. */
+.album .alb-work{--drawer-w:min(300px,76vw);--drawer-left:8px}
+.album .alb-dock{box-sizing:border-box;left:var(--drawer-left);width:var(--drawer-w);max-width:calc(100% - 16px);min-height:0;gap:6px;backdrop-filter:none;visibility:hidden;transition:transform .24s ease,opacity .22s ease,visibility 0s linear .24s}
+.album .alb-dock.open{visibility:visible;transition:transform .24s ease,opacity .22s ease,visibility 0s}
+.album .alb-dock-head,.album .alb-groups,.album .alb-status{flex:0 0 auto}
+.album .alb-groups{display:block;overflow:visible;padding:0 4px}
+.album .alb-groups select{width:100%;min-width:0;min-height:40px;padding:5px 9px;font-size:15px;font-weight:700;border-radius:14px;background:#f9f2ff;color:var(--ink);border:2px solid var(--line)}
+.album .alb-status{flex-wrap:nowrap;align-items:center;gap:4px;min-height:36px;padding:0 4px}
+.album .alb-status #albStatus{flex:1 1 auto;font-size:12px;line-height:1.2}
+.album .alb-status .alb-page{gap:3px;margin-left:auto;font-size:13px}
+.album .alb-status button{min-height:36px;padding:2px 7px}
+.album .alb-strip{--th:clamp(58px,12vmin,105px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc(var(--th) + 28px);align-content:start;align-items:center;justify-items:center;flex:1 1 0;height:auto;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;gap:8px;padding:8px;scroll-padding:8px;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.album .alb-strip::-webkit-scrollbar{display:block;width:4px}.album .alb-strip::-webkit-scrollbar-thumb{background:#efd0e1;border-radius:9px}
+.album .alb-card{width:100%;height:100%;min-height:0;min-width:0;padding:10px 7px;overflow:visible;touch-action:pan-y;align-items:center;justify-content:center}
+.album .alb-card>div{max-width:100%;max-height:100%;aspect-ratio:1}
+.album .alb-card>div>svg{display:block;width:100%;height:100%}
+.album .alb-card .alb-cnt{right:4px;top:2px}
+.album .alb-tray-toggle.open{left:calc(var(--drawer-left) + var(--drawer-w) + 6px);visibility:hidden;pointer-events:none}
+.album .alb-tray-toggle.delete-target{background:#ffe1ed;box-shadow:0 0 0 3px #f48bb6}
+.album .alb-tray-toggle.delete-hot{background:#ff9cba}
+@media(max-height:520px){.album .alb-dock{gap:3px;padding:5px}.album .alb-dock-head{min-height:30px}.album .alb-dock-head button{min-height:30px}.album .alb-groups select{min-height:34px}.album .alb-status{min-height:30px}.album .alb-status button{min-height:30px}.album .alb-strip{--th:64px;grid-auto-rows:calc(var(--th) + 26px);gap:5px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.album .alb-dock,.album .alb-dock.open{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1068,23 +1164,38 @@ function getWStat(wId){
   if(!p.wordStats[wId])p.wordStats[wId]={seen:0,firstTry:0,assisted:0,speakPass:0,speakTries:0,needsPractice:false,maxChoices:2,lastImage:0,level:0,nextReview:0};
   return p.wordStats[wId];
 }
+// Keep every existing ID and original URL; only infer missing legacy categories.
+function stickerFileParts(stk){
+  let file=String(stk.url||'').split(/[?#]/)[0].split('/').pop()||'';
+  try{file=decodeURIComponent(file)}catch(e){}
+  file=file.replace(/\.[a-z0-9]+$/i,'');
+  const pattern=/^(.*?)[_\-\s]*(\d+)$/;
+  const m=file.match(pattern)||String(stk.name||'').match(pattern);
+  const prefix=(m&&m[1]||String(stk.batch||'').replace(/[_\-\s]+$/,'')||file||stk.name||'My Stickers').trim();
+  return {prefix,number:m?m[2]:'',key:prefix.toLowerCase().replace(/[_\-\s]+/g,' ').trim()};
+}
+function stickerGroup(stk){
+  const g=String(stk.group||'').trim();
+  if(g&&(g.toLowerCase()!=='family'||stk.groupExplicit))return g;
+  const f=stickerFileParts(stk);
+  return (f.number||stk.batch)?f.prefix:'My Stickers';
+}
 function allStickers(){
-  const fam=arr(S.customStickers).map(x=>({...x,group:x.group||'Family'}));
-  return [...BUILTIN_STICKERS,...fam];
+  return [...BUILTIN_STICKERS,...arr(S.customStickers).map(x=>({...x,group:stickerGroup(x),custom:true,plain:true}))];
 }
-function stickerUsePlain(stk){
-  const g=((stk&&stk.group)||'').trim().toLowerCase();
-  return !!(stk&&(stk.plain||g==='family'));
+function stickerUsePlain(stk){return !!(stk&&(stk.url||stk.plain))}
+function stickerImageUrl(url){
+  // Use a small, transparent Cloudinary derivative for both tray and stage.
+  return tf(url);
 }
-function renderStickerThumb(stk,size=64,plain=false){
+window.__stickerImgErr=el=>{
+  const raw=el.dataset.original;
+  if(raw&&!el.dataset.retried&&el.getAttribute('src')!==raw){el.dataset.retried='1';el.src=raw;return}
+  el.parentElement?.classList.add('failed');
+};
+function renderStickerThumb(stk,size=64,plain=false,lazy=false){
   const sz=typeof size==='number'?size+'px':size;
-  const forcePlain=plain||stickerUsePlain(stk);
-  if(stk.url){
-    if(forcePlain)return `<div style="width:${sz};height:${sz};display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 6px rgba(120,50,90,.28))"><img src="${esc(tf(stk.url))}" style="width:100%;height:100%;object-fit:contain" onerror="this.outerHTML='⭐'"></div>`;
-    return `<div style="width:${sz};height:${sz};border-radius:18px;border:4px solid #fff;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12);overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box">
-      <img src="${esc(tf(stk.url))}" style="width:90%;height:90%;object-fit:contain" onerror="this.outerHTML='⭐'">
-    </div>`;
-  }
+  if(stk.url)return `<div class="stk-art" style="width:${sz};height:${sz}"><img src="${esc(stickerImageUrl(stk.url))}" data-original="${esc(stk.url)}" alt="" draggable="false" decoding="async" ${lazy?'loading="lazy"':''} onerror="window.__stickerImgErr(this)"><span class="stk-fallback">⭐</span></div>`;
   return `<div style="width:${sz};height:${sz};display:inline-block">${makeStickerSVG(stk.bg||'#ffe5ec',stk.accent||'#ff8fab',stk.emoji||'⭐',stk.rarity==='gold'?'#ffd166':'')}</div>`;
 }
 
@@ -2272,17 +2383,23 @@ function vAlbum(){
   const myStks=p.stickers||{};
   const all=allStickers();
   const baseG=['Animal Friends','Princess','Rescue Pups','Sparkle'];
-  const extraG=[...new Set(arr(S.customStickers).map(x=>x.group||'Family'))].filter(g=>!baseG.includes(g));
+  const extraG=[...new Set(all.filter(x=>x.custom).map(x=>x.group))].filter(g=>!baseG.includes(g));
   const groups=[...baseG,...extraG];
   if(!groups.includes(S.albumTab))S.albumTab=groups[0];
 
   const scenes=allScenes();
   const sc=scenes.find(x=>x.id===S.sceneBg)||scenes[0];
   S.sceneBg=sc.id;
-  const placed=((p.scenes&&p.scenes[sc.id])||[]);
+  const placed=arr(p.scenes&&p.scenes[sc.id]);
+  const byId=new Map(all.map(s=>[s.id,s]));
   /* sticker đã có lên trước để bé khỏi phải cuộn qua các ô còn khóa */
   const curList=all.filter(s=>s.group===S.albumTab);
-  const curSorted=[...curList.filter(s=>myStks[s.id]),...curList.filter(s=>!myStks[s.id])];
+  const usable=s=>albCan(s);
+  const curSorted=[...curList.filter(usable),...curList.filter(s=>!usable(s))];
+  const pageSize=32,pages=Math.max(1,Math.ceil(curSorted.length/pageSize));
+  S.albPage=Math.max(0,Math.min(pages-1,S.albPage||0));
+  const pageList=curSorted.slice(S.albPage*pageSize,(S.albPage+1)*pageSize);
+  if(!curList.some(s=>s.id===S.albSelected&&usable(s)))S.albSelected=null;
 
   return `<div class="wrap fit album">
     <div class="alb-top">
@@ -2296,187 +2413,204 @@ function vAlbum(){
     </div>
 
     <div class="alb-stage-col">
-      <div id="sceneStage" class="scene-stage alb-stage">
-        ${sceneBgHTML(sc)}
-        ${placed.map((item,idx)=>{
-          const stk=all.find(x=>x.id===item.id);
-          if(!stk)return '';
-          return `<div class="scene-item" data-idx="${idx}" data-name="${esc(stk.name)}" style="left:${item.x}%;top:${item.y}%">
-            ${renderStickerThumb(stk,'100%')}
-          </div>`;
-        }).join('')}
-        ${placed.length?'':'<div class="alb-hint">👆 Drag a sticker up onto the picture!</div>'}
-      </div>
-    </div>
+      <div class="alb-work">
+        <div id="sceneStage" class="scene-stage alb-stage">
+          ${sceneBgHTML(sc)}
+          ${placed.map((item,idx)=>{
+            const stk=byId.get(item.id);
+            if(!stk)return '';
+            return `<div class="scene-item" data-idx="${idx}" data-name="${esc(stk.name)}" style="left:${item.x}%;top:${item.y}%">
+              ${renderStickerThumb(stk,'100%')}
+            </div>`;
+          }).join('')}
+          ${placed.length?'':'<div class="alb-hint">⭐ Open the tray, choose a sticker, then tap the picture!</div>'}
+        </div>
 
-    <div class="alb-dock" id="albDock">
-      <div class="alb-groups">
-        ${groups.map(g=>`<button class="${S.albumTab===g?'sec':''}" data-act="albtab" data-v="${esc(g)}">${esc(g)}</button>`).join('')}
-      </div>
-      <div class="alb-strip" id="albStrip">
-        ${curSorted.map(stk=>{
-          const owned=myStks[stk.id];
-          const rarityCls=owned?('stk-'+(stk.rarity||'common')):'stk-common';
-          return `<div class="pcard ${rarityCls}" data-act="tapalbstk" data-id="${esc(stk.id)}" style="opacity:${owned?1:.38};filter:${owned?'none':'grayscale(1)'}">
-            ${owned&&owned.count>1?`<span class="alb-cnt">x${owned.count}</span>`:''}
-            ${renderStickerThumb(stk,'var(--th)')}
-            <div class="alb-nm">${esc(stk.name)}</div>
-          </div>`;
-        }).join('')||'<p class="mut" style="margin:10px auto;text-align:center">No stickers here yet</p>'}
+        <button type="button" id="albTrayToggle" class="alb-tray-toggle ${S.albTrayOpen?'open':''} ${S.albSelected?'armed':''}" data-act="albtray" aria-controls="albDock" aria-expanded="${S.albTrayOpen?'true':'false'}">
+          <span class="i">${S.albTrayOpen?'✕':'⭐'}</span>
+          <span class="t">${S.albSelected?'Stick!':'Stickers'}</span>
+        </button>
+
+        <div class="alb-dock ${S.albTrayOpen?'open':''}" id="albDock" ${S.albTrayOpen?'':'inert'} aria-hidden="${!S.albTrayOpen}">
+          <div class="alb-dock-head">
+            <strong>Choose Sticker</strong>
+            <button type="button" data-act="albtrayclose">Hide</button>
+          </div>
+          <div class="alb-groups">
+            <select id="albGroupSelect" aria-label="Sticker collection">${groups.map(g=>`<option value="${esc(g)}" ${S.albumTab===g?'selected':''}>${esc(g)}</option>`).join('')}</select>
+          </div>
+          <div class="alb-status"><span id="albStatus" aria-live="polite">${S.albSelected?'👆 Tap the picture to stick!':'👆 Choose a sticker'}</span><button id="albCancel" data-act="albcancel" ${S.albSelected?'':'hidden'}>✕</button><div class="alb-page"><button data-act="albpage" data-n="-1" ${S.albPage===0?'disabled':''}>◀</button><span>${S.albPage+1}/${pages}</span><button data-act="albpage" data-n="1" ${S.albPage===pages-1?'disabled':''}>▶</button></div></div>
+          <div class="alb-strip" id="albStrip">
+            ${pageList.map(stk=>{
+              const owned=myStks[stk.id],can=usable(stk);
+              return `<button type="button" class="alb-card ${can?'':'locked'} ${S.albSelected===stk.id?'selected':''}" data-act="tapalbstk" data-id="${esc(stk.id)}" aria-pressed="${S.albSelected===stk.id}" aria-disabled="${!can}" aria-label="${esc(stk.name)}${can?'':' (locked)'}">
+                ${!can?'<span class="alb-cnt">🔒</span>':owned&&owned.count>1?`<span class="alb-cnt">x${owned.count}</span>`:''}
+                ${renderStickerThumb(stk,'var(--th)',true,true)}
+              </button>`;
+            }).join('')||'<p class="mut" style="margin:10px auto;text-align:center">No stickers here yet</p>'}
+          </div>
+        </div>
       </div>
     </div>
   </div>`;
 }
 
-/* ----- Album: lưu, đặt, xóa sticker & kéo thả ----- */
+/* Album: pointer gestures, one commit per drop. No full render while dragging. */
 function albSave(){
-  const p=curProf();
-  if(p&&S.user&&S.cur)update(ref(db,'users/'+S.user.uid+'/profiles/'+S.cur+'/scenes'),clean(p.scenes||{})).catch(()=>{});
+  const p=curProf();if(!p)return;
+  writeLocalCache({profiles:S.profiles});
+  if(S.user&&S.cur){
+    const path='users/'+S.user.uid+'/profiles/'+S.cur+'/scenes/'+S.sceneBg;
+    set(ref(db,path),clean(p.scenes[S.sceneBg]||[])).catch(()=>{S.pendingSync=true;writeLocalCache({profiles:S.profiles,pendingProfiles:true})});
+  }
 }
 function albList(){
   const p=curProf();if(!p)return null;
   if(!p.scenes)p.scenes={};
-  return p.scenes[S.sceneBg]||(p.scenes[S.sceneBg]=[]);
+  if(!Array.isArray(p.scenes[S.sceneBg]))p.scenes[S.sceneBg]=arr(p.scenes[S.sceneBg]);
+  return p.scenes[S.sceneBg];
 }
-/* dán sticker mới lên ảnh nền (không vẽ lại cả màn, giữ nguyên vị trí cuộn của dải sticker) */
+function albCan(stk){
+  if(!stk)return false;
+  const owned=curProf()?.stickers?.[stk.id];
+  // Legacy records without a count still represent an earned sticker.
+  return !!owned&&(typeof owned!=='object'||owned.count==null||Number(owned.count)>0);
+}
+function albSyncTray(){
+  const dock=document.getElementById('albDock'),btn=document.getElementById('albTrayToggle');
+  if(dock){dock.classList.toggle('open',!!S.albTrayOpen);dock.inert=!S.albTrayOpen;dock.setAttribute('aria-hidden',String(!S.albTrayOpen))}
+  if(btn){
+    btn.classList.toggle('open',!!S.albTrayOpen);
+    btn.classList.toggle('armed',!!S.albSelected);
+    btn.setAttribute('aria-expanded',String(!!S.albTrayOpen));
+    const icon=btn.querySelector('.i'),txt=btn.querySelector('.t');
+    if(icon)icon.textContent=S.albTrayOpen?'✕':'⭐';
+    if(txt)txt.textContent=S.albSelected?'Stick!':'Stickers';
+  }
+}
+function albSetTray(open){
+  S.albTrayOpen=!!open;
+  albSyncTray();
+}
+function albSelect(id){
+  const stk=allStickers().find(s=>s.id===id);
+  if(!albCan(stk)){albCancel();if(stk){const status=document.getElementById('albStatus');if(status)status.textContent='🔒 Play to win this sticker!';playGentleBoing()}return}
+  S.albSelected=id;
+  document.querySelectorAll('.alb-card').forEach(el=>{const on=el.dataset.id===id;el.classList.toggle('selected',on);el.setAttribute('aria-pressed',String(on))});
+  const status=document.getElementById('albStatus');if(status)status.textContent='👆 Tap the picture to stick!';
+  const cancel=document.getElementById('albCancel');if(cancel)cancel.hidden=false;
+  albSetTray(false);
+  playTing();speak(stkSpeakName(stk.name),.92);
+}
+function albCancel(){
+  S.albSelected=null;
+  document.querySelectorAll('.alb-card.selected').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false')});
+  const status=document.getElementById('albStatus');if(status)status.textContent='👆 Choose a sticker';
+  const cancel=document.getElementById('albCancel');if(cancel)cancel.hidden=true;
+  albSyncTray();
+}
 function albStamp(id,x,y){
   const stage=document.getElementById('sceneStage'),stk=allStickers().find(s=>s.id===id),list=albList();
-  if(!stage||!stk||!list)return;
-  list.push({id,x:Math.round(x),y:Math.round(y)});
-  const el=document.createElement('div');
-  el.className='scene-item drop';el.dataset.idx=list.length-1;el.dataset.name=stk.name;
-  el.style.left=x+'%';el.style.top=y+'%';
-  el.innerHTML=renderStickerThumb(stk,'100%');
-  stage.appendChild(el);
-  const h=stage.querySelector('.alb-hint');if(h)h.remove();
-  albSave();
+  if(!stage||!albCan(stk)||!list)return false;
+  const item={id,x:Math.round(x*10)/10,y:Math.round(y*10)/10};list.push(item);
+  const el=document.createElement('div');el.className='scene-item';el.dataset.idx=list.length-1;el.dataset.name=stk.name;
+  el.style.left=item.x+'%';el.style.top=item.y+'%';el.innerHTML=renderStickerThumb(stk,'100%',true);stage.appendChild(el);
+  stage.querySelector('.alb-hint')?.remove();albSave();return true;
 }
 function albReindex(stage,k,newIdx){
-  stage.querySelectorAll('.scene-item').forEach(el=>{
-    const i=+el.dataset.idx;
-    if(i===k)el.dataset.idx=newIdx;else if(i>k)el.dataset.idx=i-1;
-  });
+  stage.querySelectorAll('.scene-item').forEach(el=>{const i=+el.dataset.idx;if(i===k)el.dataset.idx=newIdx;else if(i>k)el.dataset.idx=i-1});
 }
-let albBound=false,albDrag=null,albMove=null;
-function albPct(stage,cx,cy){
-  const r=stage.getBoundingClientRect();
-  return {
-    inside:cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom,
-    x:Math.max(8,Math.min(92,((cx-r.left)/r.width)*100)),
-    y:Math.max(12,Math.min(88,((cy-r.top)/r.height)*100))
-  };
+function albPct(stage,cx,cy,r=stage.getBoundingClientRect()){
+  const w=stage.clientWidth||r.width,h=stage.clientHeight||r.height;
+  const left=r.left+stage.clientLeft,top=r.top+stage.clientTop;
+  const size=stage.querySelector('.scene-item')?.offsetWidth||Math.min(120,Math.max(64,Math.min(innerWidth,innerHeight)*.12));
+  const mx=Math.min(49,50*size/w),my=Math.min(49,50*size/h);
+  return {inside:cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom,x:Math.max(mx,Math.min(100-mx,(cx-left)/w*100)),y:Math.max(my,Math.min(100-my,(cy-top)/h*100))};
 }
-const albOver=(el,cx,cy)=>{if(!el)return false;const r=el.getBoundingClientRect();return cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom};
-
+let albGesture=null;
+function abortAlbGesture(){if(albGesture)albGesture.end(null,true)}
 function bindSceneDrag(){
   const stage=document.getElementById('sceneStage');if(!stage)return;
-  const dock=document.getElementById('albDock'),strip=document.getElementById('albStrip'),scenesEl=document.querySelector('.alb-scenes'),groupsEl=document.querySelector('.alb-groups');
-
-  /* giữ nguyên vị trí cuộn của 3 dải sau mỗi lần vẽ lại */
-  if(strip)strip.scrollLeft=S.albScroll||0;
-  if(groupsEl)groupsEl.scrollLeft=S.albGroupScroll||0;
-  if(scenesEl){
-    if(S.albSceneScroll==null){
-      const a=scenesEl.querySelector('button.p,button.mint,button.gold,button.sec');
-      if(a)scenesEl.scrollLeft=Math.max(0,a.offsetLeft-(scenesEl.clientWidth-a.offsetWidth)/2);
-    }else scenesEl.scrollLeft=S.albSceneScroll;
-  }
-  if(strip)strip.addEventListener('scroll',()=>{S.albScroll=strip.scrollLeft},{passive:true});
-  if(groupsEl)groupsEl.addEventListener('scroll',()=>{S.albGroupScroll=groupsEl.scrollLeft},{passive:true});
-  if(scenesEl)scenesEl.addEventListener('scroll',()=>{S.albSceneScroll=scenesEl.scrollLeft},{passive:true});
-
-  /* ① Kéo sticker từ dải dưới lên ảnh nền */
-  if(strip)strip.addEventListener('pointerdown',e=>{
-    const card=e.target.closest('.pcard');if(!card)return;
-    const p=curProf();
-    if(!(p&&p.stickers&&p.stickers[card.dataset.id]))return; // sticker còn khóa: chỉ nghe tên
-    albDrag={card,id:card.dataset.id,x0:e.clientX,y0:e.clientY,pid:e.pointerId,type:e.pointerType,ghost:null,gx:0,gy:0};
-  });
-
-  /* ② Kéo sticker đã dán để đổi chỗ, hoặc thả xuống dock để bỏ */
-  stage.addEventListener('pointerdown',e=>{
-    const item=e.target.closest('.scene-item');if(!item)return;
-    e.preventDefault();
-    const list=albList();if(!list)return;
-    const k=+item.dataset.idx;if(!list[k])return;
-    /* đưa lên trên cùng */
-    if(k!==list.length-1){list.push(list.splice(k,1)[0]);albReindex(stage,k,list.length-1)}
-    stage.appendChild(item);
-    try{item.setPointerCapture(e.pointerId)}catch(_){}
-    albMove={el:item,pid:e.pointerId,moved:false};
-    playTing();speak(stkSpeakName(item.dataset.name),.92);
-  });
-  stage.addEventListener('pointermove',e=>{
-    const m=albMove;if(!m||e.pointerId!==m.pid)return;
-    e.preventDefault();
-    m.moved=true;
-    const pt=albPct(stage,e.clientX,e.clientY);
-    m.el.style.left=pt.x+'%';m.el.style.top=pt.y+'%';
-    const list=albList(),it=list&&list[+m.el.dataset.idx];
-    if(it){it.x=Math.round(pt.x);it.y=Math.round(pt.y)}
-    const d=document.getElementById('albDock');
-    if(d){
-      d.classList.add('armed');
-      const over=albOver(d,e.clientX,e.clientY);
-      d.classList.toggle('trash',over);m.el.classList.toggle('going',over);m.over=over;
-    }
-  });
-  const endMove=e=>{
-    const m=albMove;if(!m||e.pointerId!==m.pid)return;
-    albMove=null;
-    const d=document.getElementById('albDock');
-    if(d)d.classList.remove('armed','trash');
-    if(m.over&&e.type==='pointerup'){
-      const list=albList(),k=+m.el.dataset.idx;
-      if(list&&list[k]){list.splice(k,1);m.el.remove();albReindex(stage,k,-1)}
-      albSave();return;
-    }
-    m.el.classList.remove('going');
-    if(m.moved)albSave();
+  const dock=document.getElementById('albDock'),strip=document.getElementById('albStrip');
+  const toggle=document.getElementById('albTrayToggle'),scenes=document.querySelector('.alb-scenes');
+  strip.scrollTop=S.albScroll||0;strip.addEventListener('scroll',()=>{S.albScroll=strip.scrollTop},{passive:true});
+  if(scenes){scenes.scrollLeft=S.albSceneScroll||0;scenes.addEventListener('scroll',()=>{S.albSceneScroll=scenes.scrollLeft},{passive:true})}
+  const begin=(e,source)=>{
+    if(albGesture||e.button!==0||e.isPrimary===false)return;
+    const card=source==='strip'?e.target.closest('.alb-card'):null;
+    if(source==='strip'&&!card)return;
+    if(card?.classList.contains('locked')&&S.albSelected)albCancel();
+    const item=source==='stage'?e.target.closest('.scene-item'):null;
+    const stk=card?allStickers().find(x=>x.id===card.dataset.id):null;
+    const target=source==='strip'?strip:stage;
+    const sr=stage.getBoundingClientRect(),dr=dock.getBoundingClientRect(),ir=item?.getBoundingClientRect();
+    const trashTarget=S.albTrayOpen?dock:toggle,tr=trashTarget.getBoundingClientRect();
+    const x0=e.clientX,y0=e.clientY,scroll0=strip.scrollTop;
+    const offsetX=ir?x0-(ir.left+ir.width/2):0,offsetY=ir?y0-(ir.top+ir.height/2):0;
+    let mode='tap',ghost=null,raf=0,x=x0,y=y0,hot=false,trash=false,pt=null;
+    const over=(r,a,b)=>a>=r.left&&a<=r.right&&b>=r.top&&b<=r.bottom;
+    const tick=()=>{
+      raf=0;
+      if(mode==='scroll'){if(e.pointerType==='mouse')strip.scrollTop=scroll0-(y-y0);return}
+      if(mode==='drag'){
+        ghost.style.setProperty('--gx',x+'px');ghost.style.setProperty('--gy',y+'px');
+        const next=over(sr,x,y)&&!over(dr,x,y);if(next!==hot){hot=next;stage.classList.toggle('hot',hot)}
+      }else if(mode==='move'){
+        pt=albPct(stage,x-offsetX,y-offsetY,sr);
+        const dx=(pt.x-startX)*stage.clientWidth/100,dy=(pt.y-startY)*stage.clientHeight/100;
+        item.style.transform=`translate3d(${dx}px,${dy}px,0) translate(-50%,-50%)`;
+        const next=over(tr,x,y);if(next!==trash){trash=next;trashTarget.classList.toggle(trashTarget===dock?'trash':'delete-hot',trash);item.classList.toggle('going',trash)}
+      }
+    };
+    const original=item?albList()?.[+item.dataset.idx]:null,startX=original?.x||0,startY=original?.y||0;
+    const move=ev=>{
+      if(ev.pointerId!==e.pointerId)return; x=ev.clientX;y=ev.clientY;
+      const dx=x-x0,dy=y-y0;
+      if(mode==='tap'&&Math.hypot(dx,dy)>8){
+        if(card){
+          if(dx<=0||Math.abs(dy)>=Math.abs(dx)*.85||!albCan(stk))mode='scroll';
+          else{mode='drag';ghost=document.createElement('div');ghost.className='alb-ghost';ghost.innerHTML=renderStickerThumb(stk,'100%',true);document.body.appendChild(ghost);card.classList.add('lifted')}
+        }else if(item&&original){mode='move';item.classList.add('moving');if(trashTarget===dock)dock.classList.add('armed');else{toggle.classList.add('delete-target');toggle.querySelector('.i').textContent='🗑️';toggle.querySelector('.t').textContent='Remove'}}
+        else mode='ignore';
+      }
+      if(!raf&&mode!=='tap'&&mode!=='ignore')raf=requestAnimationFrame(tick);
+      if(ev.cancelable&&!(mode==='scroll'&&e.pointerType!=='mouse'))ev.preventDefault();
+    };
+    const end=(ev,cancel=false)=>{
+      if(ev&&ev.pointerId!==e.pointerId)return;
+      if(albGesture?.end!==end)return;
+      if(ev&&!cancel){x=ev.clientX;y=ev.clientY}
+      if(raf){cancelAnimationFrame(raf);raf=0}
+      if(!cancel&&mode!=='tap'&&mode!=='ignore')tick();
+      albGesture=null;
+      for(const [type,fn] of [['pointermove',move],['pointerup',finish],['pointercancel',cancelled],['lostpointercapture',cancelled]])target.removeEventListener(type,fn);
+      try{if(target.hasPointerCapture(e.pointerId))target.releasePointerCapture(e.pointerId)}catch(_){}
+      ghost?.remove();card?.classList.remove('lifted');stage.classList.remove('hot');dock.classList.remove('armed','trash');toggle.classList.remove('delete-target','delete-hot');albSyncTray();
+      if(item){item.classList.remove('moving','going');item.style.transform=''}
+      if(card)S.albSuppress=Date.now();
+      if(cancel||!stage.isConnected)return;
+      if(card){
+        if(mode==='tap')albSelect(card.dataset.id);
+        if(mode==='drag'&&over(sr,x,y)&&!over(dr,x,y)){const p=albPct(stage,x,y,sr);if(albStamp(card.dataset.id,p.x,p.y)){albCancel();albSetTray(false);playTing();speak(stkSpeakName(stk.name),.92)}}
+      }else if(mode==='move'&&original){
+        const list=albList(),k=+item.dataset.idx;
+        if(trash){list.splice(k,1);item.remove();albReindex(stage,k,-1)}
+        else if(pt){original.x=Math.round(pt.x*10)/10;original.y=Math.round(pt.y*10)/10;item.style.left=original.x+'%';item.style.top=original.y+'%';if(k!==list.length-1){list.push(list.splice(k,1)[0]);albReindex(stage,k,list.length-1);stage.appendChild(item)}}
+        albSave();
+      }else if(mode==='tap'){
+        if(S.albSelected){const p=albPct(stage,x,y,sr);if(p.inside&&albStamp(S.albSelected,p.x,p.y)){albCancel();playTing()}}
+        else if(item){playTing();speak(stkSpeakName(item.dataset.name),.92)}
+      }
+    };
+    const finish=ev=>end(ev),cancelled=ev=>end(ev,true);
+    albGesture={end};
+    target.addEventListener('pointermove',move,{passive:false});target.addEventListener('pointerup',finish);target.addEventListener('pointercancel',cancelled);target.addEventListener('lostpointercapture',cancelled);
+    try{target.setPointerCapture(e.pointerId)}catch(_){}
+    if(e.cancelable&&(source==='stage'||e.pointerType==='mouse'))e.preventDefault();
   };
-  stage.addEventListener('pointerup',endMove);
-  stage.addEventListener('pointercancel',endMove);
-
-  if(albBound)return;
-  albBound=true;
-  window.addEventListener('pointermove',e=>{
-    const d=albDrag;if(!d||e.pointerId!==d.pid)return;
-    const dx=e.clientX-d.x0,dy=e.clientY-d.y0;
-    if(!d.ghost){
-      if(Math.hypot(dx,dy)<8)return;
-      /* cảm ứng: vuốt ngang = cuộn dải (trình duyệt tự xử lý), vuốt lên = nhấc sticker */
-      if(d.type!=='mouse'&&Math.abs(dx)>Math.abs(dy)*1.2){albDrag=null;return}
-      const stk=allStickers().find(s=>s.id===d.id);if(!stk){albDrag=null;return}
-      const g=document.createElement('div');
-      g.className='alb-ghost';g.innerHTML=renderStickerThumb(stk,'100%');
-      document.body.appendChild(g);
-      d.ghost=g;d.card.classList.add('lifted');
-      d.lift=d.type==='mouse'?0:48; // ngón tay không che sticker
-    }
-    e.preventDefault();
-    d.gx=e.clientX;d.gy=e.clientY-d.lift;
-    d.ghost.style.left=d.gx+'px';d.ghost.style.top=d.gy+'px';
-    const st=document.getElementById('sceneStage');
-    if(st)st.classList.toggle('hot',albPct(st,d.gx,d.gy).inside);
-  },{passive:false});
-  const endDrag=e=>{
-    const d=albDrag;if(!d||e.pointerId!==d.pid)return;
-    albDrag=null;
-    if(!d.ghost)return; // chỉ chạm: để sự kiện click xử lý
-    S.albSuppress=Date.now();
-    d.ghost.remove();d.card.classList.remove('lifted');
-    const st=document.getElementById('sceneStage');
-    if(st)st.classList.remove('hot');
-    if(e.type!=='pointerup'||!st)return;
-    const pt=albPct(st,d.gx,d.gy);
-    if(pt.inside){
-      const stk=allStickers().find(s=>s.id===d.id);
-      albStamp(d.id,pt.x,pt.y);playTing();if(stk)speak(stkSpeakName(stk.name),.92);
-    }
-  };
-  window.addEventListener('pointerup',endDrag);
-  window.addEventListener('pointercancel',endDrag);
+  strip.addEventListener('pointerdown',e=>begin(e,'strip'),{passive:false});stage.addEventListener('pointerdown',e=>begin(e,'stage'),{passive:false});
 }
+window.addEventListener('blur',abortAlbGesture);window.addEventListener('resize',abortAlbGesture);
 
 /* ============================================================================
    13. KHU VỰC ADMIN PHỤ HUYNH & GIAI ĐOẠN 6: DASHBOARD TIẾN ĐỘ + OFFLINE IPAD
@@ -2491,7 +2625,7 @@ const TABS=[
   ['voice','🔊 Giọng đọc & Phát âm'],
   ['words','📚 Từ vựng'],
   ['import','📥 Nhập dữ liệu'],
-  ['stickers','⭐ Sticker gia đình'],
+  ['stickers','⭐ Quản lý My Stickers'],
   ['ipad','⚙️ Offline & iPad'],
   ['acct','👤 Tài khoản']
 ];
@@ -3061,8 +3195,13 @@ function scanBox(){
 
 function tStickers(){
   const fam=arr(S.customStickers);
-  const batches={};fam.forEach(x=>{if(x.batch)(batches[x.batch]=batches[x.batch]||[]).push(x)});
-  return `${tScenes()}<datalist id="grpList">${['Animal Friends','Princess','Rescue Pups','Sparkle','Family',...new Set(fam.map(x=>x.group||'Family'))].filter((g,i,a)=>a.indexOf(g)===i).map(g=>`<option value="${esc(g)}">`).join('')}</datalist><div class="box">
+  const batches=Object.create(null);fam.forEach(x=>{if(x.batch)(batches[x.batch]=batches[x.batch]||[]).push(x)});
+  const prefixes=new Map();fam.forEach(x=>{const f=stickerFileParts(x);if(!prefixes.has(f.key))prefixes.set(f.key,{label:f.prefix,items:[]});prefixes.get(f.key).items.push(x)});
+  const prefixRows=[...prefixes.entries()].sort((a,b)=>a[1].label.localeCompare(b[1].label));
+  if(!prefixes.has(S.stkPrefix))S.stkPrefix=prefixRows[0]?.[0]||'';
+  const editSet=prefixes.get(S.stkPrefix)?.items||[],editFirst=editSet[0];
+  const currentGroups=[...new Set(editSet.map(stickerGroup))];
+  return `${tScenes()}<datalist id="grpList">${['Animal Friends','Princess','Rescue Pups','Sparkle','My Stickers',...new Set(fam.map(stickerGroup))].filter((g,i,a)=>a.indexOf(g)===i).map(g=>`<option value="${esc(g)}">`).join('')}</datalist><div class="box">
     <h2>⚡ Thêm sticker hàng loạt từ Cloudinary</h2>
     <p class="mut">Link mỗi sticker = <b>thư mục</b> + <b>tên file</b> + <b>số</b> + <b>đuôi</b>. Chỉ cần khai số bắt đầu và số kết thúc, app tự tạo từng sticker (ví dụ <b>Skye_1.png</b> đến <b>Skye_108.png</b>). Chạy lại cùng dải số sẽ không bị trùng.</p>
     <div class="row" style="gap:10px;align-items:flex-end">
@@ -3075,11 +3214,11 @@ function tStickers(){
     <div class="row" style="gap:10px;align-items:flex-end;margin-top:10px">
       <label style="flex:1;min-width:180px">Tên hiển thị (để trống = lấy theo tên file)<input id="bkn" placeholder="Skye"></label>
       <label style="width:160px">Độ hiếm<select id="bkr"><option value="common">Thường</option><option value="sparkle">Lấp lánh</option><option value="gold">Vàng hiếm</option></select></label>
-      <label style="width:170px">Nhóm trong Album<input id="bkg" list="grpList" placeholder="Family" value="Family"></label>
+      <label style="width:170px">Nhóm trong Album<input id="bkg" list="grpList" placeholder="VD: PAW Patrol (trống = theo tên file)"></label>
       <button class="p" data-act="addbulk">⚡ Thêm hàng loạt</button>
     </div>
     ${S.bulkMsg?`<p class="ok" style="margin:10px 0 0;font-weight:700">${esc(S.bulkMsg)}</p>`:''}
-    <p class="mut" style="font-size:14px;margin:8px 0 0">Sticker thêm hàng loạt <b>chưa mở khóa sẵn</b>: bé sẽ nhận được khi chơi (bong bóng, hộp quà, trả lời đúng).</p>
+    <p class="mut" style="font-size:14px;margin:8px 0 0">Sticker upload dùng được ngay trong Album; bé vẫn có thể nhận sticker như phần thưởng khi chơi. Nếu bỏ trống nhóm, hệ thống lấy tên trước phần số.</p>
     ${Object.keys(batches).length?`<div class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${Object.keys(batches).map(k=>`<div class="pcard" style="padding:12px;align-items:flex-start;text-align:left">
       <div class="row" style="gap:6px;flex-wrap:nowrap;overflow:hidden">${batches[k].slice(0,5).map(x=>renderStickerThumb(x,44)).join('')}</div>
       <div style="font-weight:700;margin-top:6px">${esc(k)} · ${batches[k].length} sticker</div>
@@ -3087,12 +3226,17 @@ function tStickers(){
     </div>`).join('')}</div>`:''}
   </div>
   <div class="box">
-    <h2>Bộ Sticker gốc (24 mẫu Vector SVG) & Sticker riêng của gia đình</h2>
+    <h2>✏️ Chỉnh sửa sticker đã upload theo tên trước phần số</h2>
+    <p class="mut">Ví dụ skye_1.png, Skye_2.png → cùng bộ Skye. Đổi tên hiển thị, chủ đề hoặc độ hiếm cho cả bộ, giữ nguyên ID, ảnh và sticker đã dán.</p>
+    ${editFirst?`<div class="row" style="align-items:flex-end"><label style="flex:1;min-width:180px">Bộ sticker<select id="stPrefix">${prefixRows.map(([k,v])=>`<option value="${esc(k)}" ${k===S.stkPrefix?'selected':''}>${esc(v.label)} (${v.items.length})</option>`).join('')}</select></label><label style="flex:1;min-width:160px">Chủ đề mới<input id="stNewGroup" list="grpList" value="${esc(currentGroups.length===1?currentGroups[0]:'')}" placeholder="VD: PAW Patrol"></label><label style="flex:1;min-width:160px">Tên hiển thị mới (tùy chọn)<input id="stNewName" placeholder="VD: Skye"></label><label style="width:150px">Độ hiếm<select id="stNewRarity"><option value="">Giữ nguyên</option><option value="common">Thường</option><option value="sparkle">Lấp lánh</option><option value="gold">Vàng hiếm</option></select></label><button class="p" data-act="editstkprefix">Lưu cả bộ</button></div><div class="row" style="margin-top:12px">${editSet.slice(0,6).map(x=>renderStickerThumb(x,56,true,true)).join('')}<span class="mut">${editSet.length} sticker · ${esc(currentGroups.join(', '))}</span></div>`:'<p class="mut">Chưa có sticker upload.</p>'}
+    ${S.stkEditMsg?`<p class="ok" role="status">${esc(S.stkEditMsg)}</p>`:''}
+  </div><div class="box">
+    <h2>Bộ Sticker gốc (24 mẫu Vector SVG) & My Stickers</h2>
     <p class="mut">Bạn có thể dán link ảnh từ Cloudinary (ảnh nhân vật bé thích hoặc ảnh gia đình) để thêm từng sticker vào bộ sưu tập phần thưởng của bé:</p>
     <div class="row">
       <input id="csn" placeholder="Tên sticker tiếng Anh (VD: Super Bup)" style="flex:1;min-width:180px">
       <input id="csu" placeholder="Link ảnh Cloudinary hoặc tên file ngắn" style="flex:2;min-width:220px">
-      <input id="csg" list="grpList" placeholder="Nhóm (VD: Family)" style="width:150px">
+      <input id="csg" list="grpList" placeholder="Chủ đề (VD: PAW Patrol)" style="width:150px">
       <select id="csr" style="width:140px">
         <option value="sparkle">Lấp lánh</option>
         <option value="gold">Vàng hiếm</option>
@@ -3104,7 +3248,7 @@ function tStickers(){
       ${fam.map((s,i)=>s.batch?'':`<div class="pcard stk-${s.rarity||'sparkle'}" style="padding:10px">
         ${renderStickerThumb(s,64)}
         <div style="font-size:15px">${esc(s.name)}</div>
-        <button data-act="delcstk" data-i="${i}" style="min-height:34px;padding:4px 10px;font-size:13px">Xóa</button>
+        <button data-act="editcstk" data-i="${i}" style="min-height:34px;padding:4px 10px;font-size:13px">Sửa</button><button data-act="delcstk" data-i="${i}" style="min-height:34px;padding:4px 10px;font-size:13px">Xóa</button>
       </div>`).join('')}
     </div>
   </div>`;
@@ -3321,6 +3465,7 @@ function render(){
     boot:()=>'<div class="wrap" style="text-align:center;margin-top:30vh"><div class="big">🐾</div></div>',
     login:vLogin,pick:vPick,home:vHome,topics:vTopics,play:vPlay,summary:vSummary,album:vAlbum,admin:vAdmin
   };
+  abortAlbGesture();
   if(S.view!=='summary')clearBubbles();
   app.innerHTML=(V[S.view]||vHome)();
   if(S.view==='album')bindSceneDrag();
@@ -3402,6 +3547,15 @@ async function go(v){
   if((v==='admin'||v==='home'||v==='topics')&&S.words===null){await loadWords();render()}
 }
 
+async function saveStickerEdit(next,msg,group){
+  if(!S.user||S.stkSaving)return;S.stkSaving=true;
+  try{
+    await set(ref(db,'users/'+S.user.uid+'/customStickers'),clean(next));
+    S.customStickers=next;writeLocalCache({customStickers:next});S.stkEditMsg=msg;
+    if(group){S.albumTab=group;S.albScroll=0;S.albPage=0;S.albSelected=null}
+  }catch(e){S.stkEditMsg='⚠️ Không lưu được. Dữ liệu cũ vẫn được giữ nguyên. '+(e.message||'')}
+  finally{S.stkSaving=false;if(S.view==='admin'&&S.tab==='stickers')render()}
+}
 /* ---------- Xử lý sự kiện & Hành động ---------- */
 const act={
   async login(){
@@ -3552,9 +3706,13 @@ const act={
   },
   saystk(d,el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');playTing();speak(stkSpeakName(d.n),.92)},
   replaymode(){if(S.sess){if(S.sess.mode==='sequence')startSequence(S.sess.topicId,S.sess.size);else startSession(S.sess.mode,S.sess.topicId)}},
-  goalbum(){playTing();speak('My stickers!',.92);go('album')},
-  albtab(d){S.albumTab=d.v;S.albScroll=0;playTing();render()},
-  scenebg(d){S.sceneBg=d.v;playTing();render()},
+  goalbum(){S.albSelected=null;S.albTrayOpen=false;playTing();speak('My stickers!',.92);go('album')},
+  albtab(d){S.albumTab=d.v;S.albSelected=null;S.albPage=0;S.albScroll=0;playTing();render()},
+  albpage(d){S.albPage=Math.max(0,(S.albPage||0)+Number(d.n));S.albScroll=0;render()},
+  albtray(){albSetTray(!S.albTrayOpen)},
+  albtrayclose(){albSetTray(false)},
+  albcancel(){albCancel()},
+  scenebg(d){S.sceneBg=d.v;S.albSelected=null;S.albTrayOpen=false;playTing();render()},
   async savescene(d){
     const v=ex(document.getElementById('sci_'+d.id).value.trim());
     if(!S.sceneCfg.over)S.sceneCfg.over={};
@@ -3607,16 +3765,12 @@ const act={
     render();
   },
   tapalbstk(d,el){
-    if(Date.now()-(S.albSuppress||0)<450)return; // vừa kéo xong, bỏ qua click đi kèm
-    const p=curProf(),stk=allStickers().find(x=>x.id===d.id);if(!stk)return;
-    el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
-    playTing();speak(stkSpeakName(stk.name),.92);
-    if(p&&p.stickers&&p.stickers[stk.id])albStamp(stk.id,Math.floor(20+Math.random()*60),Math.floor(25+Math.random()*50));
+    if(Date.now()-(S.albSuppress||0)<400)return;
+    albSelect(d.id);
   },
   clearscene(){
     const p=curProf();if(!p||!p.scenes)return;
-    p.scenes[S.sceneBg]=[];render();
-    if(S.user&&S.cur)update(ref(db,'users/'+S.user.uid+'/profiles/'+S.cur+'/scenes'),clean(p.scenes)).catch(()=>{});
+    p.scenes[S.sceneBg]=[];S.albSelected=null;albSave();render();
   },
   exit(){go(Object.keys(S.profiles).length?'pick':'admin')},
   av(d){const n=document.getElementById('nn');S.newName=n?n.value:'';S.newAv=d.v;render()},
@@ -3647,7 +3801,8 @@ const act={
     const rarity=document.getElementById('csr').value;
     if(!name||!rawU)return;
     const url=ex(rawU);
-    const stk={id:'fam_'+Date.now(),name,url,rarity,group:(document.getElementById('csg').value.trim()||'Family')};
+    const grp=document.getElementById('csg').value.trim();
+    const stk={id:'fam_'+Date.now(),name,url,rarity,group:grp||stickerFileParts({name,url}).prefix,groupExplicit:true,plain:true};
     S.customStickers.push(stk);
     // Mở khóa luôn cho các hồ sơ của bé
     Object.entries(S.profiles).forEach(([pid,pr])=>{
@@ -3656,23 +3811,24 @@ const act={
       update(ref(db,'users/'+S.user.uid+'/profiles/'+pid+'/stickers'),clean(pr.stickers)).catch(()=>{});
     });
     await set(ref(db,'users/'+S.user.uid+'/customStickers'),clean(S.customStickers));
-    render();
+    writeLocalCache({customStickers:S.customStickers});render();
   },
   async addbulk(){
     const g=id=>document.getElementById(id);
     let base=g('bkb').value.trim();if(base&&base.slice(-1)!=='/')base+='/';
     const pre=g('bkp').value.trim(),ext=g('bkx').value.trim().replace(/^\./,'')||'png';
     const from=parseInt(g('bka').value,10),to=parseInt(g('bkz').value,10);
-    const label=g('bkn').value.trim()||pre.replace(/[_\-\s]+$/,''),rarity=g('bkr').value,grp=(g('bkg')&&g('bkg').value.trim())||'Family';
+    const label=g('bkn').value.trim()||pre.replace(/[_\-\s]+$/,''),rarity=g('bkr').value,grp=(g('bkg')&&g('bkg').value.trim())||label;
     if(!/^https?:\/\//i.test(base)||!pre||!(from>=0)||!(to>=from)){S.bulkMsg='⚠️ Kiểm tra lại: thư mục (https://…), tên file, và số bắt đầu ≤ số kết thúc.';render();return}
     if(to-from>=500){S.bulkMsg='⚠️ Mỗi lần thêm tối đa 500 sticker.';render();return}
     const key=pre.replace(/[.#$\[\]\/\s]/g,'-');
-    const have=new Set(arr(S.customStickers).map(x=>x.url));
+    const have=new Set(arr(S.customStickers).map(x=>x.url)),usedIds=new Set(arr(S.customStickers).map(x=>x.id));
     let added=0,skipped=0;
     for(let n=from;n<=to;n++){
       const url=`${base}${pre}${n}.${ext}`;
       if(have.has(url)){skipped++;continue}
-      S.customStickers.push({id:`bulk_${key}${n}`,name:`${label} ${n}`,url,rarity,group:grp,batch:pre});
+      let id=`bulk_${key}${n}`,suffix=1;while(usedIds.has(id))id=`bulk_${key}${n}_${suffix++}`;usedIds.add(id);
+      S.customStickers.push({id,name:`${label} ${n}`,url,rarity,group:grp,groupExplicit:true,plain:true,batch:pre});
       added++;
     }
     writeLocalCache({customStickers:S.customStickers});
@@ -3680,6 +3836,22 @@ const act={
     try{await set(ref(db,'users/'+S.user.uid+'/customStickers'),clean(S.customStickers))}
     catch(e){S.bulkMsg+=' ⚠️ Chưa lưu được lên mạng, sẽ lưu tạm trên máy.';S.pendingSync=true}
     render();
+  },
+  async editstkprefix(){
+    if(S.stkSaving)return;
+    const key=document.getElementById('stPrefix')?.value,group=document.getElementById('stNewGroup')?.value.trim(),name=document.getElementById('stNewName')?.value.trim(),rarity=document.getElementById('stNewRarity')?.value;
+    const matches=arr(S.customStickers).filter(x=>stickerFileParts(x).key===key);
+    if(!matches.length||(!group&&!name&&!rarity)){S.stkEditMsg='⚠️ Nhập ít nhất một thay đổi.';render();return}
+    const next=arr(S.customStickers).map(x=>{const f=stickerFileParts(x);return f.key!==key?x:{...x,...(group?{group,groupExplicit:true}:{}),...(name?{name:name+(f.number?' '+f.number:'')}:{}),...(rarity?{rarity}:{}),plain:true}});
+    await saveStickerEdit(next,`✅ Đã cập nhật ${matches.length} sticker.`,group);
+  },
+  async editcstk(d){
+    if(S.stkSaving)return;const index=+d.i,stk=S.customStickers[index];if(!stk)return;
+    const name=prompt('Tên hiển thị:',stk.name);if(name===null)return;
+    const group=prompt('Chủ đề trong Album:',stickerGroup(stk));if(group===null)return;
+    if(!name.trim()||!group.trim())return;
+    const next=arr(S.customStickers).map((x,i)=>i===index?{...x,name:name.trim(),group:group.trim(),groupExplicit:true,plain:true}:x);
+    await saveStickerEdit(next,'✅ Đã sửa sticker.',group.trim());
   },
   async delbatch(d){
     const n=arr(S.customStickers).filter(x=>x.batch===d.b).length;
@@ -3929,6 +4101,7 @@ app.addEventListener('change',async e=>{
     }catch(x){}
   }
 });
+app.addEventListener('change',e=>{if(e.target.id==='albGroupSelect'){act.albtab({v:e.target.value});return}if(e.target.id==='stPrefix'){S.stkPrefix=e.target.value;S.stkEditMsg='';render()}});
 let dailyMapPending=false;
 app.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||!act[t.dataset.act])return;
  if(t.classList.contains('daily-hotspot')){
@@ -3964,6 +4137,7 @@ function burst(x,y,n=5,glyphs=['⭐','💗','✨','🌸']){
   }
 }
 new MutationObserver(()=>{
+  if(S.view!=='play')return;
   app.querySelectorAll('.correct-flash:not([data-b])').forEach(el=>{
     el.dataset.b='1';const r=el.getBoundingClientRect();
     burst(r.left+r.width/2,r.top+r.height/2,14,['⭐','🌟','💖','✨','🎀']);
