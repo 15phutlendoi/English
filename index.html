@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ff9ebb">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>English Adventure V2 - Búp</title>
+<title>English Adventure V3.6 - Búp</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -579,7 +579,7 @@ body:has(.wrap.album) #bgFx{display:none}
 @media(prefers-reduced-motion:reduce){.album .alb-dock,.album .alb-dock.open{transition:none}}
 
 </style>
-</head>
+<style>.gardenBtn{flex-shrink:0;min-height:46px;font-size:16px;white-space:nowrap;padding:6px 12px}@media(max-width:720px){.alb-top h1{display:none}.alb-top .gardenBtn{font-size:14px;padding:4px 9px}.alb-top .alb-clear{padding:4px 8px;font-size:14px}}</style></head>
 <body>
 <div id="app"></div>
 <div id="fxLayer" style="position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden"></div>
@@ -592,13 +592,7 @@ import {getDatabase,ref,get,set,push,remove,update} from "https://www.gstatic.co
 /* ============================================================================
    1. CẤU HÌNH FIREBASE REALTIME DATABASE & AUTH (GIỮ NGUYÊN 100%)
    ============================================================================ */
-const cfg={
-  apiKey:"AIzaSyChtkb9z3LEoTqEmL-MMtsCWh1iW7sU95Q",
-  authDomain:"englishadventure-d9aff.firebaseapp.com",
-  databaseURL:"https://englishadventure-d9aff-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId:"englishadventure-d9aff",
-  appId:"1:608773783712:web:33c52e27b8ee28346a09c5"
-};
+import {cfg} from './firebase-client.js';
 const fb=initializeApp(cfg),auth=getAuth(fb),db=getDatabase(fb);
 
 const AV=['🐶','🐱','🐰','🦁','🐼','🦊','🐯','🐸','🐵','🦄','🐻','🐧','👑','🐕‍🦺'];
@@ -2404,7 +2398,7 @@ function vAlbum(){
   return `<div class="wrap fit album">
     <div class="alb-top">
       <button data-act="gohome" class="alb-back">⬅️</button>
-      <h1>👑 My Sticker Album</h1>
+      <h1>👑 My Sticker Album</h1><button class="p gardenBtn" data-act="magicGarden">✨ Magic Garden</button>
       <div class="alb-scenes">
         ${scenes.map(s=>`<button class="${s.id===sc.id?(s.cls||'p'):''}" data-act="scenebg" data-v="${esc(s.id)}">
           ${s.url&&!s.builtin?`<img class="th" src="${esc(tf(s.url))}" alt="" onerror="this.outerHTML='${esc(s.emoji||'🖼️')}'">`:`<span>${esc(s.emoji||'🖼️')}</span>`}${esc(s.name)}</button>`).join('')}
@@ -3557,7 +3551,44 @@ async function saveStickerEdit(next,msg,group){
   finally{S.stkSaving=false;if(S.view==='admin'&&S.tab==='stickers')render()}
 }
 /* ---------- Xử lý sự kiện & Hành động ---------- */
+let gardenFrame=null,openingGarden=false
+async function gardenHash(ids){
+ const bytes=new TextEncoder().encode(JSON.stringify(ids))
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
+}
+function closeGarden(){
+ if(!gardenFrame)return
+ try{sessionStorage.removeItem(gardenFrame.name)}catch{}
+ gardenFrame.remove();gardenFrame=null;app.inert=false
+ app.querySelector('[data-act="magicGarden"]')?.focus()
+}
+window.addEventListener('message',e=>{
+ if(gardenFrame&&e.origin===location.origin&&e.source===gardenFrame.contentWindow&&e.data==='close-garden')closeGarden()
+})
+async function openGarden(){
+ const profile=curProf(),pid=S.cur,uid=S.user?.uid
+ if(openingGarden||gardenFrame||!profile||!uid)return
+ openingGarden=true
+ try{
+ const name='garden-'+await gardenHash([uid,pid]),family='family-'+await gardenHash([uid])
+ if(S.cur!==pid||S.user?.uid!==uid||S.view!=='album')return
+ sessionStorage.setItem(name,JSON.stringify({family,name:profile.name||'Bé',mascot:profile.mascot,voice:voiceCfg().uri||''}))
+ try{speechSynthesis.cancel()}catch{}
+ const f=document.createElement('iframe')
+ f.name=name;f.src='./magic-garden-3.6.html?host=1';f.title='Magic Garden'
+ f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#fffaef;z-index:2147483646'
+ f.onload=()=>{
+ if(f!==gardenFrame)return
+ try{if(f.contentDocument?.querySelector('#exitPilot'))return}catch{}
+ closeGarden();alert('Chưa tải được Magic Garden. Kiểm tra tệp magic-garden-3.6.html và quyền lưu dữ liệu.')
+ }
+ app.inert=true;gardenFrame=f;document.body.append(f);f.focus()
+ }catch{closeGarden();alert('Cần HTTPS hoặc localhost và quyền lưu dữ liệu của trình duyệt để mở Magic Garden.')}
+ finally{openingGarden=false}
+}
+
 const act={
+ magicGarden(){openGarden()},
   async login(){
     const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
     document.getElementById('err').textContent='Đang đăng nhập...';
@@ -4225,7 +4256,7 @@ app.addEventListener('pointerdown',e=>{
 /* ---------- Khởi động ---------- */
 render();
 onAuthStateChanged(auth,async u=>{
-  S.user=u;S.words=null;
+  closeGarden();S.user=u;S.words=null;
   if(!u){S.profiles={};S.cur=null;S.err='';go('login');return}
   await loadProfiles();
   await loadWords();
