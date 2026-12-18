@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#7754ba">
 
 
-<title>English Adventure V3.16.4 Lite · Royal Garden</title>
+<title>English Adventure V3.16.5 Lite · Royal Garden</title>
 
 <style>
 :root{
@@ -956,6 +956,10 @@ html.low313 .orb37{opacity:1!important}
 #worlds161 [data-theme=Sky] [data-m=album]{clip-path:polygon(0 11%,46% 0,80% 0,80% 20%,100% 20%,100% 100%,0 100%)}
 #worlds161 [data-theme=Sky] [data-m=sequence]{clip-path:polygon(28% 0,100% 0,100% 100%,0 100%,0 10%,28% 10%)}
 #worlds161 [data-theme=Ocean] [data-m=album]{clip-path:polygon(0 8%,39% 0,39% 7%,100% 7%,100% 100%,0 100%)}
+</style><style>
+.king312[data-launch] .friend312{animation:none;transform-origin:50% 100%;will-change:transform}
+.king312[data-launch] .hero312{pointer-events:none}
+.king312[data-wait] .ribbon312{filter:brightness(1.2)}
 </style></head>
 <body><div id="depth313" aria-hidden="true"><i></i></div>
 <div id="app"><div style="padding:20vh 1em;text-align:center"><h2>🏰 English Adventure</h2><p id="loading312">Đang mở vương quốc…</p><noscript>Hãy mở index.html bằng trình duyệt có JavaScript.</noscript></div></div>
@@ -1150,12 +1154,29 @@ async function photo316(n){
  const path=files316[n-1]
  pool316[n]=await liteLoad(path,path.startsWith('d01/')?liteRoot+path.replace('d01/','p01/'):(early.includes(n)?'':liteRoot+path+'?retry=1'))
 }
+const warm165=new Map()
+function mapName165(){return innerWidth>innerHeight?'map_wide':'map_tall'}
+function preload165(name,high=false){
+ if(warm165.has(name))return warm165.get(name).done
+ const img=new Image()
+ img.fetchPriority=high?'high':'low';img.decoding='async'
+ img.src=liteRoot+'theme/'+name+'.webp'
+ const done=img.decode().then(()=>true).catch(()=>{warm165.delete(name);return false})
+ warm165.set(name,{img,done})
+ return done
+}
+preload165(mapName165(),true)
+window.addEventListener('resize',()=>preload165(mapName165(),true))
+async function scenes165(){
+ const list=[mapName165()==='map_tall'?'map_wide':'map_tall','learn','listen','speak','sequence','album','story','reward','land','sky','ocean','jungle','bubble_sky','bubble_lilac','bubble_rose']
+ for(const name of list)await preload165(name)
+}
 const [art315]=await Promise.all([Promise.all(accessories.map((p,i)=>liteLoad(p,'',i>=2))),Promise.all(early.map(photo316))])
 async function background316(){
- const queue=[16,17,7,8,9,11,18,19,20,10,13,12,14,15]
+ const queue=[10,16,17,7,20,14,12,8,9,11,18,19,13]
  await Promise.all(Array.from({length:4},async()=>{while(queue.length){let n=queue.shift();try{await photo316(n)}catch{console.warn('Missing effect',n)}}}))
 }
-background316()
+background316();scenes165()
 const cache315=new Map(),paint315=new Map(),default315=[0,0,0,1,1]
 function base315(d,h,k,w){
  const id=[d,h,k,+w].join('-')
@@ -2717,7 +2738,7 @@ function makeDirector313(root,reduced,onLock){
   onLock(true);root.inert=true;root.dataset.flight=key
   if(reduced()||!Element.prototype.animate||!duration||document.hidden){finish(job);return true}
   try{
-   for(const [node,frames] of tracks)if(node?.isConnected)job.anim.push(node.animate(frames,{duration,easing:'cubic-bezier(.35,.02,.25,1)',fill:'both'}))
+   for(const [node,frames] of tracks)if(node?.isConnected)job.anim.push(node.animate(frames,{duration,easing:key==='gate'?'linear':'cubic-bezier(.35,.02,.25,1)',fill:'both'}))
    if(!job.anim.length){queueMicrotask(()=>finish(job));return true}
    job.timer=setTimeout(()=>finish(job),duration+260)
    Promise.allSettled(job.anim.map(a=>a.finished)).then(()=>finish(job))
@@ -2742,7 +2763,7 @@ window.addEventListener('resize',()=>{if(['home','kingdom','topics','play','albu
 function layout316(){
  const w=innerWidth,h=innerHeight,r=w/h,p=r<1
  const ch=p?.59:.81,cw=Math.max(p?1.42:1.18,ch*1.70/r),gw=p?Math.min(2.25,1.27/r):1.135,gh=p?.735:1.035
- const garden=[.5-.5*gw,1.045-gh,gw,gh],castle=[(p?.59:.628)-cw*.619,p?.035:-.028,cw,ch]
+ const garden=[p?Math.max(.5-.5*gw,.232-.303*gw):.5-.5*gw,1.045-gh,gw,gh],castle=[(p?.59:.628)-cw*.619,p?.035:-.028,cw,ch]
  return {garden,castle,p}
 }
 function gatePack(){
@@ -2754,11 +2775,15 @@ function pets316(which){
  root.dataset[which]=performance.now();playTing();speak(which==='bunny'?'Bunny!':'Kitten!',.82)
 }
 function garden316(root){
+ if(root.querySelector('.friend312 img')){
+  root.walk165=new Image();root.walk165.src=dollURL38(saved38()||[0,0,0,1,1],false)
+  root.walk165.decode().catch(()=>{})
+ }
  root.querySelectorAll('.fx316,.pet316').forEach(e=>e.remove())
  let W=innerWidth,H=innerHeight,{p,garden:g}=layout316(),ratio=Math.min(devicePixelRatio||1,1.5,1800/W,1800/H),can=document.createElement('canvas')
  can.className='fx316';can.width=W*ratio;can.height=H*ratio;root.append(can)
  let c=can.getContext('2d');c.scale(ratio,ratio)
- let u=Math.min(W,H),X=(g[0]+.298*g[2])*W,Y=(g[1]+.53*g[3])*H,F=(g[0]+.795*g[2])*W,T=(g[1]+.59*g[3])*H
+ let u=Math.min(W,H),X=(g[0]+.303*g[2])*W,Y=(g[1]+.523*g[3])*H,F=(g[0]+.795*g[2])*W,T=(g[1]+.59*g[3])*H
  let feet=H*(p?.873:.851),sz=Math.min(H*.163,W*.16),bx=Math.min(.79*W,.515*W+H*.185),kx=bx+sz*.63
  let start=performance.now(),prev=-500;delete root.dataset.bunny;delete root.dataset.kitten
  for(let [who,x] of [['bunny',bx],['kitten',kx]]){
@@ -2785,7 +2810,7 @@ function garden316(root){
  if(Math.abs(xx-W*.5)<W*.126)continue
  tile(8,i%6,xx,a*H,u*(.024+.006*(i%3)),u*.035,Math.sin(a*Math.PI)*.84,i+t*.85)
  }
- tile(11,3+Math.round(.54+.52*Math.sin(t*1.8)),.506*W,.64*H,H*.4,H*.545,.26+.1*Math.sin(t*2))
+ if(!going)tile(11,3+Math.round(.54+.52*Math.sin(t*1.8)),.506*W,.64*H,H*.4,H*.545,.26+.1*Math.sin(t*2))
  }
  let q=going?Math.min(1,dt/.84):0,xx=W*(p?.16:.26)+u*.06*Math.sin(t*1.24),yy=.56*H+u*.05*Math.cos(t*1.56)
  xx+=(X-xx)*q;yy+=(Y-yy)*q-Math.sin(q*Math.PI)*H*.1
@@ -2793,10 +2818,11 @@ function garden316(root){
  tile(7,loop(14),xx,yy,u*.088,u*.088,1,.36)
  for(let x of [bx,kx]){c.fillStyle='#56363236';c.beginPath();c.ellipse(x,feet,sz*.255,sz*.043,0,0,Math.PI*2);c.fill()}
  if(going){
- let v=Math.min(7,Math.floor(dt*8))
- tile(20,v,(bx+kx)*.5,feet-sz*.435,sz*1.33,sz*1.18)
- tile(13,Math.min(7,Math.floor(dt*13)),W*.5,H*.59,u*.55,u*.55,Math.max(0,1-dt))
- if(dt>.33)tile(10,Math.min(7,Math.floor((dt-.33)*10)),X,Y,g[2]*W*.158,g[3]*H*.36)
+ let v=Math.min(7,Math.max(0,Math.floor(dt*6)))
+ if(pool316[20])tile(20,v,(bx+kx)*.5,feet-sz*.435,sz*1.33,sz*1.18)
+ else{tile(16,0,bx,feet-sz*.41,sz,sz,1,0,true);tile(17,0,kx,feet-sz*.35,sz*.88,sz*.88)}
+ tile(10,Math.min(7,Math.max(0,Math.floor(dt*11))),X,Y,g[2]*W*.177,g[3]*H*.398,.88)
+ if(dt>2.13)tile(13,Math.min(7,Math.floor((dt-2.13)*14)),X,Y,u*.42,u*.42,.86)
  }else{
  let b=calm?9:(now-(+root.dataset.bunny||start))/1000,k=calm?9:(now-(+root.dataset.kitten||start))/1000
  let hop=b<.84,walk=k<1.12
@@ -2807,23 +2833,12 @@ function garden316(root){
  }
  frame(performance.now())
 }
-function cloud316(){if(!pool316[15])return;
- if(calm)return
- let pane=document.createElement('div');pane.style.cssText='position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999';document.body.append(pane)
- for(let i=0;i<4;i++){
- let img=document.createElement('div'),x=i%2?1:-1,y=i<2?-1:1
- img.style.cssText='position:absolute;width:108vmax;height:108vmax;left:calc('+ (50+x*22)+'% - 54vmax);top:calc('+(50+y*22)+'% - 54vmax);background:url('+pool316[15].src+') '+(i%2*100)+'% '+(i>1?100:0)+'%/200% 200%'
- pane.append(img)
- const far='translate('+x*83+'%,'+y*83+'%)'
- img.animate([{transform:far},{transform:'none',offset:.47},{transform:'none',offset:.56},{transform:far}],{duration:980,delay:1010,fill:'both',easing:'ease-in-out'})
- }
- setTimeout(()=>pane.remove(),2060)
-}
 const pack313={}
 function skin313(key){
  return skin[key==='reward'?'reward.pond':'card.'+key]||''
 }
 function theme313(){
+ if(app.dataset.flight==='gate'){if(!document.hidden)director313.settle();return}
  const k=({topics:S.playMode,play:S.sess?.mode,album:'album',summary:'reward',closet:'closet',pick:'pick',home:'map',kingdom:'gate'})[S.view]
  const orientation=innerWidth>innerHeight?'wide':'tall'
  const tag=(k||'none')+'-'+orientation+(k==='gate'?innerWidth+'x'+innerHeight:'')
@@ -2892,20 +2907,60 @@ function chapter313(done,kind='chapter'){
  flight313(kind,done,[],kind==='chapter'?450:360)
 }
 function entrance313(){
- if(busy313||S.view!=='kingdom')return
- playTing()
  const gate=by313('.king312')
+ if(!gate||busy313||gate.dataset.wait||S.view!=='kingdom')return
+ playTing()
+ gate.dataset.wait='1'
+ const ready=gate.querySelector('.layers313.ready')
+ if(ready&&warm165.get(mapName165())?.img.naturalWidth){launch165(gate);return}
+ const hold=setTimeout(()=>{if(gate.isConnected&&gate.dataset.wait)gate.querySelector('.ribbon312 strong').textContent='Đang mở cổng…'},320)
+ const until=performance.now()+3800
+ function check(){
+  if(!gate.isConnected||S.view!=='kingdom'){clearTimeout(hold);return}
+  if(performance.now()<until&&(!gate.querySelector('.layers313.ready')||!warm165.get(mapName165())?.img.naturalWidth)){setTimeout(check,75);return}
+  clearTimeout(hold);delete gate.dataset.wait
+  if(!busy313&&!S.gate)launch165(gate)
+ }
+ check()
+}
+function launch165(gate){
+ delete gate.dataset.wait
+ const friend=gate.querySelector('.friend312'),art=gate.querySelector('.layers313.ready img:nth-child(3)')
+ function inside(){
+  go('home')
+  const map=by313('.plane313')
+  director313.run('map',520,[[map,[{opacity:.2,transform:'scale(1.09)'},{opacity:1,transform:'none'}]],[by313('.hero313'),[{opacity:0},{opacity:1}]]],()=>speak('Where shall we go? Tap a place!',.88))
+ }
+ if(!art||!friend||calm){inside();return}
  gate.getAnimations({subtree:true}).filter(a=>!a.animationName).forEach(a=>a.cancel())
- gate.dataset.launch=performance.now();cloud316();flight313('gate',()=>{
- go('home')
- const map=by313('.plane313')
- director313.run('map',410,[[map,[{opacity:.2,transform:'scale(1.25)'},{opacity:1,transform:'none'}]],[by313('.hero313'),[{opacity:0},{opacity:1}]]],()=>speak('Where shall we go? Tap a place!',.88))
- },[
- [gate.querySelector('.layers313'),[{transform:'scale(1)'},{transform:'scale(1.035)',offset:.64},{transform:'scale(4.6)'}]],
- ...Array.from(gate.querySelectorAll('.layers313 img')).map((el,i)=>[el,[{transform:'none'},{transform:'translateX('+([0,2,0,0,10][i])+'%)'}]]),
- [by313('.friend312'),[{opacity:1},{opacity:0,transform:'translateY(-40%) scale(.45)',offset:.76},{opacity:0}]],
- [by313('.ribbon312'),[{opacity:1},{opacity:0,offset:.28},{opacity:0}]],
- [gate,[{opacity:1},{opacity:1,offset:.82},{opacity:0}]]],1500)
+ gate.dataset.launch=performance.now()
+ const b=art.getBoundingClientRect(),f=friend.getBoundingClientRect(),r=gate.getBoundingClientRect()
+ const X=b.left+b.width*.303,Y=b.top+b.height*.672
+ const w=b.width*.087,h=b.height*.298
+ const x0=f.left+f.width/2,y0=f.bottom
+ const end=Math.min(.49,h*.78/f.height,w*.81/(f.height*.54))
+ const walk=[{transform:'translate(0,0) scale(1)',offset:0,opacity:1}]
+ const foot=friend.querySelector('img')
+ if(foot&&gate.walk165?.naturalWidth)foot.src=gate.walk165.src
+ for(let i=0;i<=48;i++){
+  const t=i/48,q=t*t*(3-2*t),step=Math.sin(t*Math.PI*6)
+  const scale=1-(1-end)*q
+  const x=(X-x0)*q+Math.sin(q*Math.PI)*b.width*.026
+  const y=(Y-y0)*q-Math.abs(step)*f.height*.018*scale
+  walk.push({offset:.25+t*.53,transform:'translate('+x+'px,'+y+'px) scale('+scale+') rotate('+step*1.25+'deg)',opacity:1})
+ }
+ walk.push({offset:.87,transform:'translate('+(X-x0)+'px,'+(Y-y0-h*.14)+'px) scale('+(end*.68)+')',opacity:0})
+ const door=document.createElement('div'),flash=document.createElement('div')
+ door.style.cssText='position:absolute;pointer-events:none;z-index:2;left:'+(X-r.left-w/2)+'px;top:'+(Y-r.top-h)+'px;width:'+w+'px;height:'+h+'px;border-radius:50% 50% 4% 4% / 31% 31% 4% 4%;background:radial-gradient(ellipse,#fffef0 15%,#fff2aaad 66%,#ffbe4580);box-shadow:inset 0 0 14px #fff9c6,0 0 6px 3px #fffbc3,0 0 26px 10px #ffc241b0;opacity:0'
+ flash.style.cssText='position:absolute;inset:0;z-index:12;pointer-events:none;background:radial-gradient(circle at '+(X-r.left)+'px '+(Y-r.top-h*.43)+'px,#fffef7,#fff0c9);opacity:0'
+ gate.append(door,flash)
+ const fade=[{opacity:1},{opacity:0,offset:.18},{opacity:0}]
+ flight313('gate',inside,[
+ [door,[{opacity:0},{opacity:.86,offset:.2},{opacity:.52,offset:.34},{opacity:.65,offset:.76},{opacity:1,offset:.87},{opacity:1}]],
+ [friend,walk],
+ ...Array.from(gate.querySelectorAll('.halo312,.ribbon312,.tools312,.crest312,.glints312')).map(el=>[el,fade]),
+ [flash,[{opacity:0,clipPath:'circle(0px at '+(X-r.left)+'px '+(Y-r.top-h*.44)+'px)'},{opacity:0,offset:.83,clipPath:'circle(1px at '+(X-r.left)+'px '+(Y-r.top-h*.44)+'px)'},{opacity:1,offset:.99,clipPath:'circle(160vmax at '+(X-r.left)+'px '+(Y-r.top-h*.44)+'px)'}]]
+ ],2700)
 }
 function endTour313(){
  ++tourId313
@@ -5162,7 +5217,7 @@ function kingdom312(){
  <div class="valley312"></div>
  <div class="sun312"></div>
  <div class="glints312" aria-hidden="true">${Array.from({length:19},(_,i)=>'<i style="left:'+((17*i+7)%96)+'%;top:'+((23*i+14)%90)+'%;--d:-'+(i*.34)+'s;--r:'+(12+7*(i%4))+'px"></i>').join('')}</div>
- <div class="crest312"><svg viewBox="0 0 64 58" width="46" aria-hidden="true"><path d="M10 45 4 14 21 26 32 6 43 26 60 14 54 45Z" fill="#ffce56" stroke="#b46525" stroke-width="3" stroke-linejoin="round"/><path d="M9 44H55V51H9Z" fill="#fff2a4" stroke="#b46525" stroke-width="3"/><path d="M32 23 39 32 32 40 25 32Z" fill="#ff639b" stroke="#fffbce" stroke-width="2"/></svg><span>Royal Kingdom<small>V3.16.4${cloud310?'':' · Trên máy'}</small></span></div>
+ <div class="crest312"><svg viewBox="0 0 64 58" width="46" aria-hidden="true"><path d="M10 45 4 14 21 26 32 6 43 26 60 14 54 45Z" fill="#ffce56" stroke="#b46525" stroke-width="3" stroke-linejoin="round"/><path d="M9 44H55V51H9Z" fill="#fff2a4" stroke="#b46525" stroke-width="3"/><path d="M32 23 39 32 32 40 25 32Z" fill="#ff639b" stroke="#fffbce" stroke-width="2"/></svg><span>Royal Kingdom<small>V3.16.5${cloud310?'':' · Trên máy'}</small></span></div>
  <nav class="tools312"><button data-act="hello312" aria-label="Nghe lời chào">🔊</button>${mascot('princess')?'<button data-act="closet38" aria-label="Dress Up">👗</button><button data-act="worlds161" aria-label="Bản đồ chủ đề">🌍</button>':''}<button data-act="back" aria-label="Chọn bé"><svg width="28" height="28" viewBox="0 0 32 32" fill="#7353a1"><circle cx="16" cy="10" r="7"/><path d="M3 29Q3 18 16 18T29 29Z"/></svg></button></nav>
  <button class="hero312" data-act="enter312" aria-label="Chạm vào ${esc(m.name)} để vào chơi"><span class="halo312"></span><span class="friend312">${hero}</span><span class="ribbon312"><strong>Hello, ${esc(p.name)}!</strong><b>▶</b></span></button>
  <div class="edge312 left312"></div><div class="edge312 right312"></div>
