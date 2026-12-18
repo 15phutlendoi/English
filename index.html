@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#7754ba">
 
 
-<title>English Adventure V3.16.1 Lite · Royal Garden</title>
+<title>English Adventure V3.16.2 Lite · Royal Garden</title>
 
 <style>
 :root{
@@ -1127,14 +1127,20 @@ function valid38(a){return Array.isArray(a)&&a.length===5&&a.every((x,i)=>Number
 const liteRoot='https://ik.imagekit.io/dreamteams/english_adventure/assets/v316/'
 const files316=["p01/01_valley.webp", "p01/02_castle.webp", "p01/03_royal_garden.webp", "p01/04_garden_frame.webp", "p01/05_butterfly_trails.webp", "p01/06_frame_portrait.webp", "p01/07_guide_butterfly.webp", "p01/08_royal_petals.webp", "p01/09_fountain_water.webp", "p01/10_gate_magic.webp", "p01/11_princess_aura.webp", "p01/12_magic_dust.webp", "p01/13_touch_burst.webp", "p01/14_magic_trail.webp", "p01/15_transition_clouds.webp", "p01/16_bunny_idle.webp", "p01/17_kitten_idle.webp", "p01/18_bunny_hop.webp", "p01/19_kitten_walk.webp", "p01/20_companions_cheer.webp", "d01/01_rose.webp", "d01/02_sky_blue.webp", "d01/03_mint.webp", "d01/04_golden_sun.webp", "d01/05_midnight.webp"]
 const accessories=["princess/stand.webp", "princess/wave.webp", "princess/bow.webp", "princess/flowers.webp", "princess/butterfly.webp", "princess/ribbon.webp", "princess/star.webp"]
-async function liteLoad(path,old=''){
+const princessRoot162='https://ik.imagekit.io/dreamteams/english_adventure/assets/princess/'
+async function liteLoad(path,old='',optional=false){
+ const src162=path.startsWith('princess/')?princessRoot162+path.slice(9):liteRoot+path
  async function fetchImage(src){
  const img=new Image;img.crossOrigin='anonymous';img.decoding='async';img.src=src;await img.decode();return img
  }
- try{return await fetchImage(liteRoot+path)}catch{
+ try{return await fetchImage(src162)}catch{
+ if(optional){
+   console.warn('Phụ kiện tạm thời chưa tải được',src162)
+   const blank=document.createElement('canvas');blank.width=blank.height=1;return blank
+ }
  if(old)try{return await fetchImage(old)}catch{}
  if(old&&!early.includes(files316.indexOf(path)+1))throw Error(path);const node=document.getElementById('app');clearTimeout(boot312)
- node.innerHTML='<main style="max-width:560px;margin:16vh auto;padding:22px;background:white;border-radius:22px;text-align:center"><h2>Chưa tải được ảnh</h2><p>Kiểm tra kết nối và thư mục v316 trên ImageKit.</p><p style="overflow-wrap:anywhere">'+liteRoot+path+'</p><button onclick="location.reload()">Thử lại</button></main>'
+ node.innerHTML='<main style="max-width:560px;margin:16vh auto;padding:22px;background:white;border-radius:22px;text-align:center"><h2>Chưa tải được ảnh</h2><p>Kiểm tra kết nối và đường dẫn ảnh trên ImageKit.</p><p style="overflow-wrap:anywhere">'+src162+'</p><button onclick="location.reload()">Thử lại</button></main>'
  throw Error('Missing asset '+path)
  }
 }
@@ -1144,7 +1150,7 @@ async function photo316(n){
  const path=files316[n-1]
  pool316[n]=await liteLoad(path,liteRoot.replace(/v316\/$/,'')+path.replace('d01/','p01/'))
 }
-const [art315]=await Promise.all([Promise.all(accessories.map(p=>liteLoad(p))),Promise.all(early.map(photo316))])
+const [art315]=await Promise.all([Promise.all(accessories.map((p,i)=>liteLoad(p,'',i>=2))),Promise.all(early.map(photo316))])
 async function background316(){
  const queue=[16,17,7,8,9,11,18,19,20,10,13,12,14,15]
  await Promise.all(Array.from({length:4},async()=>{while(queue.length){let n=queue.shift();try{await photo316(n)}catch{console.warn('Missing effect',n)}}}))
@@ -5021,7 +5027,7 @@ function kingdom312(){
  <div class="valley312"></div>
  <div class="sun312"></div>
  <div class="glints312" aria-hidden="true">${Array.from({length:19},(_,i)=>'<i style="left:'+((17*i+7)%96)+'%;top:'+((23*i+14)%90)+'%;--d:-'+(i*.34)+'s;--r:'+(12+7*(i%4))+'px"></i>').join('')}</div>
- <div class="crest312"><svg viewBox="0 0 64 58" width="46" aria-hidden="true"><path d="M10 45 4 14 21 26 32 6 43 26 60 14 54 45Z" fill="#ffce56" stroke="#b46525" stroke-width="3" stroke-linejoin="round"/><path d="M9 44H55V51H9Z" fill="#fff2a4" stroke="#b46525" stroke-width="3"/><path d="M32 23 39 32 32 40 25 32Z" fill="#ff639b" stroke="#fffbce" stroke-width="2"/></svg><span>Royal Kingdom<small>V3.16.1${cloud310?'':' · Trên máy'}</small></span></div>
+ <div class="crest312"><svg viewBox="0 0 64 58" width="46" aria-hidden="true"><path d="M10 45 4 14 21 26 32 6 43 26 60 14 54 45Z" fill="#ffce56" stroke="#b46525" stroke-width="3" stroke-linejoin="round"/><path d="M9 44H55V51H9Z" fill="#fff2a4" stroke="#b46525" stroke-width="3"/><path d="M32 23 39 32 32 40 25 32Z" fill="#ff639b" stroke="#fffbce" stroke-width="2"/></svg><span>Royal Kingdom<small>V3.16.2${cloud310?'':' · Trên máy'}</small></span></div>
  <nav class="tools312"><button data-act="hello312" aria-label="Nghe lời chào">🔊</button>${mascot('princess')?'<button data-act="closet38" aria-label="Dress Up">👗</button><button data-act="worlds161" aria-label="Bản đồ chủ đề">🌍</button>':''}<button data-act="back" aria-label="Chọn bé"><svg width="28" height="28" viewBox="0 0 32 32" fill="#7353a1"><circle cx="16" cy="10" r="7"/><path d="M3 29Q3 18 16 18T29 29Z"/></svg></button></nav>
  <button class="hero312" data-act="enter312" aria-label="Chạm vào ${esc(m.name)} để vào chơi"><span class="halo312"></span><span class="friend312">${hero}</span><span class="ribbon312"><strong>Hello, ${esc(p.name)}!</strong><b>▶</b></span></button>
  <div class="edge312 left312"></div><div class="edge312 right312"></div>
