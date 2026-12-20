@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#7754ba">
 
 
-<title>English Adventure V3.19 Lite · Royal Garden</title>
+<title>English Adventure V3.22.3 · Royal Garden</title>
 
 <style>
 :root{
@@ -1070,7 +1070,240 @@ html.low313 *:is(.stars317 span,.options317,.line317 div){animation:none!importa
 }
 .read318 .paint318[hidden]{display:none!important}
 .light319{position:absolute;inset:0;background:linear-gradient(113deg,transparent 37%,#fff9ca59 48%,transparent 61%);pointer-events:none;opacity:0}
-</style><script defer src="opw/cards.js"></script><script defer src="opw/voices.js"></script></head>
+</style><script>
+const oxRoot321='https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/'
+const oxKeys321=["apple", "ax", "ant", "alligator", "bear", "bird", "bed", "banana", "cat", "cup", "car", "computer", "dog", "desk", "doll", "duck", "egg", "elbow", "envelope", "elephant", "fish", "fan", "farm", "fork", "gorilla", "goat", "gift", "girl", "horse", "hat", "house", "hot_dog", "insect", "ink", "igloo", "iguana", "jet", "jam", "juice", "jacket", "kangaroo", "key", "king", "kite", "lion", "lamp", "leaf", "lemon", "monkey", "milk", "money", "mouse", "nut", "net", "nest", "nose", "octopus", "ox", "olive", "ostrich", "peach", "pen", "panda", "pineapple", "queen", "quiz", "quilt", "question", "rabbit", "rose", "rice", "robot", "seal", "sun", "soap", "socks", "turtle", "tent", "tiger", "teacher", "umbrella", "up", "uncle", "umpire", "van", "vet", "vest", "violin", "wolf", "web", "water", "watch", "fox", "box", "six", "wax", "yo-yo", "yak", "yogurt", "yacht", "zipper", "zero", "zoo", "zebra"]
+window.OPW_CARDS=Object.fromEntries(oxKeys321.map(k=>[k,oxRoot321+'cards/'+k+'.webp']))
+window.OPW_AUDIO=Object.fromEntries(oxKeys321.map(k=>[k,[1,2].map(n=>oxRoot321+'voices/'+k+'_'+n+'.mp3')]))
+const guide321=URL.createObjectURL(new Blob(["<!DOCTYPE html><html lang=vi><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Búp • Oxford Phonics World 1</title><style>body{max-width:960px;margin:auto;padding:24px;background:#fff7ec;color:#49324b;font:17px/1.55 system-ui}a{display:inline-block;background:white;color:#67376b;padding:8px;margin:3px;border-radius:10px}article{background:#ffe7dd;margin:10px 0;padding:12px;border-radius:14px}b{font-size:23px}</style><h1>Búp · Oxford Phonics World 1</h1>Tra cứu dành cho phụ huynh. Mở bằng tài khoản có quyền đọc thư mục Drive. Các câu chuyện của Búp được viết mới. Hai giọng mẫu lấy từ phần B trong mỗi bài nghe.<p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1LLtxd6Y6Y1YKyRdjoSv4s5AYHlZop6LZ/view\">Student Book</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/16nJ2esL34BePqYtcqCaNGca4udXE5asD/view\">Workbook</a><a target=\"_blank\" rel=\"noopener noreferrer\" download=\"OPW1_Words.csv\" href=\"data:text/csv;base64,77u/VW5pdCxMZXR0ZXIsV29yZCxTdG9yeSxOYXJyYXRpb24sQ0QsVHJhY2ssU3RhcnQgMSxFbmQgMSxTdGFydCAyLEVuZCAyDQoxLEEsYXBwbGUsVGhlIExpdHRsZSBSYWZ0LEFuIGFwcGxlIHJvbGxzIGRvd24gdGhlIGhpbGwuLDEsNCw3Ljg5LDguOTQsMTEuOTIsMTIuODENCjEsQSxheCxUaGUgTGl0dGxlIFJhZnQsSXQgc3RvcHMgYmVzaWRlIGFuIGF4IGluIGEgc3R1bXAuLDEsNCwxOC4yMywxOS4yOCwyMi4xNCwyMy4zMg0KMSxBLGFudCxUaGUgTGl0dGxlIFJhZnQsQW4gYW50IGNsaW1icyBvbnRvIHRoZSBhcHBsZS4sMSw0LDI4Ljc2LDI5LjY3LDMyLjI1LDMzLjE5DQoxLEEsYWxsaWdhdG9yLFRoZSBMaXR0bGUgUmFmdCxBIGtpbmQgYWxsaWdhdG9yIHB1c2hlcyB0aGVtIGhvbWUhLDEsNCwzOC4xOSwzOS41LDQyLjI5LDQzLjYyDQoxLEIsYmVhcixBIEJlZCBmb3IgQmlyZCxBIGJlYXIgaGVhcnMgYSBsaXR0bGUgc29uZy4sMSw4LDcuODksOC44NCwxMS43MiwxMi42Mg0KMSxCLGJpcmQsQSBCZWQgZm9yIEJpcmQsQSB0aXJlZCBiaXJkIGxhbmRzIG9uIGhpcyBwYXcuLDEsOCwxNy44NywxOC44NSwyMS4yNiwyMi4zNw0KMSxCLGJlZCxBIEJlZCBmb3IgQmlyZCxIZSBtYWtlcyBhIHNvZnQgYmVkIG9mIGxlYXZlcy4sMSw4LDI1Ljk4LDI2Ljg2LDI5LjMyLDMwLjIyDQoxLEIsYmFuYW5hLEEgQmVkIGZvciBCaXJkLFRoZXkgc2hhcmUgYSBiYW5hbmEgYmVmb3JlIHNsZWVwLiwxLDgsMzYuMTksMzcuNDQsMzkuODksNDAuOTgNCjEsQyxjYXQsVGhlIFNlY3JldCBNZXNzYWdlLFRoZSBjYXQgaGVhcnMgYSBsaXR0bGUgcGluZy4sMSwxMSw3LjgzLDguNzUsMTEuNzUsMTIuNzgNCjEsQyxjdXAsVGhlIFNlY3JldCBNZXNzYWdlLFNoZSBwZWVrcyBpbnNpZGUgYSBjdXAuLDEsMTEsMTcuMTUsMTcuOTUsMjAuODYsMjEuNzkNCjEsQyxjYXIsVGhlIFNlY3JldCBNZXNzYWdlLFNoZSBsb29rcyB1bmRlciBhIHRveSBjYXIuLDEsMTEsMjUuOTQsMjYuOTMsMzAuMDEsMzEuMDENCjEsQyxjb21wdXRlcixUaGUgU2VjcmV0IE1lc3NhZ2UsVGhlIGNvbXB1dGVyIHNheXMgaGVsbG8uIEl0IGlzIEdyYW5kbWEhLDEsMTEsMzYuMDYsMzcuNCw0MC4yNSw0MS42MQ0KMixELGRvZyxBIE5ldyBGcmllbmQsQSBkb2cgaGVhcnMgYSBzcXVlYWsuLDEsMTYsNy45Nyw4Ljk2LDExLjYyLDEyLjY3DQoyLEQsZGVzayxBIE5ldyBGcmllbmQsSGUgbG9va3MgdW5kZXIgdGhlIGRlc2suLDEsMTYsMTcuMzEsMTguMywyMC45MSwyMS45Mw0KMixELGRvbGwsQSBOZXcgRnJpZW5kLElzIGl0IHRoZSBkb2xsPyBObyEsMSwxNiwyNi41NCwyNy41NCwzMC4zMiwzMS4yMw0KMixELGR1Y2ssQSBOZXcgRnJpZW5kLEEgZHVjayBpcyB3YWl0aW5nIGJ5IHRoZSBwb25kISwxLDE2LDM2LjUsMzcuMyw0MC4xNiw0MS4wMQ0KMixFLGVnZyxBIExldHRlciBmb3IgRWxsaWUsSSBwYWludCBhIGxpdHRsZSBlZ2cuLDEsMjAsOC4yNiw5LjE1LDEyLjE0LDEzLjA2DQoyLEUsZWxib3csQSBMZXR0ZXIgZm9yIEVsbGllLE9vcHMhIEkgZ2V0IHBhaW50IG9uIG15IGVsYm93LiwxLDIwLDE3LjM3LDE4LjUyLDIwLjkxLDIxLjk5DQoyLEUsZW52ZWxvcGUsQSBMZXR0ZXIgZm9yIEVsbGllLEkgc2xpcCBteSBwaWN0dXJlIGludG8gYW4gZW52ZWxvcGUuLDEsMjAsMjcuMDUsMjguMTUsMzEuMjcsMzIuNg0KMixFLGVsZXBoYW50LEEgTGV0dGVyIGZvciBFbGxpZSxNeSBmcmllbmQgdGhlIGVsZXBoYW50IGNvbWVzIHRvIHRoZSBwYXJ0eSEsMSwyMCwzNy43MiwzOC45NCw0MS44NSw0My4wMw0KMixGLGZpc2gsVGhlIENvb2xlc3QgTHVuY2gsQSBmaXNoIHN3aW1zIGluIGNvb2wgd2F0ZXIuLDEsMjQsOC4zMyw5LjI3LDExLjksMTMuMDQNCjIsRixmYW4sVGhlIENvb2xlc3QgTHVuY2gsSSB3YXZlIG15IGZhbi4sMSwyNCwxNy40NiwxOC40OSwyMS4yOCwyMi4yMg0KMixGLGZhcm0sVGhlIENvb2xlc3QgTHVuY2gsQSBicmVlemUgYmxvd3MgYWNyb3NzIHRoZSBmYXJtLiwxLDI0LDI3LjU3LDI4LjYsMzEuNzMsMzIuOTUNCjIsRixmb3JrLFRoZSBDb29sZXN0IEx1bmNoLEkgcGljayB1cCBteSBmb3JrLiBMdW5jaCBpcyByZWFkeSEsMSwyNCwzNy45NywzOC44NSw0MS44Miw0Mi42OQ0KMyxHLGdvcmlsbGEsVGhlIEJpcnRoZGF5IEJlbGwsQSBnb3JpbGxhIHBpY2tzIHNvbWUgZmxvd2Vycy4sMSwzMyw4LjMsOS42LDEyLjg2LDEzLjk5DQozLEcsZ29hdCxUaGUgQmlydGhkYXkgQmVsbCxBIGdvYXQgYnJpbmdzIGEgbGl0dGxlIGJlbGwuLDEsMzMsMTguNDIsMTkuMzksMjIuMzgsMjMuNA0KMyxHLGdpZnQsVGhlIEJpcnRoZGF5IEJlbGwsV2Ugd3JhcCB0aGVtIGluIGEgZ2lmdC4sMSwzMywyOC4zNCwyOS4zOCwzMi42NCwzMy43MQ0KMyxHLGdpcmwsVGhlIEJpcnRoZGF5IEJlbGwsVGhlIGxpdHRsZSBnaXJsIHNtaWxlcy4gSGFwcHkgYmlydGhkYXkhLDEsMzMsMzguNDEsMzkuNTMsNDMuMDEsNDMuOTQNCjMsSCxob3JzZSxBIFdpbmR5IFBpY25pYyxBIGhvcnNlIGdhbGxvcHMgcGFzdCBtZS4sMSwzNyw4LjAzLDkuMDEsMTEuNzEsMTIuODUNCjMsSCxoYXQsQSBXaW5keSBQaWNuaWMsTXkgaGF0IGZsaWVzIGF3YXkuLDEsMzcsMTcuNCwxOC4yOCwyMC44MiwyMS44DQozLEgsaG91c2UsQSBXaW5keSBQaWNuaWMsSXQgbGFuZHMgYmVzaWRlIGEgaG91c2UuLDEsMzcsMjYuNTQsMjcuNTgsMzAuMDQsMzEuMjMNCjMsSCxob3RfZG9nLEEgV2luZHkgUGljbmljLEkgZ2V0IGl0IGJhY2sganVzdCBpbiB0aW1lIGZvciBhIGhvdCBkb2chLDEsMzcsMzYuMTcsMzcuNTcsNDAuNjMsNDIuMDENCjMsSSxpbnNlY3QsQSBXaW50ZXIgRHJhd2luZyxBbiBpbnNlY3QgbGFuZHMgb24gbXkgcGFnZS4sMSw0MSw4LjIzLDkuNTYsMTIuMTUsMTMuMzYNCjMsSSxpbmssQSBXaW50ZXIgRHJhd2luZyxJdHMgZmVldCBkaXAgaW50byBibHVlIGluay4sMSw0MSwxOC41LDE5LjM5LDIyLjM1LDIzLjIzDQozLEksaWdsb28sQSBXaW50ZXIgRHJhd2luZyxUaW55IHRyYWNrcyBtYWtlIGEgcm91bmQgaWdsb28uLDEsNDEsMjguMiwyOS4zMywzMi4xNCwzMy4zMg0KMyxJLGlndWFuYSxBIFdpbnRlciBEcmF3aW5nLEkgZHJhdyBhbiBpZ3VhbmEgdG8gbGl2ZSBpbnNpZGUhLDEsNDEsMzcuOTYsMzkuMjcsNDIuNTQsNDMuODUNCjQsSixqZXQsQSBUcmlwIHRvIFNub3cgSGlsbCxBIGpldCB3aWxsIHRha2UgdXMgZmFyIGF3YXkuLDEsNDYsOC4yMSw5LjE2LDExLjM4LDEyLjIxDQo0LEosamFtLEEgVHJpcCB0byBTbm93IEhpbGwsSSBwYWNrIHNvbWUgamFtLiwxLDQ2LDE3LjMzLDE4LjQ0LDIxLjA4LDIyLjIxDQo0LEosanVpY2UsQSBUcmlwIHRvIFNub3cgSGlsbCxJIGJyaW5nIGFwcGxlIGp1aWNlIHRvby4sMSw0NiwyNy41MiwyOC41MiwzMS4wMywzMi4xMQ0KNCxKLGphY2tldCxBIFRyaXAgdG8gU25vdyBIaWxsLEJycnIhIEkgbmVlZCBteSBqYWNrZXQgaGVyZS4sMSw0NiwzNi44MywzOC4wLDQwLjYyLDQxLjc3DQo0LEssa2FuZ2Fyb28sVGhlIEtleSB0byB0aGUgU2t5LEEga2FuZ2Fyb28gaG9wcyBjbG9zZXIuLDEsNDksOC4xMyw5LjcyLDEzLjEzLDE0LjYxDQo0LEssa2V5LFRoZSBLZXkgdG8gdGhlIFNreSxTaGUgcGlja3MgdXAgYSBnb2xkZW4ga2V5LiwxLDQ5LDE5LjQ3LDIwLjQzLDIzLjE5LDI0LjI4DQo0LEssa2luZyxUaGUgS2V5IHRvIHRoZSBTa3ksVGhlIGtpbmcgb3BlbnMgaGlzIHRveSBjaGVzdC4sMSw0OSwyOS41NywzMC41NCwzMy43NSwzNC43Mw0KNCxLLGtpdGUsVGhlIEtleSB0byB0aGUgU2t5LE91dCBmbGllcyBhIGJyaWdodCBraXRlISwxLDQ5LDM5LjM2LDQwLjMyLDQzLjUyLDQ0LjYNCjQsTCxsaW9uLFRoZSBOaWdodCBMaWdodCxBIGxpb24gaXMgYWZyYWlkIG9mIHRoZSBkYXJrLiwxLDUzLDguMTksOS41LDEyLjMzLDEzLjY5DQo0LEwsbGFtcCxUaGUgTmlnaHQgTGlnaHQsSSBicmluZyBoaW0gYSBsYW1wLiwxLDUzLDE4Ljc2LDE5LjcxLDIyLjEzLDIzLjE2DQo0LEwsbGVhZixUaGUgTmlnaHQgTGlnaHQsQSBsZWFmIG1ha2VzIGEgZnVubnkgc2hhZG93LiwxLDUzLDI3Ljk5LDI4LjgsMzIuNDgsMzMuNDkNCjQsTCxsZW1vbixUaGUgTmlnaHQgTGlnaHQsSXQgbG9va3MgbGlrZSBhIGxlbW9uISBXZSBib3RoIGxhdWdoLiwxLDUzLDM4LjQ3LDM5LjY3LDQyLjc1LDQzLjgNCjUsTSxtb25rZXksVGhlIExpdHRsZSBTaG9wLEEgbW9ua2V5IGNvbWVzIHRvIHZpc2l0LiwyLDMsOC40Myw5LjcsMTEuOTEsMTMuMzINCjUsTSxtaWxrLFRoZSBMaXR0bGUgU2hvcCxIZSB3YW50cyBzb21lIG1pbGsuLDIsMywxNy43OCwxOC43OSwyMS40OSwyMi41Mg0KNSxNLG1vbmV5LFRoZSBMaXR0bGUgU2hvcCxIZSBoYXMgbm8gbW9uZXkuLDIsMywyNy40NSwyOC41MywzMS42OSwzMi44MQ0KNSxNLG1vdXNlLFRoZSBMaXR0bGUgU2hvcCxBIG1vdXNlIHNoYXJlcyBoZXIgYnJlYWtmYXN0IHdpdGggaGltISwyLDMsMzcuNDUsMzguNDgsNDIuMDcsNDMuMTgNCjUsTixudXQsVGhlIE1pc3NpbmcgTnV0LEkgc2VlIGEgbnV0IHJvbGxpbmcgYXdheS4sMiw3LDcuOTgsOC45NCwxMi40OSwxMy41MQ0KNSxOLG5ldCxUaGUgTWlzc2luZyBOdXQsSSBjYXRjaCBpdCBpbiBhIG5ldC4sMiw3LDE5LjcxLDIwLjY5LDI0LjQ0LDI1LjUxDQo1LE4sbmVzdCxUaGUgTWlzc2luZyBOdXQsSSBwdXQgaXQgbmVhciBhIG5lc3QuLDIsNywzMC45MSwzMi4wMiwzNS44NCwzNi45Mg0KNSxOLG5vc2UsVGhlIE1pc3NpbmcgTnV0LEEgdGlueSBub3NlIHBlZWtzIG91dC4gTHVuY2ggaXMgaGVyZSEsMiw3LDQyLjk1LDQ0LjEyLDQ3Ljk2LDQ5LjMNCjUsTyxvY3RvcHVzLFRoZSBPbGl2ZSBSYWNlLEFuIG9jdG9wdXMgd2F2ZXMgdXMgb2ZmLiwyLDEwLDguNzgsMTAuMTksMTQuOTcsMTYuMzYNCjUsTyxveCxUaGUgT2xpdmUgUmFjZSxBbiBveCB0YWtlcyB0aGUgbGVhZC4sMiwxMCwyMi41NSwyMy42MSwyOC40LDI5LjQ0DQo1LE8sb2xpdmUsVGhlIE9saXZlIFJhY2UsSGUgc3RvcHMgdG8gcGljayB1cCBhbiBvbGl2ZS4sMiwxMCwzNi4yLDM3LjE1LDQxLjgsNDIuODYNCjUsTyxvc3RyaWNoLFRoZSBPbGl2ZSBSYWNlLEFuIG9zdHJpY2ggcnVucyBwYXN0IGFuZCB3aW5zISwyLDEwLDUwLjY5LDUxLjg3LDU3LjEsNTguMzcNCjYsUCxwZWFjaCxBIFBpY25pYyBJbnZpdGF0aW9uLEkgcGljayBhIHN3ZWV0IHBlYWNoLiwyLDE1LDguNDgsOS40OCwxMy42MiwxNC42NQ0KNixQLHBlbixBIFBpY25pYyBJbnZpdGF0aW9uLEkgZHJhdyBhIG1hcCB3aXRoIG15IHBlbi4sMiwxNSwxOS40OSwyMC40NiwyNC43MSwyNS43Ng0KNixQLHBhbmRhLEEgUGljbmljIEludml0YXRpb24sQSBwYW5kYSBmb2xsb3dzIHRoZSBtYXAuLDIsMTUsMzIuMDIsMzMuMTMsMzcuMjksMzguMzQNCjYsUCxwaW5lYXBwbGUsQSBQaWNuaWMgSW52aXRhdGlvbixTaGUgYnJpbmdzIGEgcGluZWFwcGxlIHRvIHNoYXJlISwyLDE1LDQ0LjQ0LDQ1Ljc1LDQ5Ljg0LDUxLjIzDQo2LFEscXVlZW4sVGhlIFJveWFsIFJpZGRsZSxUaGUgcXVlZW4gaW52aXRlcyB1cyBpbi4sMiwxOSw4LjEyLDkuMjUsMTMuNCwxNC42NA0KNixRLHF1aXosVGhlIFJveWFsIFJpZGRsZSxTaGUgZ2l2ZXMgdXMgYSBsaXR0bGUgcXVpei4sMiwxOSwyMC43OSwyMS44MSwyNS40MSwyNi40Nw0KNixRLHF1aWx0LFRoZSBSb3lhbCBSaWRkbGUsU2hlIGhpZGVzIGEgdG95IHVuZGVyIGEgcXVpbHQuLDIsMTksMzIuMTEsMzMuMDUsMzYuOTksMzguMDYNCjYsUSxxdWVzdGlvbixUaGUgUm95YWwgUmlkZGxlLEhlcmUgaXMgdGhlIHF1ZXN0aW9uLiBXaGF0IGdvZXMgcXVhY2s/LDIsMTksNDUuNDEsNDYuNjcsNTEuMTYsNTIuNDcNCjYsUixyYWJiaXQsQSBHYXJkZW4gSGVscGVyLEEgcmFiYml0IHdhbnRzIHRvIHBsYW50IHNlZWRzLiwyLDIyLDguNCw5LjUyLDE0LjA1LDE1LjE0DQo2LFIscm9zZSxBIEdhcmRlbiBIZWxwZXIsU2hlIHdhdGVycyBhIHJvc2UuLDIsMjIsMjEuMzQsMjIuNDgsMjYuODcsMjguMjENCjYsUixyaWNlLEEgR2FyZGVuIEhlbHBlcixTaGUgcGxhbnRzIHNvbWUgcmljZS4sMiwyMiwzNC41NiwzNS41NiwzOS41Nyw0MC41MQ0KNixSLHJvYm90LEEgR2FyZGVuIEhlbHBlcixBIGxpdHRsZSByb2JvdCBoZWxwcyBoZXIgZXZlcnkgZGF5ISwyLDIyLDQ3LjIxLDQ4LjQyLDUyLjY1LDU0LjA0DQo3LFMsc2VhbCxUaGUgU29hcHkgU3VycHJpc2UsQSBzZWFsIHNlZXMgbGl0dGxlIGJ1YmJsZXMuLDIsMzEsOS4xMywxMC4xMSwxNC4wOSwxNS4yMg0KNyxTLHN1bixUaGUgU29hcHkgU3VycHJpc2UsVGhleSBzaGluZSBpbiB0aGUgc3VuLiwyLDMxLDIwLjg2LDIxLjg2LDI1LjI4LDI2LjMxDQo3LFMsc29hcCxUaGUgU29hcHkgU3VycHJpc2UsV2hlcmUgaXMgbXkgc29hcD8sMiwzMSwzMi41MiwzMy4zOSwzNy4yOSwzOC40DQo3LFMsc29ja3MsVGhlIFNvYXB5IFN1cnByaXNlLEFoYSEgU29tZW9uZSBpcyB3YXNoaW5nIG15IHNvY2tzISwyLDMxLDQ0LjI4LDQ1LjQsNDguNzQsNDkuODkNCjcsVCx0dXJ0bGUsVGhlIENhbXBmaXJlIFN0b3J5LEEgdHVydGxlIHdhbGtzIHZlcnkgc2xvd2x5LiwyLDM0LDkuMTIsMTAuMTEsMTQuOSwxNS44OQ0KNyxULHRlbnQsVGhlIENhbXBmaXJlIFN0b3J5LFdlIGhlbHAgaGVyIHJlYWNoIHRoZSB0ZW50LiwyLDM0LDIyLjIxLDIzLjEyLDI3LjY2LDI4LjcxDQo3LFQsdGlnZXIsVGhlIENhbXBmaXJlIFN0b3J5LEEgdGlnZXIgc2l0cyBkb3duIGJlc2lkZSBoZXIuLDIsMzQsMzQuNjIsMzUuNzIsMzkuNzQsNDAuODYNCjcsVCx0ZWFjaGVyLFRoZSBDYW1wZmlyZSBTdG9yeSxPdXIgdGVhY2hlciB0ZWxscyB1cyBhIGJlZHRpbWUgc3RvcnkuLDIsMzQsNDcuMiw0OC4yOCw1MS45NCw1My4wOQ0KNyxVLHVtYnJlbGxhLFRoZSBCaWcgR2FtZSxJIG9wZW4gbXkgdW1icmVsbGEuLDIsMzcsNy45Myw5LjIzLDEzLjc2LDE1LjA5DQo3LFUsdXAsVGhlIEJpZyBHYW1lLFRoZSBzdW4gY29tZXMgdXAhLDIsMzcsMjEuMiwyMS44MSwyNS4wNCwyNS42Mg0KNyxVLHVuY2xlLFRoZSBCaWcgR2FtZSxNeSB1bmNsZSBjYWxscyB0aGUgcGxheWVycy4sMiwzNywzMi4xMywzMy4yNSwzNy4yNywzOC40MQ0KNyxVLHVtcGlyZSxUaGUgQmlnIEdhbWUsVGhlIHVtcGlyZSBzYXlzIHdlIGNhbiBwbGF5ISwyLDM3LDQ1Ljg4LDQ3LjIxLDUyLjQ4LDUzLjY5DQo3LFYsdmFuLEEgQ29uY2VydCBmb3IgUGV0cyxBIHZhbiBwdWxscyB1cCB0byB0aGUgZ2F0ZS4sMiw0MSw4LjM4LDkuNTMsMTQuMDksMTUuMTUNCjcsVix2ZXQsQSBDb25jZXJ0IGZvciBQZXRzLE91ciB2ZXQgc3RlcHMgb3V0LiwyLDQxLDIxLjMyLDIyLjMsMjYuNDQsMjcuNjINCjcsVix2ZXN0LEEgQ29uY2VydCBmb3IgUGV0cyxTaGUgd2VhcnMgYSBwdXJwbGUgdmVzdC4sMiw0MSwzMy41NiwzNC42NiwzOS43LDQwLjgyDQo3LFYsdmlvbGluLEEgQ29uY2VydCBmb3IgUGV0cyxTaGUgcGxheXMgdGhlIHZpb2xpbi4gVGhlIGFuaW1hbHMgc2luZyEsMiw0MSw0Ny41Niw0OS4wMiw1NC4yMyw1NS42Ng0KOCxXLHdvbGYsQSBEcm9wIG9mIFRpbWUsQSB3b2xmIHN0b3BzIGJ5IGEgdHJlZS4sMiw0Nyw4Ljc4LDkuNTgsMTUuMTYsMTYuMjMNCjgsVyx3ZWIsQSBEcm9wIG9mIFRpbWUsSGUgc2VlcyBhIHNpbHZlciB3ZWIuLDIsNDcsMjMuMTgsMjQuMTQsMjcuOTcsMjguOTYNCjgsVyx3YXRlcixBIERyb3Agb2YgVGltZSxBIGRyb3Agb2Ygd2F0ZXIgZmFsbHMuLDIsNDcsMzUuNjUsMzYuNzMsNDAuOTUsNDIuMTQNCjgsVyx3YXRjaCxBIERyb3Agb2YgVGltZSxQbGlwISBJdCBsYW5kcyBvbiBteSB3YXRjaCEsMiw0Nyw0OS4yNyw1MC4yNSw1NC4xNiw1NS4xOQ0KOCxYLGZveCxTaXggTGl0dGxlIExpZ2h0cyxBIGZveCBoYXMgYW4gaWRlYS4sMiw1MSw5LjExLDEwLjE0LDE1LjM0LDE2LjU5DQo4LFgsYm94LFNpeCBMaXR0bGUgTGlnaHRzLEhlIGZpbmRzIGEgbGl0dGxlIGJveC4sMiw1MSwyNC43OCwyNS45NCwzMC41MiwzMS42Ng0KOCxYLHNpeCxTaXggTGl0dGxlIExpZ2h0cyxIZSBjb3VudHMgc2l4IGxpdHRsZSBzdGFycy4sMiw1MSwzOS4xNSw0MC4xOSw0NC42OSw0NS45Mg0KOCxYLHdheCxTaXggTGl0dGxlIExpZ2h0cyxUaGV5IGFyZSBtYWRlIG9mIHdheC4gU2l4IHN0YXIgY2FuZGxlcyEsMiw1MSw1Mi43LDUzLjgzLDU4LjM0LDU5LjY4DQo4LFkseW8teW8sQSBSaWRlIG9uIHRoZSBXYXZlcyxJIHBhY2sgbXkgeW8teW8uLDIsNTQsOS41LDEwLjg4LDE1Ljk4LDE3LjQ1DQo4LFkseWFrLEEgUmlkZSBvbiB0aGUgV2F2ZXMsQSB5YWsgY2FycmllcyBteSBiYWcuLDIsNTQsMjMuNzUsMjQuNzcsMjguOTQsMjkuOTkNCjgsWSx5b2d1cnQsQSBSaWRlIG9uIHRoZSBXYXZlcyxXZSBzdG9wIGZvciBzb21lIHlvZ3VydC4sMiw1NCwzNS45OCwzNy4xOCw0Mi4wLDQzLjM3DQo4LFkseWFjaHQsQSBSaWRlIG9uIHRoZSBXYXZlcyxUaGVuIHdlIHNhaWwgYXdheSBvbiBhIHlhY2h0ISwyLDU0LDUwLjM4LDUxLjM2LDU2LjI0LDU3LjI4DQo4LFosemlwcGVyLFRoZSBTdHJpcGVkIFN1cnByaXNlLEkgY2xvc2UgdGhlIHppcHBlciBvbiBteSBiYWcuLDIsNTgsOC43NywxMC4wMywxNC42OSwxNS44MQ0KOCxaLHplcm8sVGhlIFN0cmlwZWQgU3VycHJpc2UsSSBjb3VudCB6ZXJvIHN0cmlwZXMgYXQgaG9tZS4sMiw1OCwyMy44MiwyNS4xLDI5Ljk2LDMxLjEzDQo4LFosem9vLFRoZSBTdHJpcGVkIFN1cnByaXNlLFdlIHZpc2l0IHRoZSB6b28uLDIsNTgsMzYuODUsMzcuOTIsNDIuNTQsNDMuNzQNCjgsWix6ZWJyYSxUaGUgU3RyaXBlZCBTdXJwcmlzZSxMb29rIGF0IHRoZSB6ZWJyYSEgU28gbWFueSBzdHJpcGVzISwyLDU4LDQ5Ljc5LDUxLjA0LDU2LjAzLDU3LjE2DQo=\">104 từ và mốc ghi âm</a><h2>Unit 1</h2><article><b>A · The Little Raft</b><br>apple, ax, ant, alligator<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1rdKmiLwSaso1eckWGffuQmay53YgLamw/view\">Video A</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1yFVqdIgE4Ynu00YwslD6FBZtypQj59Q_/view\">CD 1 · Track 04</a></article><article><b>B · A Bed for Bird</b><br>bear, bird, bed, banana<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Kyf6TiEhETEG9hD9T1tsmR0_AsNSAATQ/view\">Video B</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1YPhCmV8V8-Yowa8arkFSbpDRAgPDsbbv/view\">CD 1 · Track 08</a></article><article><b>C · The Secret Message</b><br>cat, cup, car, computer<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1C8HRjCFJCN6aGSYAfXBA9B-DrvMpBsoo/view\">Video C</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1cl4vexX9l-YG-XY3Wk5DfrWfWPfpbqPC/view\">CD 1 · Track 11</a></article><h2>Unit 2</h2><article><b>D · A New Friend</b><br>dog, desk, doll, duck<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/17gEqFIxgJZaoVizwM_BIyN0cTeoTr5Jt/view\">Video D</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1bKujPiGuEva0zoEvIslkE3wNmDm4_EjW/view\">CD 1 · Track 16</a></article><article><b>E · A Letter for Ellie</b><br>egg, elbow, envelope, elephant<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1SMHgtncWPvMAT6eKRI2a5_K3qRtH7hbW/view\">Video E</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1xC6Oah5nDHip-rgHe5AHOctaadHrqAWy/view\">CD 1 · Track 20</a></article><article><b>F · The Coolest Lunch</b><br>fish, fan, farm, fork<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1pQU6fNo2b840eGyNKetxqIg_l6OC_xVK/view\">Video F</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Q10XHBM49hBDqJgOklafK6iVr4LPWRv0/view\">CD 1 · Track 24</a></article><h2>Unit 3</h2><article><b>G · The Birthday Bell</b><br>gorilla, goat, gift, girl<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/186WP8tkY7zPratnV4YMdWQNbNQlfiBXJ/view\">Video G</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/15sopl3j2gMJooK3C-BUyXKar4BaRLjfU/view\">CD 1 · Track 33</a></article><article><b>H · A Windy Picnic</b><br>horse, hat, house, hot dog<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1t969Vv9CsEiYhPelw6AxF_9K8fIJbfxh/view\">Video H</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1H5FcisK6sjpVo71fdaEYKqhCPISnVSxV/view\">CD 1 · Track 37</a></article><article><b>I · A Winter Drawing</b><br>insect, ink, igloo, iguana<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1M_bqkcx_SyO2yFdtbrc-jXaj6Xw9cq4S/view\">Video I</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1N4h4_jfVCt2lq3LhzmgTu6KHCKLKE2fh/view\">CD 1 · Track 41</a></article><h2>Unit 4</h2><article><b>J · A Trip to Snow Hill</b><br>jet, jam, juice, jacket<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1PeryhWKRpjxhU1q7pcXWeXkVSZnLvGX1/view\">Video J</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/191Za68feYYvq9BbtR2pZLtzQZx7asyp4/view\">CD 1 · Track 46</a></article><article><b>K · The Key to the Sky</b><br>kangaroo, key, king, kite<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1x86S4YGqBtlrNDCtDFymALAfoTHBzu87/view\">Video K</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1cM28Ar0KxOhTlxRGrstZgVdqowC9QNr8/view\">CD 1 · Track 49</a></article><article><b>L · The Night Light</b><br>lion, lamp, leaf, lemon<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1zJmhFs4boWtVjTdXcSgH2Eq4DtlIxc-X/view\">Video L</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1nKs774KSMqW-3w0c_OSwiK15lLal_TCU/view\">CD 1 · Track 53</a></article><h2>Unit 5</h2><article><b>M · The Little Shop</b><br>monkey, milk, money, mouse<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1fGvkXpv5VLphD03g9Ss5eP-3uxLwq7lP/view\">Video M</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1v-kWMOd8wHwdAaeJNPZvJs8D8BrvWNao/view\">CD 2 · Track 03</a></article><article><b>N · The Missing Nut</b><br>nut, net, nest, nose<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1mfySu630B8u3cLKmXtbjxmQj2h6A7M69/view\">Video N</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1yQuzTU8ZfsIPTlr78ficNp9EOgMhq0D_/view\">CD 2 · Track 07</a></article><article><b>O · The Olive Race</b><br>octopus, ox, olive, ostrich<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1c5uPRutsp1D8xDhpmGyuzGDX19PiscdN/view\">Video O</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1ltgpEPoQ5I8aig16L-v1miqda5gCMWeT/view\">CD 2 · Track 10</a></article><h2>Unit 6</h2><article><b>P · A Picnic Invitation</b><br>peach, pen, panda, pineapple<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/114DYEBoB_bXOijuYXdq2usL8vEVghzXc/view\">Video P</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Z8YB9qm-k3P51I_wO6F7ynOFt6QLeQ_0/view\">CD 2 · Track 15</a></article><article><b>Q · The Royal Riddle</b><br>queen, quiz, quilt, question<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1zjA-PoD2FR5P51IoN0u7dMfqPMCd06C0/view\">Video Q</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1sIRA4-Awd1WIkEvCGYDxWCPF0cARQ7dD/view\">CD 2 · Track 19</a></article><article><b>R · A Garden Helper</b><br>rabbit, rose, rice, robot<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1E6t3ks0hjX2DM_LIBoF_5zdUaqaPnQDT/view\">Video R</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1z2fSwZt35MqE5iUZQdllSZki8cOFqc2i/view\">CD 2 · Track 22</a></article><h2>Unit 7</h2><article><b>S · The Soapy Surprise</b><br>seal, sun, soap, socks<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1GlRttshBdaCP1m_VM0eRTrn5S5Lts4IY/view\">Video S</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1VeqZiKXD7yvg0vlcb8FEXcY8UqMS50k-/view\">CD 2 · Track 31</a></article><article><b>T · The Campfire Story</b><br>turtle, tent, tiger, teacher<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1P39qS0-69pjbvhW_unSHSCxZKKVQI9SS/view\">Video T</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/17s6IBIO9Yj0cS-H_rI1UzpiZL07gn70N/view\">CD 2 · Track 34</a></article><article><b>U · The Big Game</b><br>umbrella, up, uncle, umpire<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1vOCheNlJ-UNpSGGi0QQeW7VC8wdsm4iB/view\">Video U</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1a7rNC8DgJCu6YhESUtJVnqJHgJiJbC2w/view\">CD 2 · Track 37</a></article><article><b>V · A Concert for Pets</b><br>van, vet, vest, violin<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1U3uX9uKLjG3y2zct1M0mzrkvkWL2eMrB/view\">Video V</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Hxa_ohtHVd9OEt1zT6kIASZ_bFoks0Qh/view\">CD 2 · Track 41</a></article><h2>Unit 8</h2><article><b>W · A Drop of Time</b><br>wolf, web, water, watch<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1JfyvA98W7lJksiFojEkGAfSdWvsCYM_r/view\">Video W</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1xTI0a3LFhcttk9c86wdTuTQS-1scQbn0/view\">CD 2 · Track 47</a></article><article><b>X · Six Little Lights</b><br>fox, box, six, wax<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1PF_XjdtFA0ZkdgO79J4sgVUow421z4zU/view\">Video X</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/16n--A8cU7gfSP73BEfOQlX0ku6BVMpl8/view\">CD 2 · Track 51</a></article><article><b>Y · A Ride on the Waves</b><br>yo-yo, yak, yogurt, yacht<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1nUKAMJ8peSYMejwixTAWx2x43NUsw_ev/view\">Video Y</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1YxiHS5GzHbHjNTksUXGaTa8Cz7a6fZlz/view\">CD 2 · Track 54</a></article><article><b>Z · The Striped Surprise</b><br>zipper, zero, zoo, zebra<br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1OM27nP4P2t5Ou4gzPi8lBdyVA5qGZksP/view\">Video Z</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1lh0FS6Cfvjug3ALyDHahz47Pniz5x1jU/view\">CD 2 · Track 58</a></article><h2>CD 1</h2><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1PaCICb2jz7LwawamEf9eaWH2wysNWI3h/view\">Track01</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1KoelCNtLC4kb7WpXGZSm86FbzZUVCL7J/view\">Track02</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/18as1Hif4g0YFb7lvV3A2mLU58VBovQiP/view\">Track03</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1yFVqdIgE4Ynu00YwslD6FBZtypQj59Q_/view\">Track04</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1tNXwBRtoC6LaQQnZ0hD-dY4H8JDF6tLA/view\">Track05</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1oXS9LG8s9TMRKj3wK7fQwuwwZJmc6f-U/view\">Track06</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1fgvn1_l58KN6NU2NimN0aCCMrzwC6qjZ/view\">Track07</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1YPhCmV8V8-Yowa8arkFSbpDRAgPDsbbv/view\">Track08</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1-3V8pZ3q7eciw6EH4I9OtC7SZsr2Ehyk/view\">Track09</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/17Jp73DO32ZDc9DRW31RDtcoc2ERLfl7h/view\">Track10</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1cl4vexX9l-YG-XY3Wk5DfrWfWPfpbqPC/view\">Track11</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1-o56cJKJLIn8Qcy0C2uT93-Qcxf59WJL/view\">Track12</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1FLOTWozym6sjXxhuxWfZY60WgpMITbmR/view\">Track13</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/16dVDS_Thlw8Dl2UCrAaIG3Gs9_n66dSO/view\">Track14</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1wp--3qWxn1g4_ibLar8FVgK5N8-8zQVN/view\">Track15</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1bKujPiGuEva0zoEvIslkE3wNmDm4_EjW/view\">Track16</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1BTaFwpSfWU-k1cM_0KbkG-F90-gk6Xgw/view\">Track17</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1gU4OUZl4UfK7Ru9WY_NKuKD6KT7OoHUO/view\">Track18</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1zjPOQXiGQ1H2T8XjtcU4-GEHd07rYFpU/view\">Track19</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1xC6Oah5nDHip-rgHe5AHOctaadHrqAWy/view\">Track20</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1-hacrx2dJzT5vZn4LA2Ha-bVfVaAHKdK/view\">Track21</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1GaQA01hn_c1NLdY-W2lEz2DhD8QFZggS/view\">Track22</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Y7Ze6t7qsXmw7epdvXrAoQTHc5RHQG_E/view\">Track23</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Q10XHBM49hBDqJgOklafK6iVr4LPWRv0/view\">Track24</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1E5oEgHsIt7kdh1M6OoSsqWAClUaQYO3Q/view\">Track25</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1RGJ1n7duqZmkkPqDs32oll69mrYdUN01/view\">Track26</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1TCYuV1d13LLoH_feYMMbnksXxyBrW1Zb/view\">Track27</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1WHNSFpVg74VWS7Y6wmS7nwuPM7aOWYj7/view\">Track28</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1a9FuctgzFRcsgdlqh-xbVJWsi0W1_mjb/view\">Track29</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1WSTY2GzqhjdyHfEOIW1yLCTpjRCL1ZLX/view\">Track30</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/10ld95b49ZzbkwLhDNjiR6tsZMIp90JbF/view\">Track31</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/15bQNzGZR23yuj8Aq3B5VD10VEYRIS6LO/view\">Track32</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/15sopl3j2gMJooK3C-BUyXKar4BaRLjfU/view\">Track33</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1j6QYI-g5z1coh6rOzzrYQyR6IMt5o_66/view\">Track34</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1yw8A2Ha7FQXsNIyRSAzu-YZawGOFC0rM/view\">Track35</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1X54yaOmgrqKknDv9Wjq0W1h6qo-WCtEf/view\">Track36</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1H5FcisK6sjpVo71fdaEYKqhCPISnVSxV/view\">Track37</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1qXMB598BGV5WggJjHOkaz-agZPuiLzEC/view\">Track38</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1mYVPS8-Et1wEREOFxMckTCfMFqbzsBhY/view\">Track39</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1NggLcKJdKTsoXzxbaqm-Nsd8rFxaBCNW/view\">Track40</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1N4h4_jfVCt2lq3LhzmgTu6KHCKLKE2fh/view\">Track41</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1PklIj81j8cdmLVHWOo0bV1dzNJBK9cit/view\">Track42</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1rS-AIrSEiglg-Z6ovwtVGYu4QqGi6VLy/view\">Track43</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1NJwZ_bzRhLDbCk4470NjpeDhojHaUyem/view\">Track44</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1l3Z6VuF9g5wCBUK-IEq91lCwaffljc57/view\">Track45</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/191Za68feYYvq9BbtR2pZLtzQZx7asyp4/view\">Track46</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/180B6fN-cFLhm5MepPcSP3AB2m-yP1G_U/view\">Track47</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1rbTWqS4mvSI6wE2AaDgMbYV_ZBMuN0tV/view\">Track48</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1cM28Ar0KxOhTlxRGrstZgVdqowC9QNr8/view\">Track49</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/143t3bUUbgIhH0_TMMPnesWAStB3NVA8r/view\">Track50</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1crMxsaiCJA8rsrZcu-z1A8oTi5vXVc-B/view\">Track51</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1TxvIOTOmoTfLROR9KVb0noFxpPUeE6pH/view\">Track52</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1nKs774KSMqW-3w0c_OSwiK15lLal_TCU/view\">Track53</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1me8ZVnTQXVSg7v1AzPvKjlogZ9J-LhDt/view\">Track54</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1VNxJIzLKJahX0mob8HyyvwlE3MnuQ307/view\">Track55</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1j6M4SAsKriAucNyuOnN7_h1M2fKqV_D2/view\">Track56</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1CLq7HyA_EejfvaW6flOWwOllk9laFoMn/view\">Track57</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1LHGDOTrWZR3JyCRczuEs3VOVwgQOKocx/view\">Track58</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/19bvbfsY6uxBFYcLGiU-cMt58EcNktu92/view\">Track59</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1OgHjDKg7dHYDLGQjNWq_YWXGJIc2iayv/view\">Track60</a><h2>CD 2</h2><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1ZqtmuibQtprtHhUJ3cPsW9Inc_GMm_ra/view\">Track01</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1m1K7pEQep199H-AYiHdrrUAy00RAXEKd/view\">Track02</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1v-kWMOd8wHwdAaeJNPZvJs8D8BrvWNao/view\">Track03</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1YlgRG5mn8woD_WAr9T3You5fjOWK5pwE/view\">Track04</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1KV_Wa5wCAVX29q1Kg5dRaiOksvm1aX3c/view\">Track05</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1H7Rr9OXl9FRiC4oi5iMW14rGePJ_FT4D/view\">Track06</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1yQuzTU8ZfsIPTlr78ficNp9EOgMhq0D_/view\">Track07</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1s_ZBb7QycatgQokyRwcKWWUL5AhzCmWh/view\">Track08</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1wR7cebFRebMw9TlZ5X61oC56fWDbndhK/view\">Track09</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1ltgpEPoQ5I8aig16L-v1miqda5gCMWeT/view\">Track10</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1M4zmT38P2J-tJ-gX02I89xiUCjcdi5n0/view\">Track11</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1f5wYla3WqcN0-hdjpyrT9Wh0lpSUhSKf/view\">Track12</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1PY3nqFqGhdFIvAWqNL5zTmUOLE35Kdpz/view\">Track13</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1PU7--NRveXBWWjMRWI1TYnfhMmzKi5PQ/view\">Track14</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Z8YB9qm-k3P51I_wO6F7ynOFt6QLeQ_0/view\">Track15</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Xvu8PigTXkwA9yvI8cw3a0e0TDYeJCgR/view\">Track16</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1b0ffcjKAxrry_lnVmCMksQQtcGJvwrBV/view\">Track17</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1-Z7jSXjPi-ZkS-TFPWL7rImMHnTzP0z-/view\">Track18</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1sIRA4-Awd1WIkEvCGYDxWCPF0cARQ7dD/view\">Track19</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1kVaSHEwDq1_MkAaco3EUTzUFSIW5jjQN/view\">Track20</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1BFW-Mg43wRXNcUKQmeS6Kaq7uMXsRlUa/view\">Track21</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1z2fSwZt35MqE5iUZQdllSZki8cOFqc2i/view\">Track22</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1UCxhuKw8xnUEAZjxfp9bcsDC_ibXvnY-/view\">Track23</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1hM1aB5I3z0vZYpl80WOOA6GeSn1hTJgQ/view\">Track24</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1-G9YOSiSyfWJowi4pZMeE2PCJc22Or9M/view\">Track25</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/170JOYE_pUNDpSP7VKzSycr9PqvNaPurW/view\">Track26</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/139qoqzIALUArevzHIUwCdAVFqMcVWJpF/view\">Track27</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1StGmnLFffDF5E946m1FEptgvd1lCRmi9/view\">Track28</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1XtzGWZWTZ-R_w1CKtPLud9Y0T6gl9stw/view\">Track29</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/11txMHWG8S5tQBcbmxKnQ0zKxaccKNVQU/view\">Track30</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1VeqZiKXD7yvg0vlcb8FEXcY8UqMS50k-/view\">Track31</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1BSDznAiCnCb8-mbhDbNNTeXVjGqWhv2t/view\">Track32</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/16LpG5OD2ClBCZcMJx7LGxkdiEtArHvwG/view\">Track33</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/17s6IBIO9Yj0cS-H_rI1UzpiZL07gn70N/view\">Track34</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1keYR9Doxyynv-VHH3my9wKZ34QB67FH8/view\">Track35</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1gRQpyQUCMJhzwb95jw0y8Ida6ZpC0HD7/view\">Track36</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1a7rNC8DgJCu6YhESUtJVnqJHgJiJbC2w/view\">Track37</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1TTdIlKwPe88IiDP19mr2Ofdx42FMFJOv/view\">Track38</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/11ULhhnrIqXIJA55_iAOuN-sWD1LZSB-x/view\">Track39</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1TQND9UwptTB0DaDSVLFrvKlV1ChxMe71/view\">Track40</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Hxa_ohtHVd9OEt1zT6kIASZ_bFoks0Qh/view\">Track41</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1ur7TXFqHa0Ny3Ocv-T-3s440cn8xPBz4/view\">Track42</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1596cReW4yyg9pl34wkcXiefClw7z2_FT/view\">Track43</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1MYSB6Qf-QvpjGPxI5XcDi9j3ZDRlsKv3/view\">Track44</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1Cth7Cy5wot0TVBTNeHMVDBVkTvfP3NZ0/view\">Track45</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1hFaVIYQzhX3Ty70oWZUuFK-mOUCQXgP3/view\">Track46</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1xTI0a3LFhcttk9c86wdTuTQS-1scQbn0/view\">Track47</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1p9TrZlCi85YWd7tBXXlEtfoNn7haEjjq/view\">Track48</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1dzj1pEGIbqKsE9ovQOkm7R-iLheJ8lRp/view\">Track49</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1qZ9kYbbt423510qp-h7dI1RpkAhyqJIV/view\">Track50</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/16n--A8cU7gfSP73BEfOQlX0ku6BVMpl8/view\">Track51</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1k1KCKXvfsT0y1dd08Uu-ia6GX7LIKkO8/view\">Track52</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/19kRu4yi1vm0gA42Sq4_Qq13sWcGXZgKv/view\">Track53</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1YxiHS5GzHbHjNTksUXGaTa8Cz7a6fZlz/view\">Track54</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1AH_ymqU1MfrdPqzdZ5ixS8tFE_HKU5_X/view\">Track55</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1mX9fEKtoQwFMJdqmy1eodelEgf3jNHET/view\">Track56</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1UflY0QTfecifUYZCmwcDXgPoz5WjSLsl/view\">Track57</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1lh0FS6Cfvjug3ALyDHahz47Pniz5x1jU/view\">Track58</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1ezgh0mukYk_VSEaAt8yTFuHyX6Eb4IS1/view\">Track59</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1ZvIhzRlRjE2HVsiz7lDEw5q-E0uAKVN3/view\">Track60</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1dDhD3T-zcBv_YpkP02ez9txWUa6SlRxq/view\">Track61</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1i_xJuUx6-LuW6qImtijZWtA5SBs_Kfy7/view\">Track62</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1GCjmlW6PdiIJb357DP5WTVJOKjJCwNEW/view\">Track63</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/11qJoLTRH8pVzvINx88u6LDTBK3LDWj50/view\">Track64</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1W51OEEh8RGg3UfBkC4u6jlQ6a81b47iB/view\">Track65</a></html>"],{type:'text/html;charset=utf-8'}))
+</script><style>.lib318 nav.tabs319 button{padding:0 clamp(6px,1.4vw,16px);font-size:clamp(13px,3.3vw,18px)}
+.lib318 nav.tabs319{gap:5px}
+.lib318 nav.tabs319 button:last-child{background:#5b408b;color:white}
+.u320{position:fixed;inset:0;z-index:25;overflow:auto;color:#392b61;background:linear-gradient(#fcf9ffe8,#eae3f6ec),url(https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/opw/bg0.webp) center/cover;font:600 16px/1.35 'Nunito',system-ui,sans-serif;text-align:center;padding: max(10px,env(safe-area-inset-top)) 10px 30px}
+.u320 *{box-sizing:border-box}
+.shell320{max-width:1060px;margin:auto}
+.u320 header,.line320,.u320 nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:12px 0}
+.u320 header{justify-content:space-between;margin-top:0;flex-wrap:nowrap}
+.u320 small{font-weight:800;font-size:12px;letter-spacing:1.3px;color:#78618c}
+.u320 strong{display:block;font-size:clamp(19px,3vw,30px);font-family:Georgia,serif}
+.u320 button,.u320 select{appearance:auto;font:inherit;letter-spacing:normal;cursor:pointer;color:#432f62;border:2px solid #fff;border-radius:18px;padding:9px 16px;min-height:44px;background:#fffaf4;box-shadow:0 3px 0 #d7c6db,0 5px 12px #47227810;touch-action:manipulation}
+.u320 button:active{transform:translateY(2px)}
+.u320 .on,.u320 nav .on{background:#6a469b;color:white}
+.u320 .sea,.u320 .yes{background:#22786b;color:white}
+.u320 nav button{font-size:23px;padding:5px 22px}
+.tiles320{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0}
+.u320 .tile320{border:4px solid white;display:grid;justify-items:center;gap:4px;padding:16px;border-radius:26px;background:linear-gradient(150deg,var(--t),white)}
+.tone0{--t:#ffe1df}.tone1{--t:#c9eee4}.tone2{--t:#fff0bd}.tone3{--t:#dbdafe}
+.u320 button img{display:block;object-fit:contain;width:100%;height:clamp(80px,15vh,154px);filter:drop-shadow(0 5px 4px #48285019);pointer-events:none}
+.tile320 span,.u320 h3 span{color:#ac6302;letter-spacing:4px;font-size:20px}
+.u320 h3,.u320 p{margin:14px auto}
+.lesson320{display:grid;grid-template-columns:1.48fr 1fr;gap:15px;align-items:center}
+.u320 video{width:100%;aspect-ratio:16/9;display:block;border-radius:22px;background:#433258;box-shadow:0 4px 10px #49266429}
+.u320 audio{max-width:100%;height:43px}
+.pics320{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.u320 .pics320 button{background:white;min-width:0;padding:10px 2px;font-size:19px}
+.u320 .pics320 .selected{border-color:#edaf36;background:#fff6d5}
+.u320 .paper320{overflow:auto;background:#d6cbe1;border-radius:14px;height:calc(100dvh - 235px);min-height:310px}
+.paper320>div{position:relative;margin:auto}
+.paper320 img{display:block;width:100%}
+.paper320 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.quiz320{max-width:800px;margin:4vh auto;padding:24px;background:#ffffff94;border:3px solid white;border-radius:28px}
+.quiz320 progress{display:block;width:100%;accent-color:#63947a;margin:12px 0}
+.u320 .cue320{font-size:clamp(34px,6vw,62px);background:transparent;box-shadow:none;border:none}
+.cue320 small{font-size:22px}
+.u320 .cue320 img{height:13vh}
+.opts320{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.u320 .opts320 button{font-size:clamp(45px,7vw,85px);min-width:0;min-height:108px}
+.u320 button:disabled{opacity:.38}
+.u320 aside{color:#922e49}
+@media(max-width:720px){
+.tiles320{grid-template-columns:repeat(2,1fr);gap:12px}
+.u320 header small{font-size:9px;letter-spacing:.4px}
+.u320 header strong{font-size:17px}
+.u320 button,.u320 select{padding:6px 10px;font-size:14px}
+.u320 nav button{padding:4px 16px}
+.u320 .tile320{padding:10px}
+.u320 button img{height:90px}
+.lesson320{grid-template-columns:1fr;gap:0}
+.u320 .pics320 button{font-size:15px;padding:6px}
+.pics320 button img{height:72px}
+.u320 .line320{gap:6px}
+.quiz320{padding:12px}
+.opts320{gap:6px}
+.u320 .opts320 button{padding:4px}
+.u320 .paper320{height:calc(100dvh - 310px)}
+}
+.u320 select{width:auto;max-width:56%}
+.u320 video[poster]{background:linear-gradient(150deg,#fff8dd,#eddbff);object-fit:contain}
+.u320 .hit320{position:absolute;width:38%;height:19%;min-height:0;background:transparent;border:0;box-shadow:none}
+.u320 .hit320.selected{outline:3px dashed #30978288}
+.u320 canvas{z-index:1}
+.circle320{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.u320 .circle320 button{border:4px solid transparent;min-width:0;padding:6px;background:#fff;border-radius:50%;aspect-ratio:1}
+.u320 .circle320 img{height:100%;max-height:120px}
+.u320 .circle320 .circled{border-color:#189074;background:#d5fff1}
+.u320 .circle320 .miss320{opacity:.5}
+@media(max-width:600px){.circle320{grid-template-columns:repeat(2,1fr)}.u320 .circle320 button{aspect-ratio:auto}.u320 .circle320 img{height:74px}}
+</style><style>
+.u320 .paper320 img{aspect-ratio:auto 975/1260}
+.u320 button.selected{outline:3px solid #efb43e;outline-offset:-3px}
+.u320 button{transition:transform .11s ease,background-color .12s ease}
+.u320 button:active{transform:scale(.97)}
+.u320 .quiz320{margin:clamp(8px,3vh,30px) auto}
+.u320 #reply320{min-height:1.5em}
+.u320 video{object-fit:contain}
+.u320 .opts320 button img,.u320 .pics320 button img{max-width:100%}
+@media(prefers-reduced-motion:no-preference){
+.u320 .opts320,.u320 .pics320,.u320 .tiles320{animation:show322 .16s ease-out}
+.u320 .yes img,.u320 .selected img,.u320 .circled img{animation:pop322 .28s ease-out}
+@keyframes show322{from{opacity:.45;transform:translateY(5px)}}
+@keyframes pop322{50%{transform:scale(1.075)}}
+}
+@media(max-height:520px) and (orientation:landscape){
+.u320 .quiz320{margin:3px auto;padding:5px}
+.u320 .quiz320 progress{margin:3px auto;height:8px}
+.u320 .cue320{font-size:32px;padding:1px}
+.u320 .cue320 img{height:40px;display:inline-block;vertical-align:middle;width:70px}
+.u320 .opts320{margin:4px auto}
+.u320 .opts320 button{min-height:66px;font-size:39px;padding:4px}
+.u320 .opts320 img{height:17vh}
+.u320 header,.u320 h3{margin:3px 0}
+.u320 .paper320{min-height:190px}
+}
+</style><style>.welcome321{display:flex;align-items:center;justify-content:center;gap:18px;color:#634b7e;margin-bottom:10px}
+.welcome321 img{width:53px;height:100px;object-fit:contain}
+.welcome321 b{font:700 clamp(21px,3vw,32px) Georgia;color:#512e75}
+.u320 .tag321{font-size:14px;color:#fff;background:#684695;padding:7px 16px;border-radius:50px}
+.u320 .tiles320{margin:10px 0;gap:12px}
+.u320 .tile320{padding:10px}
+.u320 .tile320 img{height:clamp(64px,11vh,120px)}
+.trip321{background:linear-gradient(#fff8f6dc 5%,#efe6ffd9 75%,#d9ede1c9),url(https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/books318/scene0.webp) top left / 200% 200%}
+.trip321 .shell320{max-width:1100px}
+.path321,.road321,.ctrl321{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto}
+.path321 span,.road321 span{color:#79658f;border-radius:99px;background:#ffffffab;padding:5px 15px}
+.path321 span{font:bold 22px Georgia}
+.road321 span{font-size:15px}
+.trip321 .current{color:white;background:#684493;box-shadow:0 2px 0 #442a69}
+.trip321 .passed{background:#ddfbef;color:#236754}
+.play321{display:grid;grid-template-columns:25% 1fr;align-items:center;gap:18px;margin:20px 0}
+.fairy321{display:flex;align-items:center;flex-direction:column-reverse;gap:10px}
+.u320 .fairy321 button,.u320 .flash321{background:none;border:none;box-shadow:none;padding:0}
+.u320 .fairy321 img{height:clamp(150px,37vh,385px);width:auto;max-width:100%;object-fit:contain}
+.bubble321{background:#fffcf5;padding:15px;border:2px solid #f4cb94;box-shadow:0 5px 15px #60356710;border-radius:25px;color:#4b2c66;font-size:clamp(18px,2vw,24px);line-height:1.3;min-height:90px;width:100%;display:grid;place-items:center;overflow-wrap:anywhere}
+.stage321{background:radial-gradient(ellipse at center,#fff,#fff7eb);border:5px solid #fff;border-radius:32px;box-shadow:0 8px 30px #54296b1a;min-height:clamp(300px,52vh,590px);overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-width:0}
+.stage321 video{border-radius:20px;max-height:60vh;box-shadow:none}
+.stage321:has(video){min-height:0}
+.gate321:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;background:#2a145344}
+.u320 .flash321 img{height:clamp(145px,31vh,350px);width:min(45vw,460px);margin:auto}
+.u320 .flash321 strong,.prompt321,.prize321 strong{font:bold clamp(35px,5vw,64px) Georgia;margin-top:12px}
+.prompt321{font-size:clamp(22px,3vw,40px);margin:8px auto}
+.dots321,.prize321 div,#found321{color:#c88515;letter-spacing:3px;margin:10px 0}
+.prize321 div{font-size:42px}
+.prize321{padding:16px}
+.choice321{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 18px 22px;width:100%}
+.choice321.c3{grid-template-columns:repeat(2,1fr)}
+.u320 .choice321 button{min-width:0;border:3px solid #efe2fc;background:#fff;border-radius:24px}
+.u320 .choice321 img{height:clamp(72px,18vh,190px)}
+.u320 .c3 img{height:clamp(58px,14vh,155px)}
+.u320 .choice321 .win321{border-color:#2c9d76;background:#d8ffed;opacity:1}
+.u320 .choice321 .hint321{border-color:#f1ac31;background:#fff1c5}
+.u320 .choice321 .retry321{opacity:.36}
+.u320 .ctrl321 button{font-size:15px}
+.held321 .choice321{opacity:.55}
+@media(prefers-reduced-motion:no-preference){
+.talk321 img{animation:float321 1.6s ease infinite}
+@keyframes float321{50%{transform:translateY(-5px)}}
+.choice321,.flash321,.prize321{animation:show322 .21s ease-out}
+.win321 img,.hint321 img{animation:pop322 .45s ease-out 2}
+}
+@media(max-width:700px){
+.welcome321{font-size:13px;gap:5px}
+.welcome321 img{height:74px}
+.u320 .tag321{font-size:12px;padding:5px 10px}
+.play321{grid-template-columns:100%;margin:7px auto;gap:5px}
+.fairy321{flex-direction:row;justify-content:center;gap:8px}
+.u320 .fairy321 img{height:clamp(84px,15vh,144px);width:72px}
+.bubble321{font-size:18px;min-height:74px;padding:9px}
+.path321,.road321,.ctrl321{gap:5px;margin:7px auto}
+.path321 span{font-size:18px}
+.road321 span{padding:6px 7px;font-size:clamp(10px,3.1vw,14px)}
+.stage321{min-height:clamp(238px,39dvh,390px);border-radius:22px}
+.u320 .flash321 img{height:clamp(125px,20dvh,230px);width:65vw}
+.choice321{padding:6px 6px 18px;gap:6px}
+.u320 .choice321 button{padding:5px;border-radius:17px}
+.u320 .choice321 img{height:clamp(66px,13vh,110px)}
+.u320 .c3 img{height:clamp(65px,11vh,96px)}
+.u320 .ctrl321 button{font-size:13px;padding:7px}
+}
+@media(orientation:landscape) and (max-height:540px){
+.trip321{padding:4px 9px}
+.trip321 .shell320{max-width:850px}
+.trip321 header{margin:0}
+.trip321 header small{display:none}
+.trip321 header strong{font-size:16px}
+.path321{display:none}
+.road321{margin:3px}
+.road321 span{font-size:12px;padding:2px 9px}
+.play321{grid-template-columns:26% 1fr;margin:3px 0;gap:9px}
+.stage321{min-height:54dvh;border-radius:18px}
+.fairy321{flex-direction:column-reverse;gap:3px}
+.bubble321{font-size:15px;min-height:50px;padding:4px}
+.u320 .fairy321 img{height:34vh}
+.u320 .flash321 img{height:31vh}
+.u320 .flash321 strong{font-size:26px;margin:2px}
+.u320 .stage321 video{max-height:54dvh;background:#41285b}
+.u320 .choice321 img{height:20vh}
+.u320 .c3 img{height:14vh}
+.u320 .choice321 button{padding:2px}
+.choice321{padding:2px 10px 8px;gap:7px}
+.prompt321,.dots321{font-size:18px;margin:2px}
+.ctrl321{margin:5px}
+.trip321 header button,.trip321 .ctrl321 button{font-size:13px;min-height:37px;padding:4px 10px}
+}
+</style><style>.area322{width:100%;padding:14px;display:grid;justify-items:center;align-items:center;gap:10px}
+.label322{display:flex;justify-content:space-between;align-items:center;color:#76578d;font-size:14px;width:100%;font-weight:800}
+.tally322{background:#fff0bc;color:#95570d;padding:6px 11px;border-radius:25px}
+.ask322{font-size:clamp(17px,2vw,25px);font-weight:800}
+.opts322{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px;width:100%}
+.u320 .opts322 button{background:white;padding:7px 4px;min-width:0;border:3px solid #eadcf9;position:relative}
+.u320 .opts322 button img{height:clamp(66px,13vh,122px)}
+.opts322 b,.head322 b{font-size:clamp(27px,4vw,46px);font-weight:800}
+.head322{display:flex;align-items:center;justify-content:center;gap:16px}
+.head322 img{height:clamp(65px,14vh,140px);max-width:42%;object-fit:contain}
+.u320 .opts322 .retry321{border-color:#ed956d}
+.u320 .opts322 .hint321{border-color:#f8b829;background:#fff7cf}
+.u320 .opts322 .hint321:after,.u320 .opts322 .win321:after{content:"★";position:absolute;right:5%;top:3%;color:#cb7e0b}
+.u320 .opts322 .win321{opacity:1;background:#dbf7e9;border-color:#4db081}
+.u320 .opts322:is(.color,.paint) .win321{background:#ffe1ae;color:#a44561}
+.u320 .won322 .note322{color:#22675b}
+.draw322{width:min(100%,440px,55vh);touch-action:none;background:#fffcff;border:2px dashed #c6a4df;border-radius:26px;cursor:crosshair}
+.bar322{width:min(75%,350px);accent-color:#8851af}
+.listen322{width:100%;max-height:54vh;overflow:auto;border-radius:12px;background:white}
+.listen322 img{width:100%;display:block}
+.listen322.chant{overflow:hidden}
+.listen322.chant img{margin-top:-95%}
+.media322{display:flex;gap:12px}
+.media322 [hidden]{display:none}
+.u320 .note322{font-size:14px;letter-spacing:0}
+@media(max-width:700px){
+.area322{padding:10px 6px;gap:8px}
+.label322{font-size:11px}.opts322{gap:6px}
+.u320 .opts322 button img{height:clamp(54px,9vh,86px)}
+.u320 .opts322 button{padding:4px;border-radius:15px}
+.draw322{width:min(100%,38vh)}.listen322{max-height:40vh}
+}
+@media(orientation:landscape) and (max-height:540px){
+.area322{padding:3px 8px;gap:3px}
+.area322 .label322,.u320 .area322 .note322{font-size:11px}
+.tally322{padding:0 7px}.ask322{font-size:14px}.opts322{gap:5px}
+.u320 .opts322 button{min-height:34px;padding:1px}
+.u320 .opts322 button img,.head322 img{height:12vh}
+.head322 b,.opts322 b{font-size:20px}
+.draw322{width:46vh}.listen322{max-height:32vh}
+.listen322.chant img{max-width:75%;margin:-72% auto 0}
+.media322 button{padding:2px 8px;min-height:30px}
+}
+</style></head>
 <body><div id="depth313" aria-hidden="true"><i></i></div>
 <div id="app"><div style="padding:20vh 1em;text-align:center"><h2>🏰 English Adventure</h2><p id="loading312">Đang mở vương quốc…</p><noscript>Hãy mở index.html bằng trình duyệt có JavaScript.</noscript></div></div>
 <script>
@@ -2089,7 +2322,7 @@ function initAudio(){
     const C=window.AudioContext||window.webkitAudioContext;
     if(C)audioCtx=new C();
   }
-  if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+  if(audioCtx&&['suspended','interrupted'].includes(audioCtx.state))audioCtx.resume().catch(()=>{});
 }
 function playTing(){
   try{
@@ -2169,25 +2402,86 @@ function invite(s,w,retry=false){
  })
 }
 try{window.speechSynthesis?.getVoices()}catch{}
+// External female English guidance for devices without working speech synthesis.
+const spoken323={"Choose a unit. Let’s learn together!":"001_choose_a_unit_lets_learn_together.mp3","Let’s watch a movie!":"002_lets_watch_a_movie.mp3","Listen and say it with me!":"003_listen_and_say_it_with_me.mp3","Listen. Tap the picture!":"004_listen_tap_the_picture.mp3","Wonderful! You did it!":"005_wonderful_you_did_it.mp3","Try again!":"006_try_again.mp3","One more!":"007_one_more.mp3","Great job!":"008_great_job.mp3","Well done!":"009_well_done.mp3","Look at the glowing star!":"010_look_at_the_glowing_star.mp3","Find two pictures that start with A.":"011_find_two_pictures_that_start_with_a.mp3","Trace the letter with your finger.":"012_trace_the_letter_with_your_finger.mp3","Does it start with A?":"013_does_it_start_with_a.mp3","Sing along with me!":"014_sing_along_with_me.mp3","Tap the pictures that start with A.":"015_tap_the_pictures_that_start_with_a.mp3","Color big A and little A.":"016_color_big_a_and_little_a.mp3","Find two pictures that start with B.":"017_find_two_pictures_that_start_with_b.mp3","Follow my voice to find the path.":"018_follow_my_voice_to_find_the_path.mp3","Match the pictures to the letter B.":"019_match_the_pictures_to_the_letter_b.mp3","Does it start with B?":"020_does_it_start_with_b.mp3","Find two pictures that start with C.":"021_find_two_pictures_that_start_with_c.mp3","Tap the pictures that start with C.":"022_tap_the_pictures_that_start_with_c.mp3","Color big C and little C.":"023_color_big_c_and_little_c.mp3","Find two more with the same sound.":"024_find_two_more_with_the_same_sound.mp3","Listen and tap the picture.":"025_listen_and_tap_the_picture.mp3","Which letter goes here?":"026_which_letter_goes_here.mp3","Listen to the story!":"027_listen_to_the_story.mp3","Tap the letters in order.":"028_tap_the_letters_in_order.mp3","Listen. Match each word to a picture.":"029_listen_match_each_word_to_a_picture.mp3","Find two pictures that start with D.":"030_find_two_pictures_that_start_with_d.mp3","Which one starts with D?":"031_which_one_starts_with_d.mp3","Tap the pictures that start with D.":"032_tap_the_pictures_that_start_with_d.mp3","Find two pictures that start with E.":"033_find_two_pictures_that_start_with_e.mp3","Does it start with E?":"034_does_it_start_with_e.mp3","Which one starts with E?":"035_which_one_starts_with_e.mp3","Find two pictures that start with F.":"036_find_two_pictures_that_start_with_f.mp3","Match the pictures to the letter F.":"037_match_the_pictures_to_the_letter_f.mp3","Color big F and little F.":"038_color_big_f_and_little_f.mp3","Tap the pictures that start with E.":"039_tap_the_pictures_that_start_with_e.mp3","Tap the pictures that start with F.":"040_tap_the_pictures_that_start_with_f.mp3","Match the letter to the shape.":"041_match_the_letter_to_the_shape.mp3","Do these have the same sound?":"042_do_these_have_the_same_sound.mp3","Find two pictures that start with G.":"043_find_two_pictures_that_start_with_g.mp3","Which one starts with G?":"044_which_one_starts_with_g.mp3","Tap the pictures that start with G.":"045_tap_the_pictures_that_start_with_g.mp3","Does it start with G?":"046_does_it_start_with_g.mp3","Find two pictures that start with H.":"047_find_two_pictures_that_start_with_h.mp3","Tap the pictures that start with H.":"048_tap_the_pictures_that_start_with_h.mp3","Match the pictures to the letter H.":"049_match_the_pictures_to_the_letter_h.mp3","Color big H and little H.":"050_color_big_h_and_little_h.mp3","Find two pictures that start with I.":"051_find_two_pictures_that_start_with_i.mp3","Find and color the pictures that start with I.":"052_find_and_color_the_pictures_that_start_with_i.mp3","Tap the pictures that start with I.":"053_tap_the_pictures_that_start_with_i.mp3","Color big I and little I.":"054_color_big_i_and_little_i.mp3","Find two pictures that start with J.":"055_find_two_pictures_that_start_with_j.mp3","Which one starts with J?":"056_which_one_starts_with_j.mp3","Find two pictures that start with K.":"057_find_two_pictures_that_start_with_k.mp3","Does it start with K?":"058_does_it_start_with_k.mp3","Tap the pictures that start with K.":"059_tap_the_pictures_that_start_with_k.mp3","Color big K and little K.":"060_color_big_k_and_little_k.mp3","Find two pictures that start with L.":"061_find_two_pictures_that_start_with_l.mp3","Tap the pictures that start with L.":"062_tap_the_pictures_that_start_with_l.mp3","Match the pictures to the letter L.":"063_match_the_pictures_to_the_letter_l.mp3","Does it start with L?":"064_does_it_start_with_l.mp3","Tap the pictures that start with J.":"065_tap_the_pictures_that_start_with_j.mp3","Find two pictures that start with M.":"066_find_two_pictures_that_start_with_m.mp3","Tap the pictures that start with M.":"067_tap_the_pictures_that_start_with_m.mp3","Color big M and little M.":"068_color_big_m_and_little_m.mp3","Find two pictures that start with N.":"069_find_two_pictures_that_start_with_n.mp3","Which one starts with N?":"070_which_one_starts_with_n.mp3","Find two pictures that start with O.":"071_find_two_pictures_that_start_with_o.mp3","Find and color the pictures that start with O.":"072_find_and_color_the_pictures_that_start_with_o.mp3","Match the pictures to the letter O.":"073_match_the_pictures_to_the_letter_o.mp3","Does it start with O?":"074_does_it_start_with_o.mp3","Find two pictures that start with P.":"075_find_two_pictures_that_start_with_p.mp3","Which one starts with P?":"076_which_one_starts_with_p.mp3","Does it start with P?":"077_does_it_start_with_p.mp3","Find two pictures that start with Q.":"078_find_two_pictures_that_start_with_q.mp3","Tap the pictures that start with Q.":"079_tap_the_pictures_that_start_with_q.mp3","Color big Q and little Q.":"080_color_big_q_and_little_q.mp3","Find two pictures that start with R.":"081_find_two_pictures_that_start_with_r.mp3","Match the pictures to the letter R.":"082_match_the_pictures_to_the_letter_r.mp3","Tap the pictures that start with P.":"083_tap_the_pictures_that_start_with_p.mp3","Tap the pictures that start with R.":"084_tap_the_pictures_that_start_with_r.mp3","Find two pictures that start with S.":"085_find_two_pictures_that_start_with_s.mp3","Tap the pictures that start with S.":"086_tap_the_pictures_that_start_with_s.mp3","Does it start with S?":"087_does_it_start_with_s.mp3","Find two pictures that start with T.":"088_find_two_pictures_that_start_with_t.mp3","Find and color the pictures that start with T.":"089_find_and_color_the_pictures_that_start_with_t.mp3","Match the pictures to the letter T.":"090_match_the_pictures_to_the_letter_t.mp3","Color big T and little T.":"091_color_big_t_and_little_t.mp3","Find two pictures that start with U.":"092_find_two_pictures_that_start_with_u.mp3","Tap the pictures that start with U.":"093_tap_the_pictures_that_start_with_u.mp3","Find two pictures that start with V.":"094_find_two_pictures_that_start_with_v.mp3","Which one starts with V?":"095_which_one_starts_with_v.mp3","Does it start with V?":"096_does_it_start_with_v.mp3","Find two pictures that start with W.":"097_find_two_pictures_that_start_with_w.mp3","Does it start with W?":"098_does_it_start_with_w.mp3","Match the pictures to the letter W.":"099_match_the_pictures_to_the_letter_w.mp3","Find two words that end in X.":"100_find_two_words_that_end_in_x.mp3","Tap the pictures that end in X.":"101_tap_the_pictures_that_end_in_x.mp3","Find two pictures that start with Y.":"102_find_two_pictures_that_start_with_y.mp3","Tap the pictures that start with Y.":"103_tap_the_pictures_that_start_with_y.mp3","Which one starts with Y?":"104_which_one_starts_with_y.mp3","Does it start with Y?":"105_does_it_start_with_y.mp3","Find two pictures that start with Z.":"106_find_two_pictures_that_start_with_z.mp3","Tap the pictures that start with Z.":"107_tap_the_pictures_that_start_with_z.mp3","Color big Z and little Z.":"108_color_big_z_and_little_z.mp3","Tap the pictures that start with W.":"109_tap_the_pictures_that_start_with_w.mp3"}
+const voiceRoot324='https://ik.imagekit.io/dreamteams/english_adventure/assets/princess_voice/'
+const voiceCache324=new Map()
+function guideAudio324(t){
+ const url=voiceRoot324+spoken323[t]
+ if(voiceCache324.has(url))return voiceCache324.get(url)
+ if(voiceCache324.size>=14)voiceCache324.delete(voiceCache324.keys().next().value)
+ const pending=(async()=>{
+   const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),4500)
+   try{
+     const r=await fetch(url,{signal:ctl.signal,credentials:'omit'})
+     if(!r.ok)throw Error('Guide '+r.status)
+     return await audioCtx.decodeAudioData(await r.arrayBuffer())
+   }finally{clearTimeout(timeout)}
+ })()
+ voiceCache324.set(url,pending)
+ pending.catch(()=>{if(voiceCache324.get(url)===pending)voiceCache324.delete(url)})
+ return pending
+}
+
+async function ready325(ticket){
+ const ctx=audioCtx
+ if(!ctx||ticket!==sample319)return false
+ if(ctx.state!=='running'){
+   try{await ctx.resume()}catch{return false}
+ }
+ return ticket===sample319&&ctx.state==='running'&&!document.hidden&&
+ !(S.view==='unit320'&&Array.from(app.querySelectorAll('.u320 audio,.u320 video')).some(el=>!el.paused&&!el.ended))
+}
+function backup323(t,end){
+ const a=sample319={}
+ music164.voice(true)
+ function finish(ok){if(a===sample319){hush319();end?.(ok)}}
+ a.timer=setTimeout(()=>finish(false),5200)
+ try{
+ initAudio()
+ guideAudio324(t).then(async b=>{
+ if(!await ready325(a))return finish(false)
+ if(a!==sample319)return
+ clearTimeout(a.timer)
+ const src=a.src=audioCtx.createBufferSource()
+ src.buffer=b;src.connect(audioCtx.destination)
+ src.onended=()=>finish(true)
+ a.timer=setTimeout(()=>finish(false),b.duration*1000+1600)
+ src.start()
+ }).catch(()=>finish(false))
+ }catch{finish(false)}
+}
 function speak(t,rate=.85,onEnd=null,wait163=true){
+  if(S.view==='unit320')pause322()
   hush319();music164.voice(true);const serial=++voiceSerial
-  initAudio();
+  const fallback=S.view==='unit320'&&Object.hasOwn(spoken323,t)
+  let done=false,watchdog
+  const fin=ok=>{
+    if(done||serial!==voiceSerial)return
+    done=true;clearTimeout(watchdog)
+    if(!ok){try{speechSynthesis.cancel()}catch{}
+      if(fallback)return backup323(t,onEnd)
+    }
+    music164.voice(false);onEnd?.(ok)
+  }
   try{
+    initAudio()
     speechSynthesis.cancel();
     if(wait163&&!speechSynthesis.getVoices().length){
+      if(fallback&&audioCtx)guideAudio324(t).catch(()=>{})
       setTimeout(()=>{if(serial===voiceSerial)speak(t,rate,onEnd,false)},260);return
     }
     const c=voiceCfg(),mul=c.rate>0?c.rate:.95;
     const u=new SpeechSynthesisUtterance(t);u.lang=c.accent||'en-US';u.rate=Math.max(.3,Math.min(1.6,rate*mul));u.pitch=c.pitch>0?c.pitch:1.10;
     const v=pickVoice(c);
     if(v){u.voice=v;u.lang=v.lang}
-    let done=false;
-    let watchdog;
-    const fin=ok=>{if(done)return;done=true;clearTimeout(watchdog);if(serial===voiceSerial){music164.voice(false);if(onEnd)onEnd(ok)}};
-    u.onend=()=>fin(true);u.onerror=()=>fin(false);
-    watchdog=setTimeout(()=>{if(serial===voiceSerial&&!done){fin(false);if(serial===voiceSerial)speechSynthesis.cancel()}},Math.max(4700,2000+t.length*180/u.rate))
-    speechSynthesis.speak(u);
-  }catch(e){if(serial===voiceSerial)music164.voice(false);if(onEnd)setTimeout(()=>{if(serial===voiceSerial)onEnd(false)},400)}
+    if(fallback&&(!v||(!c.uri&&/\b(David|Guy|Mark|Ryan|Daniel|Alex|Tom|Male|James|George|Brian|Andrew|Christopher|Eric|Roger)\b/i.test(v.name))))return fin(false)
+    u.onend=()=>fin(true);u.onerror=()=>fin(false)
+    const limit=Math.max(4700,2000+t.length*180/u.rate)
+    u.onstart=()=>{if(!done&&serial===voiceSerial){clearTimeout(watchdog);watchdog=setTimeout(()=>fin(false),limit)}}
+    watchdog=setTimeout(()=>fin(false),limit)
+    speechSynthesis.speak(u)
+  }catch(e){fin(false)}
 }
 function saveVoice(patch){
   S.cfg=Object.assign({},S.cfg,{voice:Object.assign({},(S.cfg&&S.cfg.voice)||{},patch)});
@@ -3372,7 +3666,7 @@ function after317(s,done,ms=390,praise=''){
  },ms)
 }
 const volumes318={"pets_farm": {"tile": 0, "title": "The Missing Morning Bell", "intro": "Who will wake up the farm?", "level": "", "items": [["cat", 99, 169, 72, 94, "The cat looks for the morning bell.", null], ["dog", 173, 173, 74, 98, "The dog sniffs under the gate.", null], ["horse", 126, 73, 77, 97, "The horse hears a little jingle.", null], ["pig", 342, 106, 70, 66, "The pig wiggles his ears.", null], ["sheep", 269, 101, 66, 73, "The sheep follows the sound.", null], ["duck", 256, 178, 76, 79, "Splash! The duck looks in the puddle.", null], ["chicken", 339, 175, 77, 88, "The chicken looks up. There it is!", null], ["cow", 198, 86, 73, 86, "The cow shakes her bell. Good morning, farm!", null]]}, "wild_animals": {"tile": 1, "title": "The Waterfall Band", "intro": "The waterfall needs a song.", "level": "", "items": [["monkey", 332, 49, 73, 85, "The monkey taps a branch. Tap, tap!", null], ["elephant", 120, 90, 110, 78, "The elephant plays a trumpet.", null], ["giraffe", 43, 78, 65, 140, "The giraffe sways to the beat.", null], ["zebra", 209, 91, 61, 78, "The zebra drums with her feet.", null], ["hippo", 342, 163, 110, 68, "The hippo sings a low note.", null], ["tiger", 92, 171, 69, 91, "The tiger purrs along.", null], ["bear", 248, 158, 77, 96, "The bear claps twice.", null], ["lion", 170, 165, 78, 103, "The lion roars. What a wonderful band!", null]]}, "colors": {"tile": 2, "title": "The Garden Wakes Up", "intro": "A little breeze wakes the garden.", "level": "", "items": [["green", 162, 208, 60, 38, "It tickles a green leaf.", null], ["red", 96, 82, 78, 68, "A red flower opens first.", null], ["yellow", 179, 85, 73, 61, "A yellow flower catches the sun.", null], ["blue", 257, 83, 68, 61, "A blue flower calls to the sky.", null], ["orange", 337, 84, 78, 64, "An orange flower waves hello.", null], ["pink", 94, 168, 85, 61, "A pink rose whispers to her friend.", null], ["purple", 183, 173, 71, 59, "Purple petals dance in the breeze.", null], ["black", 346, 165, 66, 63, "Even the sleepy black tulip wakes up!", null]]}, "fruits": {"tile": 3, "title": "A Picnic for Eight", "intro": "Eight friends are coming. Can we share?", "level": "", "items": [["apple", 89, 92, 69, 77, "I bring a shiny apple.", null], ["banana", 167, 92, 74, 66, "Bunny brings a curved banana.", null], ["grapes", 249, 92, 76, 71, "We share a bunch of grapes.", null], ["strawberry", 336, 91, 66, 65, "A tiny mouse takes a strawberry.", null], ["watermelon", 84, 161, 94, 62, "Bear cuts a big watermelon.", null], ["pear", 177, 163, 65, 75, "A pear rolls away!", null], ["pineapple", 263, 166, 73, 83, "It stops beside the pineapple.", null], ["cherry", 346, 174, 74, 56, "One cherry for you, one for me!", null]]}, "body": {"tile": 4, "title": "The Dancing Spell", "intro": "A dancing spell fills the ballroom.", "level": "", "items": [["ears", 182, 72, 13, 18, "His ears hear music.", null], ["eyes", 214, 61, 31, 9, "His eyes shine.", null], ["nose", 218, 68, 10, 5, "His nose starts to wiggle.", null], ["mouth", 220, 76, 20, 9, "His mouth opens to sing.", null], ["hands", 149, 94, 44, 27, "His hands stretch out like wings.", [300, 67]], ["tummy", 229, 123, 52, 46, "His tummy feels all tickly.", null], ["hair", 212, 41, 51, 22, "His hair bounces up and down.", null], ["feet", 227, 227, 41, 38, "His feet make one last jump. Ta-da!", [155, 199]]]}, "family": {"tile": 5, "title": "A Smile for Baby", "intro": "Who can make the baby smile?", "level": "", "items": [["baby", 218, 92, 44, 53, "Our baby waits for a surprise.", null], ["mommy", 180, 64, 48, 65, "Mommy hums a little tune.", null], ["daddy", 126, 57, 56, 76, "Daddy makes a funny face.", null], ["brother", 129, 154, 75, 104, "My brother claps his hands.", null], ["sister", 224, 181, 73, 86, "My sister hides her smile.", null], ["friend", 298, 168, 69, 102, "Our friend says peekaboo!", null], ["grandma", 270, 67, 53, 66, "Grandma starts to giggle.", null], ["grandpa", 330, 54, 57, 81, "Grandpa laughs, and baby laughs too!", null]]}, "toys": {"tile": 6, "title": "The Runaway Balloon", "intro": "Something is floating away!", "level": "", "items": [["balloon", 309, 34, 54, 64, "A balloon slips out of my hand.", null], ["ball", 98, 148, 72, 68, "The ball tries to bounce up high.", null], ["blocks", 147, 202, 90, 49, "We build a tower of blocks.", null], ["doll", 185, 128, 75, 88, "The doll reaches up. Almost!", null], ["teddy bear", 280, 126, 79, 91, "My teddy bear has an idea.", null], ["puzzle", 272, 204, 123, 54, "He sees a flying kite in the puzzle.", null], ["kite", 106, 36, 75, 68, "Our kite catches the string.", null], ["bubbles", 237, 40, 62, 68, "Down it comes through the bubbles!", null]]}, "food": {"tile": 7, "title": "The Birthday Wish", "intro": "It is Bunny’s birthday!", "level": "", "items": [["bread", 99, 167, 99, 51, "We bake a loaf of bread.", null], ["egg", 199, 177, 65, 42, "Here is an egg for Bunny.", null], ["rice", 281, 170, 82, 57, "We bring warm rice to share.", null], ["milk", 84, 93, 44, 93, "I pour some milk.", null], ["water", 129, 122, 34, 46, "Bunny drinks some water.", null], ["cookie", 341, 135, 55, 38, "A cookie looks like the moon.", null], ["ice cream", 285, 97, 46, 80, "Quick! The ice cream is melting.", null], ["cake", 202, 84, 96, 84, "Make a wish and blow out the candles on the cake!", null]]}, "clothes": {"tile": 8, "title": "A Tiny Tailor", "intro": "A tiny tailor gets ready for the royal ball.", "level": "", "items": [["pajamas", 289, 110, 40, 101, "He puts his pajamas away.", null], ["shirt", 205, 91, 44, 59, "Will the green shirt fit?", null], ["pants", 120, 110, 35, 80, "The blue pants are too long.", null], ["jacket", 250, 94, 43, 61, "The jacket is too big!", null], ["dress", 163, 116, 54, 94, "He made this dress for me.", null], ["socks", 279, 187, 40, 32, "He finds my soft socks.", null], ["shoes", 213, 188, 84, 33, "Two pairs of shoes for dancing!", null], ["hat", 140, 189, 53, 37, "I give him my hat. Off we go!", null]]}, "sea_animals": {"tile": 9, "title": "The Star Under the Sea", "intro": "A little star has fallen into the sea.", "level": "", "items": [["whale", 246, 55, 173, 79, "The whale hears a tiny splash.", null], ["dolphin", 83, 59, 100, 69, "The dolphin dives down.", null], ["fish", 190, 122, 60, 41, "A little fish sees something bright.", null], ["shark", 322, 124, 116, 53, "The shark swims over to help.", null], ["turtle", 91, 122, 99, 60, "The turtle checks the rocks.", null], ["crab", 126, 190, 80, 55, "The crab points across the sand.", null], ["octopus", 311, 194, 114, 77, "The octopus waves eight arms.", null], ["starfish", 215, 209, 58, 46, "It is a starfish! The sea is her home.", null]]}, "home": {"tile": 10, "title": "A Bedtime Visitor", "intro": "Someone knocks just before bedtime.", "level": "", "items": [["door", 345, 81, 72, 115, "I open the door. It is Bunny!", null], ["chair", 164, 201, 92, 109, "Bunny hops onto a chair.", null], ["table", 299, 197, 121, 17, "We sit at the little table.", null], ["bowl", 338, 159, 58, 36, "I bring a bowl of soup.", null], ["spoon", 285, 177, 36, 21, "His spoon goes round and round.", null], ["cup", 249, 151, 50, 48, "He takes a sip from my cup.", null], ["bed", 82, 135, 122, 90, "Now he curls up in bed.", null], ["light", 194, 41, 35, 54, "I turn off the light. Sweet dreams!", null]]}, "vehicles": {"tile": 11, "title": "The Castle Parade", "intro": "The parade is on its way!", "level": "", "items": [["train", 111, 58, 132, 32, "The train whistles by the castle.", null], ["bus", 134, 109, 65, 43, "The bus brings the band.", null], ["car", 49, 128, 73, 48, "A little red car leads the way.", null], ["bicycle", 105, 206, 75, 59, "I ring the bell on my bicycle.", null], ["truck", 334, 119, 72, 48, "A blue truck carries flowers.", null], ["fire truck", 323, 186, 104, 70, "The fire truck sounds its siren.", null], ["boat", 207, 160, 84, 52, "A boat joins us on the river.", null], ["airplane", 270, 21, 79, 33, "An airplane flies over us. We wave goodbye!", null]]}, "nature": {"tile": 12, "title": "A Rainbow Before Bed", "intro": "The valley has a secret.", "level": "", "items": [["sun", 63, 49, 62, 60, "The sun shines over the hills.", null], ["cloud", 171, 50, 89, 47, "A fluffy cloud floats by.", null], ["rain", 174, 92, 83, 35, "Soft rain falls on the grass.", null], ["tree", 365, 82, 46, 103, "A tall tree gives me shelter.", null], ["flower", 333, 166, 92, 74, "A flower opens to drink.", null], ["rainbow", 216, 128, 121, 32, "Look! A rainbow bridges the hills.", null], ["moon", 280, 64, 43, 48, "The moon peeks out.", null], ["star", 318, 87, 29, 27, "A little star keeps our secret. Good night!", null]]}, "op_a": {"tile": 13, "title": "An Apple for Ant", "intro": "A little ant is hungry.", "level": "1 · U1 · A", "items": [["ant", 249, 166, 81, 62, "An ant walks along a log.", null], ["apple", 197, 137, 48, 55, "She smells a sweet apple.", null], ["ax", 347, 48, 84, 62, "An ax rests safely in a stump.", null], ["alligator", 104, 109, 166, 76, "A friendly alligator shares the apple!", null]]}, "op_at": {"tile": 14, "title": "The Hat Trick", "intro": "It is showtime in the attic.", "level": "2 · U1–2 · short a", "items": [["cat", 124, 126, 178, 128, "The cat wants to see a trick.", null], ["rat", 307, 169, 62, 71, "A little rat steps forward.", null], ["bat", 355, 137, 37, 67, "He waves a bat like a magic wand.", null], ["hat", 319, 108, 60, 29, "Pop! A hat appears on his head!", null]]}, "op_ar": {"tile": 15, "title": "Follow That Star", "intro": "A little car has lost its way.", "level": "5 · U1 · ar", "items": [["car", 189, 163, 153, 93, "The yellow car stops.", null], ["park", 313, 96, 103, 74, "The park is quiet now.", null], ["star", 237, 25, 41, 37, "A star lights the road home.", null], ["farm", 83, 67, 143, 113, "There is the farm! We made it!", null]]}, "op_ae": {"tile": 16, "title": "A Cape for Leo", "intro": "Leo wants to fly.", "level": "3 · U1 · a_e", "items": [["mane", 201, 47, 104, 87, "The wind tickles his mane.", null], ["cane", 344, 148, 46, 171, "He puts down his cane.", null], ["tape", 277, 172, 100, 117, "He fixes a little tear with tape.", null], ["cape", 114, 108, 158, 76, "His cape flies high in the wind!", null]]}, "op_bl": {"tile": 17, "title": "The Midnight Club", "intro": "The clock is about to strike ten.", "level": "4 · U1 · bl / cl", "items": [["clock", 291, 57, 108, 106, "Tick, tock, sings the clock.", null], ["black", 211, 137, 68, 93, "A black kitten opens her eyes.", null], ["club", 356, 126, 41, 147, "She puts away her wooden club.", null], ["blanket", 208, 220, 187, 46, "She snuggles into the blanket. Good night!", null]]}, "op_b": {"tile": 18, "title": "Bear’s Bedtime Book", "intro": "Who is reading by the window?", "level": "1 · U1 · B", "items": [["bear", 143, 65, 124, 112, "A bear reads a bedtime story.", null], ["bird", 333, 71, 73, 61, "A little bird flies in to listen.", null], ["banana", 325, 159, 97, 56, "They share a banana.", null], ["bed", 161, 182, 198, 87, "Now there is room for two in bed!", null]]}, "op_c": {"tile": 19, "title": "The Toy Car Chase", "intro": "A toy rolls across the room.", "level": "1 · U1 · C", "items": [["car", 288, 194, 126, 84, "A tiny car races away.", null], ["cat", 123, 147, 172, 111, "The cat runs after it.", null], ["cup", 218, 51, 88, 53, "Watch out for the cup!", null], ["cake", 325, 49, 83, 61, "Phew! Our cake is safe.", null]]}}
-const art318=Array.from({length:5},(_,i)=>'./books318/scene'+i+'.webp')
+const art318=Array.from({length:5},(_,i)=>'https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/books318/scene'+i+'.webp')
 function painting318(b){
  const t=b.tile
  return 'background-image:url('+art318[t>>2]+');background-size:201% 201%;background-position:'+(t%2?99.8:.2)+'% '+(t%4>1?99.8:.2)+'%'
@@ -3384,7 +3678,29 @@ const units319=Array.from({length:8},(_,j)=>({id:'unit319_'+(j+1),name_en:'Oxfor
 const pool319=id=>id?.startsWith('unit319_')?oxWords319:(S.words||[])
 for(const b of ox319)volumes318[b.id]=b
 let sample319=null
-const buffers319=new Map()
+const buffers319=new Map(),warm322=new Map()
+function image322(url){
+ if(!url||warm322.has(url)||navigator.connection?.saveData)return
+ if(warm322.size>=16)warm322.delete(warm322.keys().next().value)
+ const im=new Image();im.decoding='async';im.fetchPriority='low'
+ im.onerror=()=>warm322.delete(url);im.src=url;warm322.set(url,im)
+}
+function prep322(words){
+ if(!audioCtx||navigator.connection?.saveData)return
+ for(const n of [0,1])for(const w of new Set(words)){
+ const key=key319(w)
+ if(window.OPW_AUDIO[key])clip319(key,n).catch(()=>{})
+ }
+}
+function pause322(){
+ if(S.view==='unit320')app.querySelectorAll('.u320 video,.u320 audio').forEach(m=>m.pause())
+}
+document.addEventListener('visibilitychange',()=>{
+ if(S.view!=='unit320')return
+ if(U320.mode==='journey'){if(document.hidden){if(U320.p===4)cancel321();else hold321(true)}return}
+ if(document.hidden){pause322();if(!U320.lock){clearTimeout(timer320);stopGuide()}}
+ else if(U320.mode==='game'&&!U320.lock)repeat320()
+})
 function hush319(){
  const a=sample319;sample319=null
  if(!a)return
@@ -3394,13 +3710,14 @@ function hush319(){
 function clip319(key,n){
  const id=key+n
  if(!buffers319.has(id)){
- const bytes=Uint8Array.from(atob(window.OPW_AUDIO[key][n]),c=>c.charCodeAt(0))
- if(buffers319.size>=28)buffers319.delete(buffers319.keys().next().value)
- buffers319.set(id,audioCtx.decodeAudioData(bytes.buffer).catch(e=>{buffers319.delete(id);throw e}))
+ const url=window.OPW_AUDIO[key][n]
+ if(buffers319.size>=48)buffers319.delete(buffers319.keys().next().value)
+ buffers319.set(id,fetch(url,{credentials:"omit"}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(buf=>audioCtx.decodeAudioData(buf)).catch(e=>{buffers319.delete(id);throw e}))
  }
  return buffers319.get(id)
 }
 function native319(word,n,done,alt=word){
+ pause322()
  stopGuide()
  const key=key319(word)
  if(!window.OPW_AUDIO?.[key]){speak(alt,.85,done);return}
@@ -3409,9 +3726,12 @@ function native319(word,n,done,alt=word){
  ticket.timer=setTimeout(fallback,3800)
  try{
  initAudio()
- clip319(key,n).then(buf=>{
+ clip319(key,n).then(async buf=>{
+ const ready=await ready325(ticket)
  if(sample319!==ticket)return
- if(audioCtx.state!=='running'){fallback();return}
+ if(!ready){if(document.hidden||S.view==='unit320'&&Array.from(app.querySelectorAll('.u320 audio,.u320 video')).some(el=>!el.paused)){hush319();return}fallback();return}
+ clearTimeout(ticket.timer)
+ ticket.timer=setTimeout(()=>{if(sample319===ticket){hush319();done?.(true)}},buf.duration*1000+850)
  const source=ticket.src=audioCtx.createBufferSource()
  source.buffer=buf;source.connect(audioCtx.destination)
  source.onended=()=>{if(sample319===ticket){hush319();done?.(true)}}
@@ -3426,13 +3746,14 @@ function shelf319(){
  <footer><button data-act="v2page" data-d="-1" ${pg?'':'disabled'}>‹</button>${pg+1} / 5<button data-act="v2page" data-d="1" ${pg===4?'disabled':''}>›</button></footer></main>`
 }
 function tabs319(i){
- return '<nav class="tabs319">'+['Stories','A–Z','Phonics'].map((t,j)=>`<button data-act="shelf318" data-i="${j}" aria-pressed="${i===j}">${t}</button>`).join('')+'</nav>'
+ return '<nav class="tabs319">'+['Stories','A–Z','Phonics'].map((t,j)=>`<button data-act="shelf318" data-i="${j}" aria-pressed="${i===j}">${t}</button>`).join('')+'<button data-act="open320">Units 1–8</button></nav>'
 }
-function sceneCSS319(n){return 'background-image:url(opw/bg'+(n>>2)+'.webp);background-size:202% 202%;background-position:'+(n%2?99:1)+'% '+(n%4>1?99:1)+'%'}
+function sceneCSS319(n){return 'background-image:url(https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/opw/bg'+(n>>2)+'.webp);background-size:202% 202%;background-position:'+(n%2?99:1)+'% '+(n%4>1?99:1)+'%'}
 function frame319(s,o){
  const frame=app.querySelector('.frame318'),b=s.book
  if(!frame)return
  const ox=!!b.letter
+ if(ox){prep322(b.items.map(x=>x.word));for(const {word:w} of b.items)image322(window.OPW_CARDS[key319(w)])}
  const i=b.items.indexOf(o)
  const page=s.ended?5:!o?0:ox?i+1:1+Math.floor(4*i/b.items.length)
  if(frame.dataset.pg===String(page))return
@@ -3454,7 +3775,7 @@ function frame319(s,o){
  }).join('')
  stage.innerHTML=`${scenic?`<div class="far319" style="${sceneCSS319(n)}"></div>`:''}
  ${scenic&&(!ox||!s.ended)?`<button aria-label="Read again" class="guide319" data-act="v2repeat" style="left:${active?3:34}%;height:${active?55:73}%"><img src="${character}" alt=""></button>`:''}
- ${targets}<img class="edge319" src="opw/edge${[2,3,5,7].includes(n)?5:1}.webp" alt="">
+ ${targets}<img class="edge319" src="https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/opw/edge${[2,3,5,7].includes(n)?5:1}.webp" alt="">
  ${ox?`<button class="trace319" aria-label="Trace letter" data-act="trace319">${b.letter+b.letter.toLowerCase()} ✎</button>`:''}
  <span class="step319">${page===0?'✦':page===5?'★':page+' / 4'}</span>`
  if(!calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -3490,6 +3811,737 @@ function trace319(){
  c.onlostpointercapture=()=>pen=null
 }
 
+const pages320=[5,13,25,33,45,53,65,75],work320=[3,7,13,17,23,27,33,38]
+const cds320={1:[101],45:[201],89:[102]}
+function cdRange320(page,start,counts){
+ for(const n of counts){cds320[page]=(cds320[page]||[]).concat(Array.from({length:n},()=>start++));page++}
+}
+cdRange320(5,103,[2,2,2,1,2,1,1,1,2,2,2,2,2,1,2,1,1,1,1,0])
+cdRange320(25,132,[2,2,2,2,2,1,1,1,2,1,2,2,2,1,2,1,1,1,1,0])
+cdRange320(45,202,[2,2,2,1,2,1,1,1,2,2,2,1,2,1,2,1,1,1,1,0])
+cdRange320(65,230,[2,1,2,1,2,2,2,2,1,1,2,2,2,1,2,2,2,1,2,1,1,1,1,0])
+const unitList320=pages320.map((p,i)=>ox319.filter(b=>b.unit===i+1))
+let U320={},timer320,epoch320=0
+const q320=x=>app.querySelector('.u320 '+x),unit320=()=>unitList320[U320.i],lett320=()=>unit320()[U320.j]
+const img320=w=>'<img draggable="false" alt="'+esc(w)+'" src="'+(window.OPW_CARDS?.[key319(w)]||'')+'">'
+const btn320=(cmd,label,val='',cls='')=>'<button class="'+cls+'" data-u="'+cmd+'" data-v="'+val+'">'+label+'</button>'
+const cd320=n=>'https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/media/'+Math.floor(n/100)+'_Track'+String(n%100).padStart(2,'0')+'.mp3'
+const tag320=n=>'CD '+Math.floor(n/100)+' · '+String(n%100).padStart(2,'0')
+function id320(){return 'opw320.'+(S.user?.uid||'local')+'.'+S.cur+'.'}
+function get320(k,d){try{return JSON.parse(localStorage.getItem(id320()+k))??d}catch{return d}}
+function save320(k,d){try{localStorage.setItem(id320()+k,JSON.stringify(d))}catch{if(q320('aside'))q320('aside').textContent='Bộ nhớ đầy. Bài này chưa lưu được.'}}
+function done320(k){let a=get320('done',{});a[U320.i+'.'+k]=1;save320('done',a)}
+function stop320(){
+ if(U320.mode==='journey'&&U320.p===0)remember321()
+ ++epoch320;clearTimeout(timer320);stopGuide()
+ app.querySelectorAll('.u320 video,.u320 audio').forEach(m=>{m.onplay=m.ontimeupdate=m.onloadedmetadata=m.onpause=m.onplaying=m.onended=m.onerror=null;m.pause();m.removeAttribute('src');m.load()})
+ music164.voice(false)
+}
+const games320=['Nghe và tìm hình','Ghép chữ hoa và thường','Điền chữ còn thiếu','Tìm hình cùng âm']
+function stars320(i){
+ const a=get320('done',{});return games320.map((_,m)=>a[i+'.g'+m]?'★':'☆').join('')
+}
+// Picture codes refer to the four Oxford picture cards for each letter, in book order.
+const wb322=[
+'A0 B3 A3 C3 A1 A2','B2 B0 B3 A1 B1 A2','C1 C2 B0 C3 A3 C0',
+'D0 D1 B3 D2 C2 D3','E0 A0 B0 E1 D1 E2 A3 E3','F3 D0 F0 F2 E2 F1',
+'G3 G2 G1 F1 G0 B1','H3 H1 H0 E3 E0 H2','C3 I0 I1 I3 H0 I2',
+'J0 G0 J3 H3 I0 J2 J1 G1','K3 H1 K2 K0 J3 K1','L0 J1 L3 K3 L1 L2',
+'M0 M2 L1 M3 J1 M1','N0 M1 I0 N2 M3 N3 N1 F0','O3 A0 O2 N0 O1 O0',
+'P3 A0 P1 O2 B3 P0 B0 P2','K2 Q0 Q2 C1 Q1 Q3','R1 R2 L1 R3 R0 Q1',
+'R1 S1 S2 S3 S0 Q1','T1 T3 O1 T2 S3 T0','U1 T1 U0 S2 U3 U2',
+'V1 U1 V2 L3 P1 V0 B2 V3','O3 W2 W0 U0 W1 W3','X0 X1 W3 X3 K3 X2',
+'X1 Y2 Y1 J3 H1 Y0 Y3 J0','Z0 Y1 Z3 Z2 Z1 X0']
+const test322={A:'A2 B0 A0 A3 C1 A1',E:'E2 D0 E1 E0 E3 B1 A0 E0',K:'K0 J1 K3 K1 H1 K2 I1 J3',W:'W2 W3 U0 W1 V3 W0'}
+const wbEnd322={B:'B1 A0 B2 B3',E:'E2 D0 E1 E0',G:'G0 G3 F1 G1',L:'L3 J2 L1 L2',O:'O2 N0 O1 O3',P:'P2 P3 B1 P1',S:'R2 S1 S3 S2',V:'J0 V0 V3 V2',W:'W2 W3 U0 W1',Y:'Y3 Y1 Y2 W0'}
+const rows322={
+D:['C3 A2 D2 B1','D1 B3 A0 C1','B2 D0 C0 A3','A1 B0 C2 D3'],
+G:['K3 A3 B2 G1','E3 G0 F1 C0','G3 B0 D1 F2','E0 D2 G2 C1'],
+P:['N0 P1 M1 H0','P2 K2 F0 G2','D0 L1 O0 P0','C3 P3 J3 I1'],
+V:['M2 S1 H3 V2','T1 V3 B2 L3','V0 E2 U3 L2','G3 V1 J0 S0']}
+const group322={C:'C2 B1 C0 A1 C3 A3 C1 B3',H:'H3 H1 E1 H0 G1 H2',I:'I1 H2 I2 I3 C2 I0',L:'K1 L3 C2 L0 E1 L1 K2 L2',M:'K0 M3 M1 F0 M0 M2',O:'O1 P2 K3 O3 O2 F0 H0 O0',S:'S2 S0 K0 S1 O2 S3 P3 I3',T:'T2 S3 D1 T0 G2 T1 T3',U:'U2 J2 U0 T3 U3 U1',Y:'Y1 X3 Y0 K3 Y3 Y2'}
+const words322=Object.fromEntries(ox319.map(b=>[b.letter,b.items.map(x=>x[0])]))
+const code322=z=>words322[z[0]][Number(z[1])]
+const picList322=s=>s.split(' ').map(code322)
+const letter322=w=>ox319.find(b=>words322[b.letter].includes(w))?.letter
+function plan322(i,j){
+ const ls=unitList320[i],b=ls[j],l=b.letter,idx=l.charCodeAt(0)-65,w=words322[l],sb=pages320[i]+2*j,wb=work320[i]+j
+ const letters=ls.map(x=>x.letter),out=[]
+ let book='SB',pg=sb+1
+ function add(part,type,data){out.push({book,pg,part,type,l,...data})}
+ const trace=(p,x)=>add(p,'trace',{glyph:x})
+ const find=(p,options,target=l,kind='find')=>add(p,kind,{options,target,answers:options.filter(x=>letter322(x)===target)})
+ const listen=(p,items,word)=>add(p,'listen',{options:items,word,answers:[word]})
+ const check=(p,items,target=l)=>items.forEach(word=>add(p,'check',{word,target,options:['✓','✕'],answers:[letter322(word)===target?'✓':'✕']}))
+ const pair=(p,a,c)=>add(p,'pair',{pair:[a,c],word:c,options:['✓','✕'],answers:[letter322(a)===letter322(c)?'✓':'✕']})
+ const write=(p,word,alpha=letters)=>add(p,'letter',{word,options:alpha,answers:[letter322(word)]})
+ const route=(p,alpha)=>add(p,'order',{options:alpha,answers:alpha})
+ const match=(p,items)=>add(p,'match',{options:items,answers:items})
+ const music=(p,kind)=>add(p,'music',{track:cds320[pg].at(-1),kind})
+ const path=(p)=>add(p,'path',{target:l,options:[...w,words322[letters[(j+1)%ls.length]][1],words322[letters[(j+1)%ls.length]][3]],answers:w})
+ const paint=p=>{let a=letters[(j+1)%ls.length],c=letters[(j+2)%ls.length];add(p,'paint',{options:[l,l.toLowerCase(),a,c.toLowerCase(),a.toLowerCase(),c],answers:[l,l.toLowerCase()]})}
+ trace('C',l)
+ if(test322[l])check('D',picList322(test322[l]))
+ else if(rows322[l])rows322[l].forEach(row=>find('D',picList322(row)))
+ else if('BJRZ'.includes(l))path('D')
+ else if('FNQX'.includes(l))match('D',w)
+ else find('D',picList322(group322[l]),l,'IOT'.includes(l)?'color':'find')
+ music('E','chant')
+ book='WB';pg=wb
+ trace('A',l.toLowerCase())
+ const original=picList322(wb322[idx])
+ if('EJNPVY'.includes(l))for(let k=0;k<8;k+=2)find('B',original.slice(k,k+2))
+ else find('B',original,l,'BFHLORTW'.includes(l)?'link':'find')
+ if(wbEnd322[l])check('C',picList322(wbEnd322[l]))
+ else if('DJNUX'.includes(l))path('C')
+ else if(l==='R')add('C','shape',{options:['R','r'],answers:['R','r']})
+ else paint('C')
+ if(j===ls.length-1){
+ const sets=letters.map(x=>words322[x])
+ pg=sb+2;book='SB'
+ sets.forEach((a,k)=>{
+ const next=sets[(k+1)%sets.length]
+ add('A','same',{word:a[0],options:[a[1],next[0],a[2]],answers:[a[1],a[2]]})
+ listen('B',sets.map(s=>s[3]),a[3])
+ write('C',a[2])})
+ pg++;music('D','story')
+ book='WB';pg=wb+1
+ sets.forEach((a,k)=>{
+ if(i%2) find('A',[a[0],sets[(k+1)%sets.length][2],a[3]],letters[k])
+ else write('A',a[1])
+ })
+ if([1,3,6].includes(i))add('B','shape',{options:[l,l.toLowerCase()],answers:[l,l.toLowerCase()]})
+ route('B',letters);match('B',sets.map(a=>a[0]))
+ if(i%2){
+ const both=unitList320[i-1].concat(ls).map(x=>x.letter),pool=both.map(x=>words322[x]),review=(i+1)/2
+ book='SB';pg=sb+4;music('A','song');pg++
+ pool.forEach((a,k)=>listen('B',[a[1],pool[(k+1)%pool.length][2],pool[(k+2)%pool.length][0]],a[1]))
+ pg++;pool.forEach((a,k)=>pair('C',a[0],k%3===0||k%3===2||k===pool.length-1?a[2]:pool[k+1][1]))
+ match('D',pool.map(a=>a[3]));pg++;route('Game',both)
+ book='WB';pg=wb+2
+ pool.forEach((a,k)=>write('A',a[2],[both[k],both[(k+1)%both.length],both[(k+2)%both.length]]))
+ match('B',pool.map(a=>a[1]));pg++
+ route('C',both);match('D',pool.map(a=>a[0]))
+ if(i===7){book='SB';pg=89;music('ABC','alphabet');book='WB';pg=45;for(let a of ['ABCDEF','GHIJKL','MNOPQR','STUVWXYZ'])route('ABC',[...a])}
+ for(const o of out)if(o.pg>=(o.book==='SB'?sb+4:wb+2))o.review=review
+ }
+ }
+ return out
+}
+const task322=()=>U320.plan[U320.ex]
+function set322(){
+ const u=U320,t=task322()
+ u.solved=[];u.err=0;u.help=false
+ u.choices=t.options?mix320(t.options):[]
+ u.chain=['match','path','order','shape'].includes(t.type)
+ u.mistakes??={}
+ u.lastHint=false
+}
+function key322(){let u=U320;return u.j+'-'+u.ex}
+function score322(){
+ const a=Object.values(U320.points||{})
+ return [a.filter(x=>x===2).length,a.length]
+}
+function mark322(){
+ const u=U320
+ u.mistakes[key322()]=1
+ remember321()
+}
+function finish322(){
+ let u=U320
+ if(u.correct||u.held)return
+ u.correct=true
+ if(task322().type!=='music'){
+ u.points[key322()]=u.mistakes[key322()]?1:2
+ remember321()
+ q320('.tally322').textContent='★ '+score322()[1]
+ }
+ let {line,wait}=job321()
+ q320('.area322').classList.add('won322')
+ if(task322().type==='music'){wait(200,next321);return}
+ const word=u.lastWord
+ const praise=()=>{if(u.ex%3===0||task322().type==='trace')line('Well done!',next321);else{playTing();wait(410,next321)}}
+ if(word&&card321(word)&&task322().type!=='listen')line(word,praise,1)
+ else praise()
+}
+function ref322(t){
+ const unit=t.review?'Review '+t.review+' · ':''
+ return unit+(t.book==='SB'?'Student Book':'Workbook')+' · PDF '+t.pg+' · '+t.part
+}
+function src322(t){
+ return oxRoot321+'pages/'+t.book[0].toLowerCase()+'-'+String(t.pg).padStart(t.book==='SB'?3:2,'0')+'.jpg'
+}
+function phrase322(t){
+ const a=t.target||t.l,n=t.answers?.length
+ const end=a==='X'?'end in X':'start with '+a
+ const vn=a==='X'?'kết thúc bằng X':'bắt đầu bằng '+a
+ return ({
+ trace:['Trace the letter with your finger.','Tô lên nét chữ bằng ngón tay'],
+ find:[n===1?'Which one '+(a==='X'?'ends in X?':'starts with '+a+'?'):'Tap the pictures that '+end+'.','Chọn '+n+' hình '+vn],
+ link:['Match the pictures to the letter '+a+'.','Ghép '+n+' hình với chữ '+a],
+ color:['Find and color the pictures that '+end+'.','Tô màu '+n+' hình '+vn],
+ paint:['Color big '+a+' and little '+a+'.','Tô chữ '+a+' và '+a.toLowerCase()],
+ order:['Tap the letters in order.','Chạm các chữ theo thứ tự'],
+ shape:['Match the letter to the shape.','Chọn chữ theo hình mẫu'],
+ match:['Listen. Match each word to a picture.','Nghe rồi ghép lần lượt từng hình'],
+ path:['Follow my voice to find the path.','Nghe và tìm từng hình để đi tới đích'],
+ same:['Find two more with the same sound.','Chọn hai hình có cùng âm với hình mẫu'],
+ listen:['Listen and tap the picture.','Nghe và chạm đúng hình'],
+ letter:['Which letter goes here?','Chọn chữ còn thiếu'],
+ pair:['Do these have the same sound?','Hai từ có cùng âm đang học không?'],
+ check:[a==='X'?'Does it end in X?':'Does it start with '+a+'?',a==='X'?'Từ này kết thúc bằng X?':'Từ này bắt đầu bằng '+a+'?'],
+ music:[t.kind==='story'?'Listen to the story!':'Sing along with me!',t.kind==='story'?'Nghe truyện cùng công chúa':'Hát cùng công chúa']
+ })[t.type]
+}
+function head322(){
+ const u=U320,t=task322(),k=t.type
+ if(k==='same'||k==='pair')return (t.pair||[t.word]).map(img320).join('')
+ if(k==='check')return '<b>'+t.target+t.target.toLowerCase()+'</b>'+img320(t.word)
+ if(k==='letter')return img320(t.word)+'<b>'+esc(t.word.replace(new RegExp(letter322(t.word),'i'),'＿'))+'</b>'
+ if(k==='shape')return '<b>□ '+t.l+'　△ '+t.l.toLowerCase()+'　→　'+(u.solved.length?'△':'□')+'</b>'
+ if(k==='order')return '<b>'+t.answers.map((x,i)=>u.solved.includes(x)?x:i===u.solved.length?'▢':'·').join(' ')+'</b>'
+ if(k==='match'||k==='path')return '<b>'+(k==='path'?'⚑':'♫')+'　'+t.answers.map((x,i)=>u.solved.includes(x)?'★':i===u.solved.length?'●':'○').join(' ')+'</b>'
+ if(k==='listen')return '<b>♫</b>'
+ return '<b>'+t.l+' '+t.l.toLowerCase()+'</b>'
+}
+function body322(){
+ const u=U320,t=task322(),k=t.type,opts=u.choices
+ let body=''
+ if(k==='music')body='<div class="listen322 '+t.kind+'"><img src="'+src322(t)+'" alt="'+t.kind+'"></div><audio preload="auto" src="'+cd320(t.track)+'"></audio><div class="media322">'+btn320('play322','▶ Phát CD')+btn320('pass322','Bỏ qua ›')+'</div>'
+ else if(k==='trace')body='<canvas aria-label="Tô chữ '+t.glyph+'" class="draw322" width="520" height="360"></canvas><progress class="bar322" max="100" value="0"></progress>'
+ else body='<div class="head322">'+head322()+'</div><div class="opts322 '+k+'" style="--cols:'+(opts.length<=3?opts.length:opts.length===4?2:opts.length>6?4:3)+'">'+opts.map((x,n)=>btn320('pick322',card321(x)?img320(x):'<b>'+esc(x)+'</b>',n,'answer322')).join('')+'</div>'
+ return '<div class="area322"><div class="label322"><span>'+ref322(t)+'</span><span class="tally322">★ '+score322()[1]+'</span></div><div class="ask322">'+phrase322(t)[1]+'</div>'+body+'<small class="note322" aria-live="polite">'+(k==='music'?tag320(t.track):k==='trace'?'Tô theo phần màu tím nhạt':u.solved.length+' / '+t.answers.length)+'</small></div>'
+}
+function speak322(repeat=false){
+ const t=task322(),u=U320,k=t.type
+ if(u.correct||u.held)return
+ const {line,wait,guard}=job321()
+ const audio=q320('.area322 audio')
+ if(audio){
+ audio.onended=null;audio.pause()
+ if(repeat)audio.currentTime=0
+ line(phrase322(t)[0],()=>play322());return
+ }
+ const later=()=>wait(5800,()=>hint322())
+ const ask=()=>{
+ if(k==='pair')line(t.pair[0],()=>line(t.pair[1],later,0),0)
+ else if(k==='match'||k==='path')line(t.answers[u.solved.length],later,0)
+ else if(t.word)line(t.word,later,0)
+ else if(k!=='trace')later()
+ }
+ if(u.solved.length&&u.chain)ask();else line(phrase322(t)[0],ask)
+}
+function play322(){
+ const el=q320('.area322 audio')
+ if(!el||U320.held||U320.correct||document.hidden)return
+ cancel321();const id=turn321
+ const p=q320('[data-u=play322]')
+ p.hidden=true
+ q320('.bubble321').textContent=phrase322(task322())[0]
+ el.onended=()=>{if(id===turn321&&el.isConnected&&el.ended&&!U320.held){music164.voice(false);finish322()}}
+ const retry=()=>{if(id===turn321&&el.isConnected&&!U320.held){p.hidden=false;music164.voice(false);q320('.bubble321').textContent='Chạm Phát CD để nghe nhé!'}}
+ el.onerror=retry
+ if(el.error)el.load()
+ el.play().catch(e=>{if(e.name!=='AbortError')retry()})
+}
+function good322(x){
+ const t=task322(),u=U320
+ return u.chain?x===t.answers[u.solved.length]:t.answers.includes(x)&&!u.solved.includes(x)
+}
+function hint322(){
+ const u=U320,t=task322(),x=u.choices.find(good322)
+ if(!x||u.correct||u.held)return
+ u.help=true;mark322()
+ q320('.opts322 [data-v="'+u.choices.indexOf(x)+'"]').classList.add('hint321')
+ const {line}=job321()
+ if(card321(x))line(x,null,0)
+ else line('Look at the glowing star!')
+}
+function pick322(n,el){
+ const u=U320,t=task322(),x=u.choices[n]
+ if(u.held||u.correct||el.disabled)return
+ cancel321()
+ if(!good322(x)){
+ mark322();u.err++
+ el.classList.add('retry321')
+ q320('.note322').textContent='Thử lại nhé!'
+ const {line}=job321();line('Try again!',hint322)
+ return
+ }
+ el.disabled=true;el.classList.remove('hint321','retry321');el.classList.add('win321')
+ u.solved.push(x);u.lastWord=card321(x)?x:t.word
+ q320('.note322').textContent='★ '+u.solved.length+' / '+t.answers.length
+ if(u.solved.length===t.answers.length){finish322();return}
+ q320('.head322').innerHTML=head322()
+ if(u.chain)speak322()
+ else{
+ const {line,wait}=job321()
+ if(card321(x))line(x,()=>wait(4800,hint322),1)
+ else{playTing();wait(4500,hint322)}
+ }
+}
+function mount322(){
+ const u=U320,t=task322()
+ u.lastWord=null
+ if(t.type==='trace')trace322(t.glyph)
+ if(t.type==='music')q320('[data-u=play322]').hidden=true
+ const next=u.plan[u.ex+1]
+ if(next&&audioCtx&&!navigator.connection?.saveData){
+ const prompt=phrase322(next)[0]
+ if(Object.hasOwn(spoken323,prompt))guideAudio324(prompt).catch(()=>{})
+ }
+ const preload=[t,next].filter(Boolean).flatMap(x=>[...(x.options||[]),...(x.pair||[]),x.word]).filter(w=>w&&card321(w))
+ ;[...new Set(preload)].forEach(w=>image322(card321(w)))
+ prep322(preload.slice(0,8))
+ if(document.hidden)hold321(true);else speak322()
+}
+function trace322(letter){
+ const canvas=q320('.draw322'),ctx=canvas.getContext('2d',{willReadFrequently:true}),u=U320
+ const w=520,h=360
+ ctx.font='bold 305px Arial, sans-serif'
+ const box=ctx.measureText(letter)
+ ctx.fillStyle='#ddd2f2'
+ ctx.fillText(letter,(w-box.width)/2,(h+box.actualBoundingBoxAscent-box.actualBoundingBoxDescent)/2)
+ const mask=ctx.getImageData(0,0,w,h).data
+ const todo=new Set()
+ for(let y=3;y<h;y+=6)for(let x=3;x<w;x+=6)if(mask[(y*w+x)*4+3]>140)todo.add(y*w+x)
+ const total=todo.size
+ let last=null,active=false,length=0,inside=0
+ function dot(x,y){
+ let near=false
+ for(let j=Math.max(3,Math.floor((y-24)/6)*6+3);j<Math.min(h,y+24);j+=6)
+ for(let i=Math.max(3,Math.floor((x-24)/6)*6+3);i<Math.min(w,x+24);i+=6){
+ if((i-x)**2+(j-y)**2>576||mask[(j*w+i)*4+3]<120)continue
+ near=true;todo.delete(j*w+i)
+ }
+ length++
+ if(near)inside++
+ ctx.fillStyle=near?'#8650bc':'#e9aa91'
+ ctx.beginPath();ctx.arc(x,y,near?22:5,0,Math.PI*2);ctx.fill()
+ }
+ function move(e){
+ if(!active||u.held||u.correct||!e.isPrimary)return
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*w/r.width,y=(e.clientY-r.top)*h/r.height
+ const [a,b]=last||[x,y],n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/6))
+ for(let j=1;j<=n;j++)dot(a+(x-a)*j/n,b+(y-b)*j/n)
+ last=[x,y]
+ const pct=1-todo.size/total
+ q320('.bar322').value=Math.min(100,Math.round(pct*100/.8))
+ if(pct>=.8&&inside>=length*.6){
+ active=false;q320('.note322').textContent='★ '+letter;finish322()
+ }else if(length>10&&inside<length*.6){
+ q320('.note322').textContent='Tô chậm theo nét chữ nhé!'
+ if(length>50){mark322();length=inside=0}
+ }
+ }
+ canvas.onpointerdown=e=>{if(!e.isPrimary||u.held||u.correct)return;canvas.setPointerCapture(e.pointerId);active=true;last=null;move(e)}
+ canvas.onpointermove=move
+ canvas.onlostpointercapture=()=>{active=false;last=null}
+}
+
+const course321=['Xem phim','Nghe từ','Luyện nghe','Tìm hình']
+const guide321pic=()=>dollURL38(saved38()||default315,true)
+const card321=w=>window.OPW_CARDS[key319(w)]
+function mark321(i){return get320('journey.'+i,{j:0,p:0,r:0})}
+function remember321(){
+ const {i,j,p,r,videoAt,points,mistakes,ex}=U320
+ save320('journey.'+i,{j,p,r,videoAt,points,mistakes,ex,finished:p===4})
+ if(p===4)done320('guided')
+}
+function hub321(){
+ const d=get320('done',{})
+ return '<div class="welcome321"><img src="'+guide321pic()+'" alt=""><div><b>Let’s learn together!</b><div>Chọn một Unit, công chúa sẽ dẫn bé đi từng bước.</div></div></div><section class="tiles320">'+unitList320.map((ls,i)=>{
+ const m=mark321(i),b=ls[m.j]||ls[0]
+ const tag=m.finished?'↻ Học lại':m.p||m.j||m.videoAt?'▶ Tiếp tục · '+b.letter:'▶ Bắt đầu'
+ return btn320('unit','<small>UNIT '+(i+1)+(d[i+'.guided']?'　★':'')+'</small>'+img320(ls[0].items[0][0])+'<strong>'+ls.map(x=>x.letter).join(' · ')+'</strong><b class="tag321">'+tag+'</b>'+(m.points?'<small>★ '+Object.keys(m.points).length+' bài</small>':''),i,'tile320 tone'+i%4)
+ }).join('')+'</section><p>'+btn320('library','Mở học liệu riêng cho bố mẹ')+'</p>'
+}
+function intro321(i,restart=false){
+ const m=mark321(i)
+ U320={i,j:0,p:0,r:0,videoAt:0,points:{},mistakes:{},ex:0,...(restart||m.finished?{}:m),mode:'journey'}
+ try{initAudio()}catch{}
+ step321()
+}
+function step321(){
+ const u=U320,b=lett320(),words=b.items.map(t=>t[0])
+ if(u.p!==3)u.found=null
+ u.held=false;u.correct=false;u.misses=0;u.flag=false
+ if(u.p===5){u.plan=plan322(u.i,u.j);if(!u.plan[u.ex])u.ex=0;set322()}
+ if(u.p===2)u.options=mix320([words[u.r],...mix320(words.filter(w=>w!==words[u.r])).slice(0,2)])
+ if(u.p===3){
+ const others=unit320().filter(x=>x!==b).flatMap(x=>x.items.map(t=>t[0]))
+ u.options=mix320([...words.slice(2),...mix320(others).slice(0,2)])
+ u.found=new Set()
+ }
+ remember321();show320()
+}
+function next321(){
+ const u=U320
+ if(u.p===5){
+ if(++u.ex>=u.plan.length){
+ u.ex=0
+ if(u.j<unit320().length-1){u.j++;u.p=0}else u.p=4
+ }
+ step321();return
+ }
+ if((u.p===1&&u.r<3)||(u.p===2&&u.r<1))u.r++
+ else{
+ u.r=0;u.videoAt=0;u.p++
+ if(u.p===4){u.p=5;u.ex=0}
+ }
+ step321()
+}
+function view321(){
+ const {i,j,p,r,options}=U320,b=lett320(),l=b.letter,finish=p===4
+ let left='<div class="path321">'+unit320().map((x,n)=>'<span class="'+(n<j||finish?'passed':n===j?'current':'')+'">'+(n<j||finish?'★ ': '')+x.letter+x.letter.toLowerCase()+'</span>').join('')+'</div>'
+ let body=p===5?body322():''
+ if(!p)body='<video playsinline controls preload="metadata" poster="'+card321(b.items[0][0])+'" src="'+oxRoot321+'media/'+l+'.mp4"></video><div class="gate321" hidden>'+btn320('play321','▶ Phát video','','on')+'</div>'
+ if(p===1){
+ const w=b.items[r][0]
+ body=btn320('again321',img320(w)+'<strong>'+esc(w)+'</strong>','','flash321')+'<div class="dots321">'+b.items.map((x,n)=>n<=r?'●':'○').join('　')+'</div>'
+ }
+ if(p===2||p===3){
+ body='<div class="prompt321">'+(p===2?'♫　'+(r+1)+' / 2':l+l.toLowerCase()+'　<span id="found321">☆ ☆</span>')+'</div><div class="choice321 c'+p+'">'+options.map((w,n)=>btn320('try321',img320(w),n)).join('')+'</div>'
+ }
+ if(finish)body='<div class="prize321"><div>★ ★ ★</div><strong>Well done!</strong><p>Hoàn thành Unit '+(i+1)+' · '+unit320().length*4+' từ</p><p>★ '+score322()[1]+' bài đã xong · '+score322()[0]+' bài tự làm đúng</p>'+btn320('back','Về các Unit')+' '+(i<7?btn320('unit','Unit '+(i+2)+' ›',i+1,'on'):btn320('restart321','Học lại','','on'))+'</div>'
+ return '<main class="u320 trip321"><div class="shell320"><header>'+btn320('back','‹ Units')+'<div><small>OXFORD PHONICS WORLD 1</small><strong>Unit '+(i+1)+'</strong></div>'+btn320('manual321','Học liệu')+'</header>'+left+
+ '<div class="road321">'+(p===5?['Video','Từ vựng',task322().review?'Ôn tập':task322().book==='SB'?'Student Book':'Workbook'].map((x,n)=>'<span class="'+(n===2?'current':'passed')+'">'+x+'</span>').join(''):course321.map((x,n)=>'<span class="'+(n===p?'current':n<p?'passed':'')+'">'+(n<p?'✓ ':'')+x+'</span>').join(''))+'</div>'+
+ '<section class="play321"><div class="fairy321"><button data-u="again321" aria-label="Nghe lại"><img alt="" src="'+guide321pic()+'"></button><div class="bubble321" aria-live="polite"></div></div><div class="stage321">'+body+'</div></section>'+
+ '<div class="ctrl321">'+(finish?'':btn320('hold321','Ⅱ Tạm dừng')+btn320('again321','↻ Nghe lại')+(p===0?btn320('skip321','Qua video ›'):''))+'</div><aside role="status"></aside></div></main>'
+}
+let turn321=0
+function cancel321(){
+ ++turn321;clearTimeout(timer320);stopGuide()
+ q320('.fairy321')?.classList.remove('talk321')
+}
+function job321(){
+ cancel321()
+ const t=turn321,e=epoch320,u=U320
+ const alive=()=>!document.hidden&&e===epoch320&&t===turn321&&u===U320&&!u.held&&S.view==='unit320'&&u.mode==='journey'
+ const guard=f=>(...args)=>{if(alive())f(...args)}
+ const wait=(ms,f)=>{if(alive()){clearTimeout(timer320);timer320=setTimeout(guard(f),ms)}}
+ function line(txt,cb,voice){
+ if(!alive())return
+ const fairy=q320('.fairy321')
+ q320('.bubble321').textContent=txt;fairy.classList.add('talk321')
+ const end=guard(ok=>{fairy.classList.remove('talk321');if(cb)wait(ok===false?850:160,cb)})
+ if(voice!==undefined)native319(txt,voice,end)
+ else speak(txt,.87,end)
+ }
+ return {guard,wait,line}
+}
+function hold321(held){
+ const u=U320
+ if(u.p===4)return
+ if(!held)try{initAudio()}catch{}
+ u.held=held;cancel321()
+ const v=q320('video')
+ if(held){const a=q320('.area322 audio');if(a){a.onended=null;a.pause()}}
+ if(v&&held)v.pause()
+ q320('[data-u=hold321]').textContent=held?'▶ Tiếp tục':'Ⅱ Tạm dừng'
+ q320('.stage321').classList.toggle('held321',held)
+ if(held)q320('.bubble321').textContent='Chạm Tiếp tục khi bé sẵn sàng nhé!'
+ else if(u.correct)next321()
+ else if(u.p===5)speak322()
+ else if(v)play321()
+ else guideStep321()
+}
+function play321(){
+ const v=q320('video');if(!v)return
+ const u=U320;u.held=false;cancel321()
+ q320('.stage321').classList.remove('held321')
+ q320('[data-u=hold321]').textContent='Ⅱ Tạm dừng'
+ q320('.gate321').hidden=true
+ q320('.bubble321').textContent='Let’s watch!　'+lett320().letter
+ const request=turn321;if(v.error)v.load()
+ v.play().catch(err=>{
+ if(request!==turn321||!v.isConnected||u.held||err.name==='AbortError')return
+ q320('.gate321').hidden=false
+ q320('.bubble321').textContent='Chạm ▶ để xem video nhé!'
+ })
+}
+function guideStep321(){
+ const u=U320,b=lett320(),l=b.letter,{wait,line}=job321(),w=b.items[u.r][0]
+ if(u.p===0){
+ line('Let’s watch a movie!',play321)
+ }else if(u.p===1){
+ const say=()=>line(w,()=>wait(350,()=>line(w,()=>wait(850,next321),1)),0)
+ if(!u.r)line('Listen and say it with me!',say);else say()
+ }else if(u.p===2){
+ const ask=()=>line(w,()=>wait(5300,()=>hint321()),0)
+ if(u.r===0)line('Listen. Tap the picture!',ask);else ask()
+ }else if(u.p===3){
+ const clue=l==='X'?'Find two words that end in X.':"Find two pictures that start with "+(l==='A'?'A.':l+'.')
+ line(clue,()=>wait(5200,hint321))
+ }else{playTing();wait(500,()=>line('Wonderful! You did it!'))}
+}
+function right321(w){const u=U320;return u.p===2?w===lett320().items[u.r][0]:lett320().items.some(a=>a[0]===w)}
+function hint321(){
+ const u=U320,i=u.options.findIndex(w=>right321(w)&&!u.found?.has(w))
+ if(i<0)return
+ const {line,wait}=job321()
+ const t=q320('[data-u=try321][data-v="'+i+'"]')
+ t.classList.add('hint321')
+ line(u.options[i],()=>{if(!u.flag){u.flag=true;wait(8500,hint321)}},0)
+}
+function try321(n,t){
+ const u=U320
+ if(u.held||u.correct||t.disabled)return
+ const w=u.options[n],{line,wait}=job321()
+ if(!right321(w)){
+ t.disabled=true;t.classList.add('retry321')
+ u.misses++;line('Try again!',hint321);return
+ }
+ t.disabled=true;t.classList.remove('hint321');t.classList.add('win321')
+ if(u.p===3){
+ u.found.add(w)
+ q320('#found321').textContent=u.found.size===1?'★ ☆':'★ ★'
+ if(u.found.size<2){
+ u.flag=false;line(w,()=>line('One more!',()=>wait(4800,hint321)),1);return
+ }
+ }
+ u.correct=true
+ if(u.p===3){done320('guided'+lett320().letter);done320(lett320().letter)}
+ line(w,()=>{if(u.p===3)line('Great job!',()=>wait(220,next321));else wait(160,next321)},1)
+}
+function monitor323(el){
+ if(!el)return
+ let last=-1,changed=performance.now()
+ const tick=setInterval(()=>{
+ if(!el.isConnected){clearInterval(tick);return}
+ if(el.paused||el.ended||el.currentTime!==last){last=el.currentTime;changed=performance.now();return}
+ if(performance.now()-changed>12500){
+ hold321(true)
+ q320('.bubble321').textContent='Mạng đang chậm. Chạm Tiếp tục để thử lại nhé!'
+ el.load()
+ }
+ },1000)
+}
+function mount321(){
+ monitor323(q320('video')||q320('.area322 audio'))
+ if(U320.p===5)return mount322()
+ const u=U320,b=lett320(),v=q320('video')
+ if(v){
+ let last=0
+ v.onloadedmetadata=()=>{if(u.videoAt>1&&u.videoAt<v.duration-1)v.currentTime=u.videoAt}
+ v.ontimeupdate=()=>{if(v.isConnected&&v.currentTime>0){u.videoAt=v.currentTime;if(Math.abs(last-u.videoAt)>4){last=u.videoAt;remember321()}}}
+ v.onplay=()=>{if(!v.isConnected||v.paused)return;if(document.hidden){hold321(true);return}cancel321();u.held=false;q320('.gate321').hidden=true;q320('.stage321').classList.remove('held321');q320('[data-u=hold321]').textContent='Ⅱ Tạm dừng';q320('.bubble321').textContent='Let’s watch!　'+b.letter}
+ v.onpause=()=>{if(!v.isConnected||!v.paused)return;music164.voice(false);if(!v.ended&&!v.error&&!u.held){hold321(true)}}
+ v.onended=()=>{if(v.isConnected&&v.ended&&!u.held&&!document.hidden){music164.voice(false);next321()}}
+ v.onerror=()=>{if(v.isConnected){cancel321();music164.voice(false);q320('.gate321').hidden=false;q320('.bubble321').textContent='Chạm ▶ để thử lại hoặc chọn Qua video.'}}
+ }
+ for(const [w] of b.items)image322(card321(w))
+ prep322(b.items.map(a=>a[0]))
+ if(document.hidden&&u.p!==4){hold321(true);return}
+ guideStep321()
+}
+function action321(k,n,t){
+ const u=U320
+ if(k==='unit')return intro321(n)
+ if(k==='library'){u.mode='library';show320();return}
+ if(k==='manual321'){remember321();u.mode='lesson';show320();return}
+ if(k==='restart321')return intro321(u.i,true)
+ if(k==='back'){remember321();u.mode='hub';show320();return}
+ if(k==='skip321')return next321()
+ if(k==='hold321')return hold321(!u.held)
+ if(k==='play321')return play321()
+ if(k==='try321')return try321(n,t)
+ if(u.p===5){
+ if(k==='pick322')return pick322(n,t)
+ if(k==='play322')return play322()
+ if(k==='pass322'&&!u.held&&!u.correct)return next321()
+ if(k==='again321')return u.held?hold321(false):speak322(true)
+ }
+ if(k==='again321'){
+ if(u.held)return hold321(false)
+ if(u.correct)return
+ if(!u.p){const v=q320('video');v.currentTime=0;play321()}else guideStep321()
+ }
+}
+
+function open320(){stopGuide();try{initAudio()}catch{};U320={i:0,j:0,mode:'hub'};go('unit320')}
+function view320(){
+ const u=U320,i=u.i,b=lett320(),ls=unit320(),l=b.letter,first=pages320[i]+2*u.j,wp=work320[i]+u.j
+ if(u.mode==='journey')return view321()
+ const hub=u.mode==='hub'||u.mode==='library',home=u.mode==='lesson'
+ let h='<main class="u320"><div class="shell320"><header>'+btn320('back',hub?'‹ Word Castle':home?'‹ Units':'‹ Unit '+(i+1))+'<div><small>OXFORD PHONICS WORLD  ·  1</small><strong>'+(hub?'My Phonics Journey':('Unit '+(i+1)+'　'+ls.map(b=>b.letter).join('  ')))+'</strong></div>'+btn320('home','⌂')+'</header>'
+ if(u.mode==='hub')h+=hub321()
+ if(u.mode==='library')h+='<p>Mở riêng video, sách, bài tập và trò chơi</p><section class="tiles320">'+unitList320.map((v,n)=>btn320('manualUnit','<small>UNIT '+(n+1)+'</small>'+img320(v[0].items[0][0])+'<strong>'+v.map(t=>t.letter).join(' · ')+'</strong><span>'+stars320(n)+'</span>',n,'tile320 tone'+n%4)).join('')+'</section><p>★ Mỗi trò chơi hoàn thành được một sao. Tiến độ lưu trên thiết bị này.</p>'
+ if(home){
+ h+=btn320('unit','▶ Học cùng công chúa',i,'on')+' '+btn320('restart321','Học từ đầu')
+ const d=get320('done',{}),st=first-2*u.j+ls.length*2+1
+ h+='<nav>'+ls.map((x,n)=>btn320('letter',x.letter+x.letter.toLowerCase()+(d[i+'.'+x.letter]?' ✓':''),n,n===u.j?'on':'')).join('')+'</nav><section class="lesson320"><div><video playsinline controls poster="'+window.OPW_CARDS[key319(b.items[0][0])]+'" preload="metadata" src="https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/media/'+l+'.mp4"></video><div class="line320">'+btn320('cd','▶ Nghe âm',cds320[first].at(-2))+btn320('cd','♫ Nghe từ',cds320[first].at(-1))+btn320('story','Truyện '+l+' ›','','on')+'</div><audio hidden controls></audio></div><div class="pics320">'+b.items.map(([w],n)=>btn320('word',img320(w)+'<b>'+esc(w)+'</b>',n)).join('')+'</div></section><p id="hint320">Chạm hình để nghe hai giọng đọc. Chạm lại để nghe thêm.</p>'
+ h+='<div class="line320">'+btn320('s','Student Book',first,'sea')+btn320('w','Workbook',wp,'sea')+btn320('circle','Khoanh hình '+l)+btn320('s','Truyện CD',st)+btn320('w','Ôn Unit',work320[i]+ls.length)+(i%2?btn320('s','Review '+((i+1)/2),st+1)+btn320('w','Workbook Review',wp-u.j+ls.length+1):'')+btn320('list','Tất cả CD')+'</div>'
+ h+='<h3>Chơi cùng chữ cái　<span>'+stars320(i)+'</span></h3><div class="line320">'+games320.map((g,m)=>btn320('game',g+(d[i+'.g'+m]?' ★':''),m)).join('')+(i%2?btn320('game','Ôn hai Unit',4,'on'):'')+'</div>'
+ }
+ if(u.mode==='list')h+='<div class="line320">'+btn320('s','Student Book · Bìa',1)+btn320('w','Workbook · Bìa',1)+btn320('s','ABC Song',89)+btn320('s','Thẻ hình',90)+btn320('w','Thẻ chữ',46)+'</div>'+unitList320.map((v,n)=>'<h3>Unit '+(n+1)+' · '+v.map(t=>t.letter).join(' ')+'</h3><div class="line320">'+Object.entries(cds320).filter(([p])=>p>=(n?pages320[n]:1)&&p<(pages320[n+1]||90)).flatMap(([p,ts])=>ts.map(t=>btn320('track',tag320(t),p+'-'+t))).join('')+'</div>').join('')
+ if(u.mode==='s'||u.mode==='w')h+=book320()
+ if(u.mode==='game')h+=gameHTML320()
+ if(u.mode==='circle'){
+ h+='<section class="quiz320"><small>WORKBOOK · '+l+l.toLowerCase()+'</small><h3>Khoanh 4 hình có chữ '+l+' ở '+(l==='X'?'cuối':'đầu')+' từ</h3><div class="circle320">'+u.set.map((w,n)=>btn320('pick',img320(w.word),n)).join('')+'</div><p id="reply320" aria-live="polite">0 / 4</p>'+btn320('circle','Trộn hình')+btn320('w','Viết vào sách ›',wp,'sea')+'</section>'
+ }
+ return h+'<aside aria-live="polite"></aside></div></main>'
+}
+function book320(){
+ let {mode:k,p,zoom}=U320,s=k==='s',max=s?107:51,cd=s?cds320[p]||[]:[],path='https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/pages/'+k+'-'+String(p).padStart(s?3:2,'0')+'.jpg'
+ let hits=''
+ if(s)for(let i=0;i<8;i++){
+ let b=unitList320[i][(p-pages320[i])/2]
+ if(b)hits=b.items.map(([w],j)=>'<button class="hit320" data-u="read" aria-label="'+esc(w)+'" data-v="'+esc(w)+'" style="left:'+(9+42*(j%2))+'%;top:'+(48+21*(j>>1))+'%"></button>').join('')
+ }
+ const pick=Array.from({length:max},(_,j)=>'<option '+(p===j+1?'selected':'')+' value="'+(j+1)+'">'+(s?'SB':'WB')+' · PDF '+(j+1)+' / '+max+'</option>').join('')
+ return '<div class="line320">'+(p>1?btn320('pg','◀',p-1):'')+'<select aria-label="Trang PDF">'+pick+'</select>'+(p<max?btn320('pg','▶',p+1):'')+btn320('zoom',zoom?'Thu nhỏ':'Phóng to')+btn320('pen','✎ Bút','',U320.pen?'on':'')+btn320('undo','↶ Hoàn tác')+btn320('clear','Xóa nét')+'</div><div class="line320">'+cd.map(t=>btn320('cd','▶ '+tag320(t),t,'sea')).join('')+(cd.length?'<audio controls></audio>':'')+'</div><div class="paper320"><div style="width:'+(zoom?'max(840px,125%)':'min(100%,820px)')+'"><img src="'+path+'" alt="Trang '+p+'"><canvas width="1150" height="1500"></canvas>'+hits+'</div></div><p>'+(hits?'Chạm vào bốn hình để nghe từ. ':'')+'Bật bút để nối, khoanh hoặc viết. Tắt bút để cuộn. Bé cùng bố mẹ kiểm tra bài.</p>'
+}
+function pen320(){
+ const c=q320('canvas'),ctx=c.getContext('2d'),u=U320,k=u.mode+u.p
+ let lines=get320(k,[]),stroke
+ const draw=()=>{ctx.clearRect(0,0,c.width,c.height);ctx.lineWidth=5;ctx.strokeStyle='#853cbd';ctx.lineJoin=ctx.lineCap='round';for(let l of lines){ctx.beginPath();for(let [x,y] of l)ctx.lineTo(x,y);ctx.stroke()}}
+ function move(e){
+ if(!stroke)return
+ const r=c.getBoundingClientRect()
+ if(!r.width||!r.height)return
+ const x=Math.round((e.clientX-r.left)*c.width/r.width),y=Math.round((e.clientY-r.top)*c.height/r.height)
+ const prev=stroke.at(-1)||[x-.1,y]
+ if(prev[0]===x&&prev[1]===y)return
+ ctx.beginPath();ctx.moveTo(...prev);ctx.lineTo(x,y);ctx.stroke()
+ if(!stroke.length)stroke.push(prev)
+ stroke.push([x,y])
+ }
+ c.style.pointerEvents=u.pen?'auto':'none';draw()
+ c.onpointerdown=e=>{if(!e.isPrimary)return;c.setPointerCapture(e.pointerId);stroke=[];lines.push(stroke);move(e)}
+ c.onpointermove=e=>{if(e.isPrimary)move(e)}
+ c.onlostpointercapture=()=>{stroke=null;save320(k,lines)}
+ q320('select').onchange=e=>run320('pg',e.target.value)
+ u.edit=(v,t)=>{if(v==='pen'){u.pen=!u.pen;c.style.pointerEvents=u.pen?'auto':'none';t.classList.toggle('on',u.pen);return}
+ if(v==='clear'){if(!confirm('Xóa nét viết trên trang này?'))return;lines=[]}else lines.pop();draw();save320(k,lines)}
+}
+function mix320(a){a=a.slice();for(let j=a.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function startGame320(m){
+ const u=U320,ls=m===4?unitList320[u.i-1].concat(unit320()):unit320()
+ const decks=ls.map(x=>mix320(x.items.map(([w])=>({w,l:x.letter}))))
+ const all=decks.flat(),seq=[0,1,2,3].flatMap(n=>mix320(decks.map(a=>a[n])))
+ u.rounds=seq.map((a,n)=>{
+ const type=m===4?n%4:m,others=mix320(ls.filter(b=>b.letter!==a.l)).slice(0,2),opts=mix320([a,...others.map(x=>mix320(all.filter(o=>o.l===x.letter))[0])])
+ return {...a,type,opts,other:all.find(x=>x.l===a.l&&x.w!==a.w).w}
+ });u.step=0;u.m=m;u.mode='game';show320()
+}
+function gameHTML320(){
+ const u=U320,a=u.rounds[u.step]
+ if(!a)return '<section class="quiz320"><h2>★ Well done!</h2><p>'+u.step+' / '+u.step+' · Bé đã hoàn thành lượt chơi</p>'+btn320('game','Chơi lại',u.m)+btn320('back','Về bài học','','on')+'</section>'
+ let {type:t,l,w,other}=a
+ let cue=['♫',l,w.replace(new RegExp(l,'i'),'＿'),img320(other)][t]
+ return '<section class="quiz320"><small>'+games320[t]+'　'+(u.step+1)+' / '+u.rounds.length+'</small><progress value="'+u.step+'" max="'+u.rounds.length+'"></progress>'+btn320('repeat',cue+' <small>🔊</small>','','cue320')+'<div class="opts320">'+a.opts.map((o,n)=>btn320('answer',t===1?o.l.toLowerCase():t===2?o.l:img320(o.w),n)).join('')+'</div><h3 aria-live="polite" id="reply320"></h3></section>'
+}
+function repeat320(){
+ const u=U320,a=u.rounds[u.step];if(!a||u.lock)return
+ if(a.type===1)speak(a.l.toLowerCase()==='a'?'Ay':a.l,.84);else native319(a.type===3?a.other:a.w,0)
+}
+function answer320(n,t){
+ let u=U320,a=u.rounds[u.step];if(u.lock||!a)return
+ if(a.opts[n].l!==a.l){t.disabled=true;q320('#reply320').textContent='Thử lại nhé!';repeat320();return}
+ u.lock=true;t.classList.add('yes');q320('#reply320').textContent='★ '+a.l+' '+a.l.toLowerCase()+' · '+a.w
+ let token=epoch320
+ function next(){if(epoch320!==token||!u.lock)return;u.step++;if(u.step===u.rounds.length)done320('g'+u.m);show320()}
+ native319(a.w,1,()=>{if(epoch320===token){clearTimeout(timer320);timer320=setTimeout(next,100)}})
+ timer320=setTimeout(next,6500)
+}
+function show320(){stop320();app.innerHTML=view320();mount320()}
+function mount320(){
+ let u=U320;u.lock=false
+ const root=app.querySelector('.u320')
+ root.addEventListener('error',e=>{
+ const img=e.target
+ if(img.tagName!=='IMG'||!img.isConnected||img.dataset.retried)return
+ img.dataset.retried='1'
+ setTimeout(()=>{if(img.isConnected)img.src=img.src},800)
+ },true)
+ root.onclick=e=>{const t=e.target.closest('[data-u]');if(t){e.stopPropagation();run320(t.dataset.u,t.dataset.v,t)}}
+ const token=epoch320
+ root.querySelectorAll('audio,video').forEach(el=>{
+ el.onplay=()=>{if(!el.isConnected||el.paused)return;if(document.hidden||u.mode==='journey'&&u.held){el.pause();return}stopGuide();root.querySelectorAll('audio,video').forEach(m=>{if(m!==el)m.pause()})}
+ el.onplaying=()=>{if(el.isConnected&&!el.paused)music164.voice(true)}
+ el.onpause=el.onended=()=>{if(el.isConnected&&!Array.from(root.querySelectorAll('audio,video')).some(m=>!m.paused))music164.voice(false)}
+ el.onerror=()=>{if(el.isConnected){music164.voice(false);q320('aside').textContent='Chưa tải được học liệu. Kiểm tra mạng và thư mục oxford1/media trên ImageKit.'}}
+ })
+ if(u.mode==='journey')return mount321()
+ if(u.mode==='hub'&&!document.hidden)speak('Choose a unit. Let’s learn together!',.88)
+ if(q320('canvas')){
+ pen320();let a=q320('audio')
+ if(a&&cds320[u.p]?.length){a.preload='none';a.src=cd320(cds320[u.p][0])}
+ let page=q320('.paper320 img')
+ const ready=()=>{if(!page.isConnected)return
+ const s=u.mode==='s'
+ if(u.p<(s?107:51))image322(oxRoot321+'pages/'+u.mode+'-'+String(u.p+1).padStart(s?3:2,'0')+'.jpg')
+ prep322([...root.querySelectorAll('.hit320')].map(t=>t.dataset.v))
+ }
+ if(page.complete&&page.naturalWidth)ready();else page.onload=ready
+ }
+ if(u.mode==='circle')prep322(u.set.map(x=>x.word))
+ if(u.mode==='lesson' || u.mode==='game'){
+ const pool=u.mode==='lesson'?lett320().items.map(a=>a[0]):u.rounds.slice(u.step,u.step+2).flatMap(a=>[a.w,a.type===3?a.other:a.w])
+ prep322(pool)
+ if(u.mode==='game'){
+ for(const a of u.rounds.slice(u.step+1,u.step+3))for(const o of a.opts)image322(window.OPW_CARDS[key319(o.w)])
+ }else{
+ const next=unit320()[u.j+1]
+ next?.items.forEach(([w])=>image322(window.OPW_CARDS[key319(w)]))
+ }
+ 
+ }
+ if(u.mode==='game'&&u.rounds[u.step])timer320=setTimeout(()=>{if(token===epoch320)repeat320()},160)
+}
+function run320(k,v,t){
+ let u=U320,n=Number(v),b=lett320()
+ if(u.mode==='journey'||k==='unit'||k==='library'||k==='restart321')return action321(k,n,t)
+ if(['pen','undo','clear'].includes(k))return u.edit(k,t)
+ if(k==='read'){q320('audio')?.pause();native319(v,0);t.classList.add('selected');return}
+ if(k==='answer')return answer320(n,t)
+ if(k==='repeat'){clearTimeout(timer320);return repeat320()}
+ if(k==='cd'){
+ const a=q320('audio');pause322();stopGuide();a.hidden=false
+ if(a.src!==cd320(n))a.src=cd320(n);else a.currentTime=0
+ app.querySelectorAll('.u320 [data-u=cd]').forEach(el=>el.classList.toggle('selected',el.dataset.v===v))
+ a.play().catch(e=>{if(a.isConnected&&e.name==='NotAllowedError')q320('aside').textContent='Chạm ▶ trên thanh âm thanh để nghe.'});return}
+ if(k==='word'){
+ app.querySelectorAll('.u320 video,.u320 audio').forEach(m=>m.pause())
+ let w=b.items[n][0],token=epoch320
+ q320('#hint320').textContent='♪ '+w
+ app.querySelectorAll('.pics320 button').forEach(m=>m.classList.toggle('selected',m===t))
+ done320('word'+w);if(b.items.every(([x])=>get320('done',{})[u.i+'.word'+x]))done320(b.letter)
+ native319(w,0,()=>{if(token===epoch320&&q320('#hint320')?.textContent==='♪ '+w)native319(w,1)});return}
+ if(k==='circle'){
+ const all=unit320().flatMap(x=>x.items.map(([word])=>({word,l:x.letter})))
+ u.set=mix320([...all.filter(x=>x.l===b.letter),...mix320(all.filter(x=>x.l!==b.letter)).slice(0,4)])
+ u.mode='circle';u.picks=new Set();show320();return
+ }
+ if(k==='pick'){
+ let x=u.set[n];native319(x.word,0)
+ if(x.l===b.letter){u.picks.add(n);t.classList.add('circled');t.setAttribute('aria-pressed','true')}
+ else t.classList.add('miss320')
+ let won=u.picks.size===4;if(won)done320('circle'+b.letter)
+ q320('#reply320').textContent=(won?'★ Well done! ':x.word+' · ')+u.picks.size+' / 4';return
+ }
+ if(k==='game')return startGame320(n)
+ if(k==='story'){stop320();return startSession('learn',b.id)}
+ if(k==='home')return go('home')
+ if(k==='back'){
+ if(u.mode==='hub')return go('topics')
+ u.mode=u.mode==='lesson'?'hub':'lesson'
+ }
+ if(k==='manualUnit'){u.i=n;u.j=0;u.mode='lesson'}
+ if(k==='letter')u.j=n
+ if(k==='list')u.mode=k
+ if(k==='s'||k==='w'){u.mode=k;u.p=n;u.pen=false;u.zoom=false}
+ if(k==='track'){let [p,r]=v.split('-');run320('s',p);return run320('cd',r)}
+ if(k==='pg'){u.p=n;u.pen=false}
+ if(k==='zoom'){
+ u.zoom=!u.zoom
+ q320('.paper320>div').style.width=u.zoom?'max(840px,125%)':'min(100%,820px)'
+ t.textContent=u.zoom?'Thu nhỏ':'Phóng to';return
+ }
+ show320()
+}
+
 function history318(id){
  try{return JSON.parse(localStorage.getItem('book318.'+(S.user?.uid||'local')+'.'+S.cur+'.'+id)||'null')}catch{return null}
 }
@@ -3515,7 +4567,7 @@ function begin318(s){
  const custom=!b
  const data=custom?{title:(S.topics||[]).find(t=>t.id===s.topicId)?.name_en||'My magic garden',intro:'Look what the wind brought to our garden!',tile:12,items:[...new Map(s.queue.map(w=>[w.id,w])).values()].slice(0,8).map((w,i)=>[w.word,54+97*(i%4),145+80*Math.floor(i/4),80,72,'Look! '+w.word+'!',w])}:b
  const items=data.items.map(([word,x,y,w,h,line,extra])=>{
- const entry=b.letter?oxWords319.find(w=>w.word===word):custom?extra:pool.find(v=>(v.topic_id===s.topicId||b.level)&&slug(v.word)===slug(word))
+ const entry=b?.letter?oxWords319.find(w=>w.word===word):custom?extra:pool.find(v=>(v.topic_id===s.topicId||b.level)&&slug(v.word)===slug(word))
  if(!entry&&!custom&&!b.level&&(S.words||[]).some(v=>v.topic_id===s.topicId&&slug(v.word)===slug(word)))return null
  return {word,x,y,w,h,line,extra:custom?null:extra,v:entry||{word,id:'op318_'+slug(word),topic_id:s.topicId}}
  }).filter(Boolean)
@@ -5277,7 +6329,7 @@ function vAdmin(){
   return `<div class="wrap">
     <div class="row" style="justify-content:space-between">
       <div class="row">
-        <h1 style="margin:0">Khu vực phụ huynh</h1><a href="OPW1_Parents.html" target="_blank" rel="noopener">Oxford 1 · Sách, video và CD</a>
+        <h1 style="margin:0">Khu vực phụ huynh</h1><a href="${guide321}" target="_blank" rel="noopener">Oxford 1 · Sách, video và CD</a>
         <span class="net-pill ${S.online?'net-on':'net-off'}">${S.online?'🟢 Online':'🔴 Offline'}</span>
         ${S.pendingSync?`<span class="lvl-badge lvl-2">⏳ Đang chờ đồng bộ mạng</span>`:''}
       </div>
@@ -5362,7 +6414,7 @@ function dl(name,text,type,bom){
 
 function render(){
   if(!gardenFrame)music164.enter(S.view+(['topics','play'].includes(S.view)?'/'+(S.view==='play'?S.sess?.mode:S.playMode):''),!!(S.view==='play'&&(S.sess?.listening||S.sess?.playingChildVoice)))
-  const V={
+  const V={unit320:view320,
     boot:()=>'<div class="wrap" style="text-align:center;margin-top:30vh"><div class="big">🐾</div></div>',
     kingdom:kingdom312,login:vLogin,pick:vPick,home:vHome,closet:closet38,topics:vTopics,play:vPlay,summary:vSummary,album:vAlbum,admin:vAdmin
   };
@@ -5374,7 +6426,7 @@ function render(){
     document.getElementById('fxLayer')?.replaceChildren()
   }
   if(S.view!=='summary'){clearBubbles();flush37()}
-  app.innerHTML=(V[S.view]||vHome)();if(S.view==="home")checkMap163();
+  app.innerHTML=(V[S.view]||vHome)();if(S.view==="unit320")mount320();if(S.view==="home")checkMap163();
  if(S.view==='kingdom'&&!calm&&Element.prototype.animate){
  const back=app.querySelector('.valley312'),front=app.querySelectorAll('.edge312')
  back.animate([{transform:'scale(1.065)'},{transform:'scale(1)'}],{duration:1350,easing:'ease-out'})
@@ -5455,7 +6507,7 @@ async function loadWords(){
     S.err=/permission/i.test(e.message)?'perm':e.message;
   }
 }
-async function go(v){if(['play','summary'].includes(S.view)&&v!==S.view)stopGuide();if(S.view==='play'&&S.sess?.mode==='speak'&&v!=='play')stopSpeakResources();
+async function go(v){if(S.view==='unit320'&&v!=='unit320')stop320();if(['play','summary'].includes(S.view)&&v!==S.view)stopGuide();if(S.view==='play'&&S.sess?.mode==='speak'&&v!=='play')stopSpeakResources();
   if(v!=='play'&&S.sess?.mode==='sequence'){stopSequenceRepeat();try{speechSynthesis.cancel()}catch(e){}}
   stopTimer();S.view=v;S.gate=null;render();
   if((v==='admin'||v==='home'||v==='topics')&&S.words===null){await loadWords();render()}
@@ -5534,7 +6586,7 @@ function kingdom312(){
  <div class="valley312"></div>
  <div class="sun312"></div>
  <div class="glints312" aria-hidden="true">${Array.from({length:19},(_,i)=>'<i style="left:'+((17*i+7)%96)+'%;top:'+((23*i+14)%90)+'%;--d:-'+(i*.34)+'s;--r:'+(12+7*(i%4))+'px"></i>').join('')}</div>
- <div class="crest312"><svg viewBox="0 0 64 58" width="46" aria-hidden="true"><path d="M10 45 4 14 21 26 32 6 43 26 60 14 54 45Z" fill="#ffce56" stroke="#b46525" stroke-width="3" stroke-linejoin="round"/><path d="M9 44H55V51H9Z" fill="#fff2a4" stroke="#b46525" stroke-width="3"/><path d="M32 23 39 32 32 40 25 32Z" fill="#ff639b" stroke="#fffbce" stroke-width="2"/></svg><span>Royal Kingdom<small>V3.19${cloud310?'':' · Trên máy'}</small></span></div>
+ <div class="crest312"><svg viewBox="0 0 64 58" width="46" aria-hidden="true"><path d="M10 45 4 14 21 26 32 6 43 26 60 14 54 45Z" fill="#ffce56" stroke="#b46525" stroke-width="3" stroke-linejoin="round"/><path d="M9 44H55V51H9Z" fill="#fff2a4" stroke="#b46525" stroke-width="3"/><path d="M32 23 39 32 32 40 25 32Z" fill="#ff639b" stroke="#fffbce" stroke-width="2"/></svg><span>Royal Kingdom<small>V3.22.3${cloud310?'':' · Trên máy'}</small></span></div>
  <nav class="tools312"><button data-act="hello312" aria-label="Nghe lời chào">🔊</button>${mascot('princess')?'<button data-act="closet38" aria-label="Dress Up">👗</button><button data-act="worlds161" aria-label="Bản đồ chủ đề">🌍</button>':''}<button data-act="back" aria-label="Chọn bé"><svg width="28" height="28" viewBox="0 0 32 32" fill="#7353a1"><circle cx="16" cy="10" r="7"/><path d="M3 29Q3 18 16 18T29 29Z"/></svg></button></nav>
  <button class="hero312" data-act="enter312" aria-label="Chạm vào ${esc(m.name)} để vào chơi"><span class="halo312"></span><span class="friend312">${hero}</span><span class="ribbon312"><strong>Hello, ${esc(p.name)}!</strong><b>▶</b></span></button>
  <div class="edge312 left312"></div><div class="edge312 right312"></div>
@@ -5543,7 +6595,7 @@ function kingdom312(){
 function hello312(){speak("Welcome to the Royal Kingdom! Tap me to play!",.86)}
 function enter312(){entrance313()}
 app.addEventListener('input',e=>{if(e.target.id==='bg164'){music164.set(e.target.value);document.getElementById('bgLevel164').textContent=music164.volume+'%'}})
-const act={worlds161,pet316:d=>pets316(d.who),setQuiet313,tour313,place313,enter312,hello312,kingdom312(){fromGate312=false;go('kingdom');hello312()},retry310,...actions38,
+const act={open320,worlds161,pet316:d=>pets316(d.who),setQuiet313,tour313,place313,enter312,hello312,kingdom312(){fromGate312=false;go('kingdom');hello312()},retry310,...actions38,
  map37(){rememberChoice('map',!localChoice('map',false));render()},
  haul(){showHaul(document.getElementById('prizes37').hidden)},
  undo37(){step37(-1)},redo37(){step37(1)},
