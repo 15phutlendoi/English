@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#7754ba">
 
 
-<title>English Adventure V3.25.6 · Royal Garden</title>
+<title>English Adventure V3.27.0 · Royal Garden</title>
 
 <style>
 :root{
@@ -1482,6 +1482,34 @@ html.low313 #app .guide329:after{opacity:1!important}
 #app .read318 .hit333:after{content:'⭐'}
 #app .read318 .face318 :is(.hit333,.hint333):after{font-size:12px}
 #app .read318 .piece319.aim333{outline:3px solid #ffdf87;outline-offset:-5px;border-radius:24px}
+</style><style>
+#app .series326{grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px}
+#app .sets326{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#app .sets326 button{min-height:36px;font-size:clamp(12px,2vmin,17px);padding:2px}
+.lock326{position:absolute;bottom:4px;right:4px;font-size:15px;background:#fff9;border-radius:50%}
+#app .dress326{padding:6px 10px;font-size:16px;min-height:44px}
+#app .bottom38 button{white-space:nowrap}
+@media(max-height:520px){#app .series326{gap:4px}#app .sets326 button{min-height:31px}#app .series326 nav span{display:inline;font-size:16px}}
+</style><style>
+#app .read318 :is(.frame318,.paint318,.stage319,.stage319 img,.obj318,.piece319,.prin318){animation:none!important;transition:none!important}
+#app .read318 .frame318 *,#app .read318 .obj318.glow318:after{animation:none!important;transition:none!important}
+#app :is([data-u=answer],[data-u=pick322],[data-u=pick],[data-u=try321],[data-act=tapopt]):active{transform:none!important;scale:1!important}
+#app .read318 .obj318:active{transform:translate(-50%,-50%)!important}
+#app .read318 .piece319:active{transform:translateX(-50%)!important}
+#app .read318 .star327:before{content:'⭐';display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;transform:none;z-index:5;pointer-events:none;font-size:clamp(20px,5vmin,44px)}
+#app .read318 article{height:clamp(116px,17vh,175px);overflow:auto}
+@media(orientation:landscape) and (max-height:540px){#app .read318 article{height:100%;min-height:0}}
+#app :is([data-act=tapopt],[data-u=answer],[data-u=pick],[data-u=pick322],[data-u=try321],[data-act=touch318]){touch-action:manipulation;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app :is([data-act=tapopt],[data-u=answer],[data-u=pick],[data-u=pick322],[data-u=try321],[data-act=touch318],.seq-node) *{pointer-events:none!important;-webkit-user-drag:none}
+#app .opts .wcard:active{transform:none}
+#app .album .alb-top .dress326{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#ffdf86;color:#523469;border:2px solid white;box-shadow:0 3px #e4aa54;font-weight:bold}
+#app .albumFriends327{display:contents}
+#app .album .friends313{position:static;transform:none;max-width:100%;justify-content:safe center;flex:none;gap:9px;padding:3px}
+#app .album .friends313 button{min-height:44px!important;min-width:44px!important;width:46px;height:46px}
+#app .album .friends313 button img{display:block;margin:auto}
+@media(max-height:650px){#app .album{height:auto;min-height:96dvh;gap:6px}#app .album .alb-work{min-height:240px}}
+#app .album .alb-top .dress326:before{content:'👗';font-size:22px}
+@media(max-width:540px){#app .album .alb-top .gardenBtn,#app .album .alb-top .dress326{min-width:0!important;font-size:13px;padding:3px 6px}}
 </style></head>
 <body><div id="depth313" aria-hidden="true"><i></i></div>
 <div id="app"><div style="padding:20vh 1em;text-align:center"><h2>🏰 English Adventure</h2><p id="loading312">Đang mở vương quốc…</p><noscript>Hãy mở index.html bằng trình duyệt có JavaScript.</noscript></div></div>
@@ -1623,7 +1651,7 @@ const gems39=[
  [0,7,'Ocean dress'],[3,6,'Pearl tiara'],[4,5,'Seashell pendant'],
  [0,8,'Garden dress'],[3,7,'Flower crown'],[4,6,'Butterfly brooch'],
  [0,9,'Moonlight dress'],[3,8,'Star crown'],[4,7,'Moon necklace']]
-const free39=[6,4,4,5,4]
+const free39=[1,4,4,5,4]
 dresses38.push(['Rainbow','#ffdadf','#ec87ae','#9b5284'],['Ocean','#a8f5ff','#36baca','#246f98'],['Garden','#e0fac4','#7aba69','#458060'],['Moonlight','#d4cdff','#7765cc','#443486'])
 function fashion39({path,at,dot,oval,mirror,times,star,petal,gold,light,mid,dark,d,t,j},getBase){
  const heart=path('M0 13Q-20 0 -11 -8Q-6 -13 0 -6Q7 -14 12 -7Q19 0 0 13','#f34c77','#ffeb99',2)
@@ -1648,16 +1676,18 @@ function fashion39({path,at,dot,oval,mirror,times,star,petal,gold,light,mid,dark
  return {head,skirt,jewel}
 }
 
-const sizes38=[10,4,4,9,8]
+const sizes38=[20,4,4,9,8]
 function valid38(a){return Array.isArray(a)&&a.length===5&&a.every((x,i)=>Number.isInteger(x)&&x>=0&&x<sizes38[i])?a:null}
 const liteRoot='https://ik.imagekit.io/dreamteams/english_adventure/assets/'
 const files316=["p01/01_valley.webp", "p01/02_castle.webp", "p01/03_royal_garden.webp", "p01/04_garden_frame.webp", "p01/05_butterfly_trails.webp", "p01/06_frame_portrait.webp", "p01/07_guide_butterfly.webp", "p01/08_royal_petals.webp", "p01/09_fountain_water.webp", "p01/10_gate_magic.webp", "p01/11_princess_aura.webp", "p01/12_magic_dust.webp", "p01/13_touch_burst.webp", "p01/14_magic_trail.webp", "p01/15_transition_clouds.webp", "p01/16_bunny_idle.webp", "p01/17_kitten_idle.webp", "p01/18_bunny_hop.webp", "p01/19_kitten_walk.webp", "p01/20_companions_cheer.webp", "d01/01_rose.webp", "d01/02_sky_blue.webp", "d01/03_mint.webp", "d01/04_golden_sun.webp", "d01/05_midnight.webp"]
+const looks326=["d02/06_butterfly_fairy.webp", "d02/07_emerald_peacock.webp", "d02/08_sakura_blossom.webp", "d02/09_ocean_pearl.webp", "d02/10_rainbow_goddess.webp", "d03/13_sweet_schoolgirl.webp", "d03/14_sunny_garden.webp", "d03/15_dreamy_bunny.webp","d03/11_strawberry_picnic.webp","d03/12_little_explorer.webp"]
+looks326.forEach((path,i)=>files316[29+i]=path)
 const accessories=["princess/stand.webp", "princess/wave.webp", "princess/bow.webp", "princess/flowers.webp", "princess/butterfly.webp", "princess/ribbon.webp", "princess/star.webp"]
 
 async function liteLoad(path,old='',optional=false){
  const src162=liteRoot+path
  async function fetchImage(src){
- const img=new Image;img.crossOrigin='anonymous';img.decoding='async';img.src=src;let timeout;try{await Promise.race([img.decode(),new Promise((_,reject)=>{timeout=setTimeout(reject,path.startsWith('d01/')?18000:5200)})]);return img}finally{clearTimeout(timeout)}
+ const img=new Image;img.crossOrigin='anonymous';img.decoding='async';img.src=src;let timeout;try{await Promise.race([img.decode(),new Promise((_,reject)=>{timeout=setTimeout(reject,/^d0[123]\//.test(path)?18000:5200)})]);return img}finally{clearTimeout(timeout)}
  }
  try{return await fetchImage(src162)}catch{
  if(optional){
@@ -1672,7 +1702,7 @@ const pool316=Array(26).fill(null)
 const early=[1,2,3,4,5,6]
 async function photo316(n){
  const path=files316[n-1]
- pool316[n]=await liteLoad(path,path.startsWith('d01/')?liteRoot+path+'?retry=1':(early.includes(n)?'':liteRoot+path+'?retry=1'))
+ pool316[n]=await liteLoad(path,/^d0[123]\//.test(path)?liteRoot+path+'?retry=1':(early.includes(n)?'':liteRoot+path+'?retry=1'))
 }
 const warm165=new Map()
 const visit326=(()=>{
@@ -1711,7 +1741,7 @@ function base315(d,h,k,w){
  if(paint315.has(id))return paint315.get(id)
  const el=document.createElement('canvas');el.width=444;el.height=887
  const ctx=el.getContext('2d',{willReadFrequently:true}),cuts=[0,445,887,1330,1774]
- const actual=d>=1&&d<=5
+ const actual=d>=1&&d<=5||d>=10
  if(actual&&pool316[20+d]?.width>1){const a=pool316[20+d],sw=a.width/4,sh=a.height/2;ctx.drawImage(a,h*sw,+w*sh,sw,sh,0,0,444,887)}
  else if(art315[+w].width>1)ctx.drawImage(art315[+w],cuts[h],0,cuts[h+1]-cuts[h],887,0,0,444,887)
  else{ctx.font='330px sans-serif';ctx.fillText('👸',14,540)}
@@ -1730,7 +1760,10 @@ function base315(d,h,k,w){
  for(let j=0;j<3;j++)arr[i+j]+=f*(light+(col[j]-lum)*sat-arr[i+j])
  }else if(k&&y<401&&r>b+20&&g>b+3&&l<193){
  let face=((x-244)/75)**2+((y-175)/65)**2<1&&y>113,neck=y>214&&x>194&&x<279,arm=w&&x<170&&y>=191&&y<373&&x>(h?65:102),hand=y>340&&(x<158||x>287&&h!==3),braid=h===3&&y>228&&(x>149&&x<203||x>248&&x<294)
- if(!braid&&(face||neck||arm||hand||y>244&&h!==0))continue
+ if(d>=18){
+ const plait=h===3&&y>218&&y<411&&Math.abs(Math.abs(x-222)-77)<23
+ if(w&&x<98&&y>265||!plait&&(y>286&&(h!==0||x>130&&x<314||y>377)||y>130&&((x-222)/82)**2+((y-225)/85)**2<1))continue
+ }else if(!braid&&(face||neck||arm||hand||y>244&&h!==0))continue
  let f=Math.min(1,(193-l)/38,(r-b-20)/20),s=shades[k]
  for(let j=0;j<3;j++)arr[i+j]+=f*(s[j]*(l/105)+Math.max(0,l-113)*.4-arr[i+j])
  }
@@ -1742,16 +1775,25 @@ function base315(d,h,k,w){
 function dollURL38(a,wave=false,crop='full'){
  a=valid38(a)||default315
  const id=a.join('-')+wave+crop
+ if(a[0]>=10&&!(pool316[20+a[0]]?.width>1))dresses331([a[0]])
  if(cache315.has(id))return cache315.get(id)
+ if(a[0]>=10&&!(pool316[20+a[0]]?.width>1)){
+ const temp=document.createElement('canvas');temp.width=120;temp.height=200
+ const pen=temp.getContext('2d');pen.font='42px sans-serif';pen.fillText('👗',34,108)
+ const url=temp.toDataURL()+'#look331-'+id;cache315.set(id,url);return url
+ }
  const [d,h,k,t,j]=a,el=document.createElement('canvas')
  el.width=444;el.height=887
  const c=el.getContext('2d');c.drawImage(base315(d,h,k,wave),0,0)
- const x=[240,234,235,232][h]
+ const front=d===18||d===19
+ const x=front?222:[240,234,235,232][h]
  c.lineJoin='round';c.lineCap='round'
  function line(path,color,width){c.strokeStyle=color;c.lineWidth=width;c.stroke(new Path2D(path))}
  function pearl(x,y,r,color='#fff2d8'){let g=c.createRadialGradient(x-r*.35,y-r*.4,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.46,color);g.addColorStop(1,'#98617b');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ c.save()
+ if(front)c.translate(0,14)
  if(t===1||t===5||t===8){
- c.save();c.translate(x,59);c.rotate(-.12)
+ c.save();c.translate(x,59);c.rotate(front?0:-.12)
  let path='M-76 45Q-15 -4 74 41 M-68 37L-64 6L-42 22L-31 -9L-14 12L0 -40L17 11L34 -10L43 21L65 4L69 38 M-56 30L0 -21L56 30'
  for(let [color,n] of [['#76535c',5.8],[t===1?'#eae3ed':'#ffdb83',3.6],['#fff8de',1]])line(path,color,n)
  for(let [u,v] of [[-64,6],[-31,-9],[0,-40],[34,-10],[65,4]])pearl(u,v,5)
@@ -1760,6 +1802,9 @@ function dollURL38(a,wave=false,crop='full'){
  else if(t===3||t===7)c.drawImage(art315[3],x-104,30,200,150)
  else if(t===4)c.drawImage(art315[4],x+33,46,84,77)
  if(t===6||t===7||t===8)for(let n=-4;n<=4;n++)pearl(x+n*19,59+n*n*2.95,t===6?9:5,t===7?'#ff91a9':'#fff9ed')
+ c.restore()
+ c.save()
+ if(front)c.translate(4,d===18?57:71)
  if(j){
  line('M'+(x-39)+' 250 q36 50 70 1','#a27550',3.2);line('M'+(x-39)+' 249 q36 50 70 1','#ffebbf',1.6)
  if(j===1)for(let n=0;n<11;n++)pearl(x-39+7*n,250+n*(10-n),4.4)
@@ -1767,23 +1812,29 @@ function dollURL38(a,wave=false,crop='full'){
  if(j===3)c.drawImage(art315[6],x-22,257,36,36)
  if(j>=4){c.textAlign='center';c.font='27px sans-serif';c.fillStyle='#b15470';c.fillText(['♥','🐚','🦋','🌙'][j-4],x-4,290)}
  }
- let box=({top:[65,0,320],face:[88,2,286],detail:[125,170,233],gown:[0,290,444]})[crop],out=el
+ c.restore()
+ let box=({top:front?[47,0,350]:[65,0,320],face:front?[65,22,314]:[88,2,286],detail:front?[106,226,233]:[125,170,233],gown:[0,290,444]})[crop],out=el
  if(box){out=document.createElement('canvas');out.width=out.height=320;out.getContext('2d').drawImage(el,...box,box[2],0,0,320,320)}
- const pending331=d>0&&d<=5&&!(pool316[20+d]?.width>1)
+ const pending331=(d>0&&d<=5||d>=10)&&!(pool316[20+d]?.width>1)
  const url=out.toDataURL('image/png')+(pending331?'#look331-'+id:'')
  if(cache315.size>50)cache315.delete(cache315.keys().next().value)
  cache315.set(id,url);return url
 }
 // Load large costume sheets two at a time without blocking first paint.
-async function dresses331(){
- const todo=[1,2,3,4,5]
+const pending326=new Set()
+async function dresses331(queue=[1,2,3,4,5]){
+ const todo=queue.filter(d=>!pending326.has(d)&&!(pool316[20+d]?.width>1))
+ todo.forEach(d=>pending326.add(d))
  const chosen=saved38()?.[0]
  if(todo.includes(chosen))todo.unshift(...todo.splice(todo.indexOf(chosen),1))
  async function worker(){
   while(todo.length){
    const d=todo.shift()
-   await photo316(20+d)
-   if(!(pool316[20+d]?.width>1))continue
+   await photo316(20+d);pending326.delete(d)
+   if(!(pool316[20+d]?.width>1)){
+    if(d>=10)for(const image of document.querySelectorAll('img[src*="#look331-'+d+'-"]'))image.alt='Chưa tải được ảnh'
+    continue
+   }
    for(const m of [cache315,paint315])for(const id of m.keys())if(id.startsWith(d+'-'))m.delete(id)
    const gate=document.querySelector('.king312')
    const images=Array.from(document.images)
@@ -2034,13 +2085,48 @@ function earn39(sceneId=''){
  catch{return [-1]}
  return Array.from({length:bag.n-old},(_,i)=>old+i)
 }
-function allowed39(k,i,n=bag39().n){
+function lessons327(pid=S.cur){
+ const p=S.profiles?.[pid]
+ const completed=(p?.sessions||[]).filter(x=>!x.timeUp&&x.planned>0&&x.answered>=x.planned).length
+ let units=0
+ try{const done=JSON.parse(localStorage.getItem('opw320.'+(S.user?.uid||'local')+'.'+pid+'.done')||'{}')
+ units=Object.keys(done).filter(k=>/^\d+\.guided$/.test(k)&&done[k]).length}catch{}
+ const old=localChoice('lessons327',0,pid),n=Math.max(+old||0,completed+units)
+ if(pid&&n>old)try{localStorage.setItem(prefsKey('lessons327',pid),String(n))}catch{}
+ return n
+}
+function goal327(i,pid=S.cur){
+ if(i>=15)return progress326(pid)[i-15]
+ const need=i>=10?i-4:i
+ if(!need||i>=6&&i<=9)return ''
+ const count=lessons327(pid)
+ return count>=need?'':count+'/'+need+' bài học'
+}
+function progress326(pid=S.cur){
+ const p=S.profiles?.[pid]||{},get=(key)=>localChoice(key,[],pid)
+ let ox={}
+ try{ox=JSON.parse(localStorage.getItem('opw320.'+(S.user?.uid||'local')+'.'+pid+'.done'))||{}}catch{}
+ const keys=Object.keys(ox).filter(k=>ox[k])
+ const learned=Object.entries(p.wordStats||{}).filter(([id,v])=>v?.seen>0).map(([id])=>id)
+ const words=new Set([...learned,...keys.filter(k=>/^\d+\.word/.test(k)).map(k=>k.split('.word')[1])].map(x=>String(x).trim().toLowerCase()))
+ const garden=new Set([...bag39(pid).scenes,...get('garden326')]).size
+ const count=lessons327(pid)
+ const prior=get('unlocked326')
+ let picnic=false
+ try{picnic=!!JSON.parse(localStorage.getItem('book318.'+(S.user?.uid||'local')+'.'+pid+'.fruits'))?.ended}catch{}
+ const stats=[[words.size,20,'từ'],[garden,3,'cảnh Magic Garden'],[count,5,'bài học'],[+picnic,1,'truyện Fruits'],[+!!ox['0.guided'],1,'Oxford Unit 1']]
+ const flags=stats.map(([num,goal],i)=>!!prior[i]||num>=goal&&(i!==0||count>0))
+ if(pid&&flags.some((ok,i)=>ok&&!prior[i]))try{localStorage.setItem(prefsKey('unlocked326',pid),JSON.stringify(flags))}catch{}
+ return stats.map(([num,goal,label],i)=>flags[i]?'':i===0&&num>=goal?'Hoàn thành 1 bài học':num+'/'+goal+' '+label)
+}
+function allowed39(k,i,n=bag39().n,pid=S.cur){
+ if(k===0&&Number.isInteger(i)&&i>=0&&i<20&&(i<6||i>=10))return !goal327(i,pid)
  return Number.isInteger(i)&&i>=0&&(i<free39[k]||gems39.slice(0,n).some(([slot,v])=>slot===k&&v===i))
 }
 function wears39(a,pid=S.cur){
  if(!valid38(a))return null
  const n=bag39(pid).n
- return a.every((v,k)=>allowed39(k,v,n))?a:null
+ return a.every((v,k)=>allowed39(k,v,n,pid))?a:null
 }
 function name39(k,i){return clothes38[k][2][i]||gems39.find(([slot,v])=>slot===k&&v===i)?.[2]||'Princess'}
 function try39(i,a){
@@ -2086,28 +2172,20 @@ const picks39={
  if(S.view!=='summary'||!gems39[i]||i>=bag39().n||app.querySelector('.popup39'))return
  const dialog=document.createElement('dialog')
  dialog.className='popup39'
- dialog.innerHTML=`<div>🎁 New gift!</div>${portrait38(try39(i,saved38()))}<strong>${gems39[i][2]}</strong><div><button data-act="later39" aria-label="Back to bubbles">🫧</button> <button data-act="use39">✓ Wear it!</button></div>`
+ dialog.innerHTML=`<div>🎁 New gift!</div>${portrait38(try39(i,saved38()))}<strong>${gems39[i][2]}</strong><div><button data-act="later39" aria-label="Back to bubbles">🫧</button> <button data-act="use39">🏰 My Stickers</button></div>`
  app.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal();speak(gems39[i][2],.85)
  },
  later39(){app.querySelector('.popup39')?.close()},
  use39(){
  const i=S.sess?.new39?.[0]
  if(!app.querySelector('.popup39[open]')||!gems39[i]||i>=bag39().n)return
- const look=try39(i,saved38())
- try{local310('wear',look)}
- catch{alert('Không thể lưu trang phục trên máy này.');return}
  picks39.later39()
- const p=curProf()
- if(p.mascot!=='princess'){
- p.mascot='princess'
- if(S.user&&S.cur)update(ref(db,'users/'+S.user.uid+'/profiles/'+S.cur),{mascot:'princess'}).catch(()=>{})
- }
- app.querySelector('.prizeHead>div').innerHTML=mascotBadgeHTML('princess','58px')
- playTing();spawnConfetti()
+ act.goalbum()
  }
 }
 window.addEventListener('message',e=>{
  if(!gardenFrame||e.source!==gardenFrame.contentWindow||e.origin!==location.origin&&location.protocol!=='file:'||e.data?.type!=='ea39.scene'||e.data.key!==gardenFrame.name||!/^s[1-5]$/.test(e.data.id))return
+ try{localStorage.setItem(prefsKey('garden326'),JSON.stringify([...new Set([...localChoice('garden326',[]),e.data.id])]))}catch{}
  const won=earn39(e.data.id)
  if(won.length){
  e.source.postMessage({type:'ea39.gift',won,id:e.data.id},location.protocol==='file:'?'*':location.origin)
@@ -2117,38 +2195,45 @@ window.addEventListener('message',e=>{
 })
 
 const clothes38=[
- ['Dress','👗',dresses38.slice(0,6).map(x=>x[0]+' dress'),'gown'],
+ ['Dress','👗',[...dresses38.map(x=>x[0]+' dress'),...looks326.map(path=>path.slice(7,-5).split('_').map(w=>w[0].toUpperCase()+w.slice(1)).join(' '))],'gown'],
  ['Hair','💇',['Long hair','Short hair','Two buns','Braids'],'top'],
  ['Color','🎨',colors38.map(x=>x[0]+' hair'),'top'],
  ['Head','👑',['No hat','Crown','Pink bow','Flowers','Butterfly'],'top'],
  ['Jewels','💎',['No jewelry','Pearls','Ribbon','Stars'],'detail']]
-let draft38,tab38=0
+let draft38,tab38=0,series326=1,album326=false,wave326=false
 const saved38=(pid=S.cur)=>wears39(localChoice('outfit38',null,pid),pid)
 const portrait38=(a,crop='full')=>'<img class="doll38" draggable="false" alt="" src="'+dollURL38(a,false,crop)+'">'
 function open38(){
- if(opening312||!['home','kingdom'].includes(S.view)||!mascot('princess'))return;fromGate312=S.view==='kingdom'
+ if(opening312||S.view!=='album'||!mascot('princess'))return;fromGate312=S.view==='kingdom'
  draftDirty310=false;draft38=[...(saved38()||[0,0,0,1,1])];tab38=0;page39=-1;focus39=-1
+ album326=S.view==='album';series326=draft38[0]>=15?2:draft38[0]>=10?1:0;wave326=false
  playTing();speak("Let's dress up!",.87);go('closet')
 }
 function closet38(){
  const a=draft38,[name,ico,list,crop]=clothes38[tab38]
+ const mission=a?goal327(a[0]):''
+ const series=tab38===0&&page39<0
+ if(series&&series326)dresses331(series326===1?[10,11,12,13,14]:[18,19,15,16,17])
  return `<main class="closet38">
  <header><button data-act="cancel38" aria-label="Back without saving">←</button><h1>Dress Up</h1><button class="vault39" data-act="gifts39" aria-pressed="${page39>=0}">🎁 ${bag39().n}/12</button><button data-act="reset38" aria-label="Restore original princess">↺ <small>Original</small></button></header>
  <div class="room38">
  <section class="mirror38">
  ${cloud310?`<button class="sync310" id="wardrobeStatus" data-act="retry310">${esc(closets310.get(S.cur)?.msg||'☁ Đang tải…')}</button>`:''}<div class="arch38"></div><div class="mat38"></div>
- <button class="model38" data-act="hear38" aria-label="Hear my outfit">${a?portrait38(a):mainMascotArt('princess',MASCOTS.princess)}</button>
+ <button class="model38" data-act="pose326" aria-label="Wave">${a?'<img class="doll38" alt="" src="'+dollURL38(a,wave326)+'">' :mainMascotArt('princess',MASCOTS.princess)}</button>
  <button class="dice38" data-act="roll38" aria-label="Surprise me">🎲</button>
  <button class="hear38" data-act="hear38" aria-label="Listen">🔊</button>
  </section>
- <section class="rack38">
+ <section class="rack38 ${series?'series326':''}">
  ${page39>=0?`<div class="strip39"><button data-act="gifts39" aria-label="Back to clothes">👗</button><b>My gifts · ${page39+1}/2</b><button data-act="switch39" aria-label="Other page">${page39?"‹":"›"}</button></div>`:`<nav>${clothes38.map(([text,i],k)=>`<button data-act="tab38" data-i="${k}" aria-pressed="${k===tab38}"><span>${i}</span>${text}</button>`).join('')}</nav>`}
- <div class="items38">${page39>=0?display39(a):list.map((n,i)=>{
+ ${series?`<nav class="sets326">${['👗 Royal','🦋 Fairy','🌻 Everyday'].map((n,i)=>`<button data-act="series326" data-i="${i}" aria-pressed="${series326===i}">${n}</button>`).join('')}</nav>`:''}
+ <div class="items38">${page39>=0?display39(a):(series&&series326===2?[18,19,15,16,17]:list.map((_,i)=>i)).map(i=>{
+ const n=list[i]
+ if(series&&!(series326===0?i<6:series326===1?i>=10&&i<15:i>=15))return ''
  const v=[...(a||[0,0,0,1,1])];v[tab38]=i
  if(tab38===1||tab38===2)v[3]=0
- return `<button data-act="pick38" data-i="${i}" aria-label="${n}" aria-pressed="${a?.[tab38]===i}">${portrait38(v,crop)}${tab38===2?'<i style="background:'+colors38[i][1]+'"></i>':''}</button>`
+ return `<button data-act="pick38" data-i="${i}" aria-label="${n}" aria-pressed="${a?.[tab38]===i}">${portrait38(v,series&&series326?'full':crop)}${series&&!allowed39(0,i)?'<small class="lock326">🔒</small>':''}${tab38===2?'<i style="background:'+colors38[i][1]+'"></i>':''}</button>`
  }).join('')}</div>
- <div class="bottom38"><span aria-live="polite">${!a?'Original':page39>=0?(focus39>=0?gems39[focus39][2]:'🎁 '+bag39().n+' / 12'):name39(tab38,a[tab38])}</span><button data-act="wear38">✓ Wear it!</button></div>
+ <div class="bottom38"><span aria-live="polite">${mission?'🔒 '+mission:!a?'Original':page39>=0?(focus39>=0?gems39[focus39][2]:'🎁 '+bag39().n+' / 12'):name39(tab38,a[tab38])}</span><button data-act="wear38" ${mission?'disabled':''}>${mission?'🔒':'✓ Wear it!'}</button></div>
  </section></div></main>`
 }
 function refresh38(word){draftDirty310=true;
@@ -2158,18 +2243,25 @@ function refresh38(word){draftDirty310=true;
 }
 const actions38={...picks39,
  closet38:open38,
- cancel38(){draft38=null;go(fromGate312?'kingdom':'home');fromGate312=false;playTing()},
+ series326(d){series326=+d.i;render();playTing()},
+ pose326(){wave326=!wave326;render();playTing()},
+ cancel38(){draft38=null;go(album326?'album':fromGate312?'kingdom':'home');fromGate312=false;playTing()},
  reset38(){focus39=-1;draft38=null;refresh38('Original princess')},
  tab38(d){tab38=+d.i;render();speak(clothes38[tab38][0],.85)},
- pick38(d){if(!allowed39(tab38,+d.i))return;draft38??=[0,0,0,1,1];draft38[tab38]=+d.i;refresh38(clothes38[tab38][2][+d.i])},
+ pick38(d){if(!allowed39(tab38,+d.i)&&!(tab38===0&&+d.i>=0&&+d.i<20&&(+d.i<6||+d.i>=10)))return;draft38??=[0,0,0,1,1];draft38[tab38]=+d.i;refresh38(clothes38[tab38][2][+d.i])},
  hear38(){speak(draft38?(page39>=0&&focus39>=0?gems39[focus39][2]:tab38===0?'I am wearing a '+name39(0,draft38[0]):name39(tab38,draft38[tab38])):'Hello, princess!',.83)},
  roll38(){focus39=-1;const count=bag39().n;draft38=sizes38.map((n,k)=>{const opts=Array.from({length:n},(_,i)=>i).filter(i=>allowed39(k,i,count));return opts[Math.floor(Math.random()*opts.length)]});refresh38(name39(tab38,draft38[tab38]))},
  wear38(){
+ if(draft38?.[0]>=10&&!(pool316[20+draft38[0]]?.width>1)){
+ const label=app.querySelector('.bottom38 span')
+ if(label)label.textContent='Đang tải ảnh, thử lại sau nhé!'
+ dresses331([draft38[0]]);return
+ }
  if((draft38&&!wears39(draft38))||S.view!=='closet'||!curProf()||!mascot('princess'))return
  try{local310('wear',draft38)}
  catch{alert('Không lưu được trang phục. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt.');return}
  const change=curProf().mascot!=='princess'
- S.view=fromGate312?'kingdom':'home';fromGate312=false
+ S.view=album326?'album':fromGate312?'kingdom':'home';fromGate312=false
  if(change)act.setmascot({v:'princess'})
  else{render();playTing();speak('I love my outfit!',.89)}
  spawnConfetti()
@@ -2606,7 +2698,7 @@ function cue(text,rate,delay,after,slow){
  stopGuide()
  const s=S.sess,i=s.idx,id=guideJob
  const live=()=>id===guideJob&&S.view==='play'&&S.sess===s&&!s.finished37&&s.idx===i&&!document.hidden
- const finish=ok=>{if(live()&&after)guideTimer=setTimeout(()=>{if(live())after()},delay)}
+ const finish=ok=>{if(live()&&after)guideTimer=setTimeout(()=>{if(live())after()},s.book&&ok===false?Math.max(2000,text.length*80):delay)}
  speak(text,rate,ok=>{
  if(!live())return
  if(!slow||!ok)return finish(ok)
@@ -2924,7 +3016,7 @@ function vSummary(){
  ${prize39(s)}<button class="haul" data-act="haul" aria-label="See my rewards">⭐ <span id="wonCount">${s.tray.length}</span></button></header>
  <section id="lake" aria-label="Bubble garden"><img class="lake371" data-art371="reward.pond" alt=""><div id="wave37"></div><div id="prizes37" hidden></div></section>
  <div class="trail37">${lane330()}<progress hidden id="bubbleProgress" max="34" value="${s.pops}"></progress><span id="bubbleCount">${s.pops} / 34</span></div>
- <div class="row sum-bar"><button class="mint" data-act="replaymode">↻ Play Again</button><button class="gold" data-act="goalbum">⭐ My Stickers</button><button data-act="gohome">⌂ Home</button></div></div>`
+ <div class="row sum-bar"><button class="mint" data-act="replaymode">↻ Play Again</button><button class="gold" data-act="goalbum">${s.dress327?'👗 Váy mới!':'⭐ My Stickers'}</button><button data-act="gohome">⌂ Home</button></div></div>`
 }
 function showHaul(open){
  if(S.sess?.pops===34)open=true
@@ -3231,10 +3323,11 @@ function begin329(ask,correct,hint,enter=true){
  clear329()
  const list=Array.from(app.querySelectorAll(cards329))
  if(!list.length){ask(()=>{});return}
- const q=q329={list,ask,correct,hint,blocked:true,wrong:0}
- if(enter)list.forEach((el,i)=>move329(el,[{opacity:0,translate:'34px 0'},{opacity:1,translate:'0 0'}],405,i*80,'backwards'))
- const run=()=>{if(active329(q))say329(q)}
- if(enter)q.enter=setTimeout(run,calm?120:425+80*(list.length-1))
+ const q=q329={list,ask,correct,hint,blocked:false,wrong:0}
+ const run=()=>{if(q!==q329||q.done||!list[0].isConnected)return
+ if(busy313){q.enter=setTimeout(run,40);return}
+ if(active329(q))say329(q)}
+ if(enter)q.enter=setTimeout(run,45)
  else run()
 }
 function hand329(q){
@@ -3249,7 +3342,7 @@ function say329(q,again=false){
  clearTimeout(q.repeat)
  if(!again)clearTimeout(q.help)
  const id=q.serial=(q.serial||0)+1
- q.blocked=true
+ q.blocked=false
  q.ask(()=>{
  if(!active329(q)||q.serial!==id||q.done)return
  q.blocked=false
@@ -3262,16 +3355,18 @@ function say329(q,again=false){
 function accept329(el){
  const q=q329
  if(!active329(q)||q.blocked||q.done||!q.list.includes(el)||el.disabled)return false
- q.blocked=true;clearTimeout(q.repeat);clearTimeout(q.help)
- q.serial++
+ q.blocked=true;clearTimeout(q.enter);clearTimeout(q.repeat);clearTimeout(q.help)
+ if(S.view==='unit320'&&U320.mode==='journey')cancel321()
+ else stopGuide()
+ q.serial=(q.serial||0)+1
  return true
 }
 function retry329(el){
  const q=q329
- q.wrong++
+ q.wrong++;q.done=false
  if(calm)mark331(el,false)
  move329(el,[{translate:'0px'},{translate:'-7px'},{translate:'5px'},{translate:'-2px'},{translate:'0px'}],470)
- q.enter=setTimeout(()=>say329(q),calm?120:480)
+ q.blocked=false;q.enter=setTimeout(()=>say329(q),230)
 }
 function float329(el,r){
  el.style.cssText+=';position:fixed;pointer-events:none;z-index:99;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;display:grid;place-items:center'
@@ -3289,12 +3384,20 @@ function path329(el,r,t,ms,delay=0){
 }
 function win329(el,last=true){
  const q=q329
- if(q){q.done=true;q.list.forEach(n=>{n.classList.remove('guide329');if(last&&n!==el&&!calm)move329(n,[{opacity:1},{opacity:.25}],390,0,'forwards')})}
+ if(q){q.done=last;q.blocked=last;q.list.forEach(n=>{n.classList.remove('guide329');if(last&&n!==el&&!calm)move329(n,[{opacity:1},{opacity:.25}],390,0,'forwards')})}
  if(!el)return
  const r=el.getBoundingClientRect()
  let target=app.querySelector('#pBarPup')||app.querySelector('.tray')
  if(target&&!target.offsetWidth)target=app.querySelector('#pBarFill')?.parentElement
  if(calm){mark331(el,true);move329(el,[]);return}
+ if(S.view==='play'&&S.sess?.mode==='listen'){
+ el.classList.add('correct-flash')
+ move329(el,[{scale:1},{scale:1.045},{scale:1}],410)
+ if(target) {const star=document.createElement('span');star.textContent='⭐';star.style.fontSize='32px'
+ const box={left:r.left+r.width/2-18,top:r.top+5,width:36,height:36}
+ path329(float329(star,box),box,target.getBoundingClientRect(),630,50)}
+ return
+ }
  if(last&&S.view==='unit320')U320.until332=performance.now()+1280
  const dx=last?innerWidth/2-r.left-r.width/2:0,dy=last?innerHeight/2-r.top-r.height/2:0
  const z=Math.min(1.35,.86*innerWidth/r.width,.85*innerHeight/r.height)
@@ -3322,7 +3425,7 @@ function win329(el,last=true){
 }
 function slide329(el,done){
  if(!el){done();return}
- const a=move329(el,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-30px)'}],235)
+ const a=move329(el,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-30px)'}],150)
  if(!a){done();return}
  const finish=()=>{if(el.isConnected&&!busy313&&!document.hidden)done()}
  a.finished.then(finish,finish)
@@ -3347,7 +3450,10 @@ function drop329(el){
 app.addEventListener('pointerdown',e=>{
  const el=e.target.closest(cards329+', [data-act=manualpass],.alb-card')
  if(!el||busy313)return
- move329(el,[{scale:'1'},{scale:'.94',offset:.35},{scale:'1'}],175)
+ if(el.matches(cards329)){
+  if(e.isPrimary&&e.pointerType!=='mouse'&&!el.matches('.seq-node'))try{el.setPointerCapture(e.pointerId)}catch{}
+  move329(el,[{filter:'brightness(1.12)'},{filter:'brightness(1)'}],155)
+ }else move329(el,[{scale:'1'},{scale:'.94',offset:.35},{scale:'1'}],175)
 },true)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clear329()})
 
@@ -3406,7 +3512,7 @@ function selectSequence(i){
  q329.done=true;node.classList.remove('guide329');slot329(node,s.path.length)
  s.path.push(i);playTing();node.classList.add('chosen');node.classList.remove('hint-glow');node.insertAdjacentHTML('beforeend',`<span class="seq-num">${s.path.length}</span>`);document.getElementById('seqPath').setAttribute('points',s.path.map(k=>s.positions[k].join(',')).join(' '));
  document.querySelectorAll('.seq-ref-item').forEach((el,k)=>{el.classList.toggle('done',k<s.path.length);el.classList.toggle('current',k===s.path.length);el.querySelector('.seq-ref-mark').textContent=k<s.path.length?'✓':''});
- if(s.path.length===s.size){s.complete=true;stopSequenceRepeat();s.answered++;lesson330();if(!s.errors)s.firstTryCnt++;awardStickerToTray();document.getElementById('seqStatus').textContent='🌟 Great job!';spawnConfetti();document.querySelectorAll('[data-act="seqhear"]').forEach(el=>el.disabled=true);after317(s,advanceSequence,calm?510:1430);}else {document.getElementById('seqStatus').textContent='Find the next picture!';const q=q329;q.enter=setTimeout(()=>{if(active329(q))hearSequence(true)},calm?120:705);}
+ if(s.path.length===s.size){s.complete=true;stopSequenceRepeat();s.answered++;lesson330();if(!s.errors)s.firstTryCnt++;awardStickerToTray();document.getElementById('seqStatus').textContent='🌟 Great job!';spawnConfetti();document.querySelectorAll('[data-act="seqhear"]').forEach(el=>el.disabled=true);after317(s,advanceSequence,calm?510:1430);}else {document.getElementById('seqStatus').textContent='Find the next picture!';hearSequence(true);}
 }
 function advanceSequence(){
  const s=S.sess
@@ -3640,10 +3746,10 @@ function vHome(){
  return '<button data-act="place313" data-m="'+id+'" aria-label="'+title+' · '+sub+'" class="spot313" style="'+rect.map((v,i)=>'--w'+i+':'+v+'%;--t'+i+':'+v+'%').join(';')+'">'+'<span>'+emoji+' '+(id==='learn'?title:sub)+'</span>'+'</button>'}).join('')}
  <button class="hero313" data-act="tour313" aria-label="Nghe giới thiệu các địa điểm">${hero}<b>🔊</b></button>
  </div><div class="rim313"></div></div>
- <div class="nav313"><button data-act="kingdom312" aria-label="Royal Kingdom">⌂</button><button data-act="closet38" aria-label="Dress Up">👗</button><button data-act="magicGarden" aria-label="Magic Garden">🐇</button></div>
+ <div class="nav313"><button data-act="kingdom312" aria-label="Royal Kingdom">⌂</button><button data-act="magicGarden" aria-label="Magic Garden">🐇</button></div>
  <div class="nav313 end313"><button data-act="goalbum" aria-label="My Stickers">⭐ ${collectionCount(p)}</button><button id="lockBtn" data-act="gate" aria-label="Phụ huynh">🔒</button></div>
  <div class="short326">${V2_PLACES.map(([id,title,sub,icon])=>`<button data-act="place313" data-m="${id}"><b>${icon}</b>${id==='learn'?title:sub}</button>`).join('')}<button data-act="magicGarden"><b>🐇</b>Magic Garden</button></div>
- <div class="friends313">${mascotIds().map(id=>mascot(id)).filter(Boolean).map(x=>`<button data-act="setmascot" data-v="${esc(x.id)}" aria-label="${esc(x.name)}" class="${p.mascot===x.id?'sel':''}"> ${x.id==='princess'?portrait38(saved38(),'face'):x.svg}</button>`).join('')}</div></main>${S.gate?gateBox():''}`
+ </main>${S.gate?gateBox():''}`
 }
 let tourId313=0
 function tour313(){
@@ -4354,50 +4460,45 @@ function tabs319(i){
  return '<nav class="tabs319">'+['Stories','A–Z','Phonics'].map((t,j)=>`<button data-act="shelf318" data-i="${j}" aria-pressed="${i===j}">${t}</button>`).join('')+'<button data-act="open320">Units 1–8</button></nav>'
 }
 function sceneCSS319(n){return 'background-image:url(https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/opw/bg'+(n>>2)+'.webp);background-size:202% 202%;background-position:'+(n%2?99:1)+'% '+(n%4>1?99:1)+'%'}
+function stageUpdate327(frame,i){
+ frame.querySelectorAll('.piece319').forEach(el=>el.classList.toggle('hero319',+el.dataset.i===i))
+}
 function frame319(s,o){
  const frame=app.querySelector('.frame318'),b=s.book
  if(!frame)return
  const ox=!!b.letter
- if(ox){prep322(b.items.map(x=>x.word));for(const {word:w} of b.items)image322(window.OPW_CARDS[key319(w)])}
+ if(ox&&!frame.dataset.pg){prep322(b.items.map(x=>x.word));for(const {word:w} of b.items)image322(window.OPW_CARDS[key319(w)])}
  const i=b.items.indexOf(o)
  const page=s.ended?5:!o?0:ox?i+1:1+Math.floor(4*i/b.items.length)
+ if(ox&&frame.dataset.pg){
+  const label=frame.querySelector('.step319')
+  if(label)label.textContent=s.ended?'★':page+' / 4'
+  stageUpdate327(frame,i);return
+ }
+ if(!ox&&frame.dataset.pg){const label=frame.querySelector('.step319');if(label)label.textContent=s.ended?'★':page+' / 4';return}
  if(frame.dataset.pg===String(page))return
  frame.dataset.pg=page
  const paint=frame.querySelector('.paint318')
  const scenic=ox||!page
- const n=ox?+b.scenes[Math.min(3,Math.max(0,page-1))]:[0,1,1,0,2,3,3,6,3,4,3,7,6,6,3,7,2,3,3,3][b.tile]
+ const n=ox?+b.scenes[0]:[0,1,1,0,2,3,3,6,3,4,3,7,6,6,3,7,2,3,3,3][b.tile]
  paint.hidden=scenic
  let stage=frame.querySelector('.stage319')
  if(!stage){stage=document.createElement('div');stage.className='stage319';frame.append(stage)}
  const active=ox&&page>0&&page<5
  const character=app.querySelector('.prin318 img').src
- const indices=active?(i?[i-1,i]:[i]):ox&&s.ended?[0,1,2,3]:[]
+ const indices=ox?b.items.map((_,j)=>j):[]
  const targets=indices.map((idx,j)=>{
  const item=b.items[idx],hero=idx===i,full=indices.length===4
- const x=full?[16,39,62,84][j]:hero?68:36
- const bottom=full?12:hero?9:23
- return `<button class="piece319 ${hero?'hero319':''}" data-act="touch318" data-i="${idx}" aria-label="${esc(item.word)}" style="left:${x}%;bottom:${bottom}%;width:${full?23:hero?42:25}%"><img draggable="false" alt="" src="${window.OPW_CARDS?.[key319(item.word)]||''}"></button>`
+ const x=j%2?78:39
+ const bottom=j<2?45:3
+ return `<button class="piece319 ${hero?'hero319':''}" data-act="touch318" data-i="${idx}" aria-label="${esc(item.word)}" style="left:${x}%;bottom:${bottom}%;width:36%"><img draggable="false" alt="" src="${window.OPW_CARDS?.[key319(item.word)]||''}"></button>`
  }).join('')
  stage.innerHTML=`${scenic?`<div class="far319" style="${sceneCSS319(n)}"></div>`:''}
- ${scenic&&(!ox||!s.ended)?`<button aria-label="Read again" class="guide319" data-act="v2repeat" style="left:${active?3:34}%;height:${active?55:73}%"><img src="${character}" alt=""></button>`:''}
+ ${scenic&&(!ox||!s.ended)?`<button aria-label="Princess" class="guide319" data-act="spark327" style="left:2%;height:51%"><img src="${character}" alt=""></button>`:''}
  ${targets}<img class="edge319" src="https://ik.imagekit.io/dreamteams/english_adventure/assets/oxford1/opw/edge${[2,3,5,7].includes(n)?5:1}.webp" alt="">
  ${ox?`<button class="trace319" aria-label="Trace letter" data-act="trace319">${b.letter+b.letter.toLowerCase()} ✎</button>`:''}
  <span class="step319">${page===0?'✦':page===5?'★':page+' / 4'}</span>`
- if(!calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const move=(el,from,to,duration)=>move329(el,[{transform:from},{transform:to}],Math.min(950,duration),0,'forwards')
- move(stage.querySelector('.far319'),'scale(1.11) translateX(-2%)','scale(1.01)',5500)
- move(stage.querySelector('.edge319'),'scale(1.22) translateX(6%)','scale(1.03)',3900)
- move(stage.querySelector('.guide319'),'translateX(-16%)','translateX(0)',1600)
- if(!scenic&&s.topicId!=='body'&&o){
-  paint.style.transformOrigin=(o.x/4)+'% '+(o.y*.375)+'%'
-  paint.style.transform='scale(1.14)'
- }
  if(!scenic)stage.querySelector('.edge319').style.opacity='.56'
- if(page&&page<5){
- const light=document.createElement('div');light.className='light319';stage.append(light)
- move329(light,[{transform:'translateX(-75%)',opacity:0},{opacity:.24,offset:.4},{transform:'translateX(75%)',opacity:0}],305);setTimeout(()=>light.remove(),330)
- }
- }
 }
 function trace319(){
  const s=S.sess;if(!reader318(s)||!s.book.letter)return
@@ -4754,7 +4855,7 @@ function mark321(i){return get320('journey.'+i,{j:0,p:0,r:0})}
 function remember321(){
  const {i,j,p,r,videoAt,points,mistakes,ex,bonus}=U320
  save320('journey.'+i,{j,p,r,videoAt,points,mistakes,ex,bonus,finished:p===4&&!!bonus?.done})
- if(p===4)done320('guided')
+ if(p===4){done320('guided');lessons327();progress326()}
 }
 function hub321(){
  const d=get320('done',{})
@@ -5131,7 +5232,7 @@ function mount320(){
  }
  if(u.mode==='game'&&u.rounds[u.step]){
  const announce=()=>{if(token===epoch320&&!document.hidden)repeat320()}
- if(!defer328(announce))timer320=setTimeout(announce,160)
+ if(!defer328(announce))announce()
  }
 }
 function circle329(){
@@ -5202,6 +5303,9 @@ function history318(id){
  try{return JSON.parse(localStorage.getItem('book318.'+(S.user?.uid||'local')+'.'+S.cur+'.'+id)||'null')}catch{return null}
 }
 function bookmark318(s){
+ if(s?.ended&&s.topicId==='fruits'&&!s.book?.custom){
+  try{const unlocked=localChoice('unlocked326',[]);unlocked[3]=true;localStorage.setItem(prefsKey('unlocked326'),JSON.stringify(unlocked))}catch{}
+ }
  if(!s?.book||s.book.custom)return
  try{localStorage.setItem('book318.'+(S.user?.uid||'local')+'.'+S.cur+'.'+s.topicId,JSON.stringify({i:s.idx,ended:s.ended,heard:[...s.heard],touched:[...s.touched]}))}catch{}
 }
@@ -5224,7 +5328,7 @@ function begin318(s){
  const data=custom?{title:(S.topics||[]).find(t=>t.id===s.topicId)?.name_en||'My magic garden',intro:'Look what the wind brought to our garden!',tile:12,items:[...new Map(s.queue.map(w=>[w.id,w])).values()].slice(0,8).map((w,i)=>[w.word,54+97*(i%4),145+80*Math.floor(i/4),80,72,'Look! '+w.word+'!',w])}:b
  const items=data.items.map(([word,x,y,w,h,line,extra])=>{
  const entry=b?.letter?oxWords319.find(w=>w.word===word):custom?extra:pool.find(v=>(v.topic_id===s.topicId||b.level)&&slug(v.word)===slug(word))
- if(!entry&&!custom&&!b.level&&(S.words||[]).some(v=>v.topic_id===s.topicId&&slug(v.word)===slug(word)))return null
+
  return {word,x,y,w,h,line,extra:custom?null:extra,v:entry||{word,id:'op318_'+slug(word),topic_id:s.topicId}}
  }).filter(Boolean)
  if(!items.length){go('topics');return}
@@ -5233,9 +5337,10 @@ function begin318(s){
  const mark=history318(s.topicId)
  s.idx=1;s.intro333=true
  if(mark&&!mark.ended&&mark.i>0&&mark.i<=items.length){
-  const valid=new Set(mark.touched||[])
-  while(s.idx<mark.i&&valid.has(s.idx-1)){s.touched.add(s.idx-1);s.heard.add(s.idx-1);s.idx++}
-  s.answered=s.touched.size;s.intro333=s.idx===1
+  const valid=new Set(mark.heard||mark.touched||[])
+  while(s.idx<mark.i&&valid.has(s.idx-1)){s.heard.add(s.idx-1);s.idx++}
+  for(const i of mark.touched||[])if(items[i])s.touched.add(i)
+  s.answered=s.heard.size;s.intro333=s.idx===1
  }
  if(s.totalSec)startTimer()
  render();tell317(s)
@@ -5245,28 +5350,15 @@ function castle317(s){
  return `<main class="read318"><header><button data-act="back318" aria-label="Story Library">‹</button><div><small>${esc(b.level?'PHONICS '+b.level:'WORD CASTLE')}</small><strong>${esc(b.title)}</strong></div><button data-act="reset318" aria-label="Restart story">↻</button></header>
  ${lane330()}<section class="paper318"><div class="frame318"><div class="paint318" style="${painting318(b)}">
  ${(b.letter?[]:b.items).map((o,i)=>[[o.x,o.y],...(o.extra?[o.extra]:[])].map(([x,y])=>`<button class="obj318" aria-label="${esc(o.word)}" data-act="touch318" data-i="${i}" style="left:${x/4}%;top:${y*.375}%;width:${o.w/4}%;height:${o.h*.375}%">${b.custom?renderWordVisual(o.v,64):''}</button>`).join('')).join('')}</div></div></section>
- <article><button data-act="v2repeat" class="prin318" aria-label="Listen again"><img alt="" src="${dollURL38(saved38()||[0,0,0,1,1],true)}"></button><div><small id="part318"></small><div id="story318" aria-live="polite"></div></div></article>
+ <article><button data-act="spark327" class="prin318" aria-label="Princess"><img alt="" src="${dollURL38(saved38()||[0,0,0,1,1],true)}"></button><div><small id="part318"></small><div id="story318" aria-live="polite"></div></div></article>
  <footer><button data-act="prev318" aria-label="Previous">‹</button><button data-act="pause318" aria-label="Play or pause">Ⅱ</button><button data-act="v2repeat" aria-label="Listen again">🔊</button></footer></main>`
 }
 function show318(s,o,line){
  const root=app.querySelector('.read318');if(!root)return
  const b=s.book,i=b.items.indexOf(o)
  const page=o?i+1:s.ended?b.items.length+1:0
- if(s.page329!=null&&s.page329!==page){
- const frame=root.querySelector('.frame318'),dir=page>s.page329?1:-1
- frame.style.transformOrigin=dir>0?'left center':'right center'
- move329(frame,[{transform:'perspective(1000px) rotateY('+(-dir*19)+'deg) translateX('+(dir*4)+'%)',opacity:.56},{transform:'none',opacity:1}],590)
- }
- s.page329=page
  root.querySelectorAll('.obj318').forEach(el=>el.classList.toggle('glow318',+el.dataset.i===i))
- const paint=root.querySelector('.paint318')
- if(o&&s.topicId!=='body'&&!calm){
-  paint.style.transformOrigin=(o.x/4)+'% '+(o.y*.375)+'%'
-  paint.style.transform='scale(1.035)'
- }else paint.style.transform=''
  frame319(s,o)
- const face=s.topicId==='body'&&o&&['ears','eyes','nose','mouth','hair'].includes(o.word)
- root.querySelector('.paint318').classList.toggle('face318',!!face)
  root.querySelector('#part318').textContent=o?o.word:s.ended?'The End':'Once upon a time'
  const caption=root.querySelector('#story318')
  caption.textContent=line
@@ -5284,86 +5376,52 @@ function hear318(s,i){
 function targets333(i){
  return app.querySelectorAll('.read318 [data-act="touch318"][data-i="'+i+'"]')
 }
-function prompt333(s,token){
- const i=s.idx-1,o=s.book.items[i]
- const live=()=>reader318(s)&&!s.paused&&s.turn333===token&&s.wait333
- if(!live())return
- clearTimeout(s.turn317)
- const ask=/^(pets_farm|wild_animals|fruits|toys|body|vehicles|clothes|animals|school|food|nature)$/.test(s.topicId)?'Can you find the '+o.word+'?':'Tap the picture for '+o.word+'.'
- cue(ask,.8,5000,()=>{
-  if(!live())return
-  native319(o.word,0,()=>{
-   if(live())s.turn317=setTimeout(()=>{if(live())targets333(i).forEach(el=>el.classList.add('hint333'))},4200)
-  })
- })
-}
 function tell317(s){
  if(!reader318(s)||s.paused)return
  clearTimeout(s.turn317);stopGuide()
  const token=s.turn333=(s.turn333||0)+1
- s.wait333=false
  const live=()=>reader318(s)&&!s.paused&&s.turn333===token
  const i=s.idx-1,b=s.book,o=b.items[i]
  s.ended=i>=b.items.length
  bookmark318(s)
- app.querySelectorAll('.hint333,.hit333,.aim333').forEach(n=>n.classList.remove('hint333','hit333','aim333'))
+ app.querySelectorAll('.aim333').forEach(n=>n.classList.remove('aim333'))
  if(s.ended){
   show318(s,null,'Well done!')
-  cue('Well done!',.84,950,()=>{if(live())turn318(1)})
+  cue('Well done!',.84,750,()=>{if(live())turn318(1)})
   return
  }
  show318(s,o,o.line)
  targets333(i).forEach(el=>el.classList.add('aim333'))
  const narrate=()=>{
   if(!live())return
-  cue(o.line,.82,0,()=>{
+  cue(o.line,.82,420,()=>{
    if(!live())return
-   s.wait333=true
-   app.querySelector('#part318').textContent='👆 '+o.word
-   prompt333(s,token)
+   hear318(s,i);s.answered=s.heard.size;s.idx++
+   tell317(s)
   })
  }
- const intro=s.intro333
- s.intro333=false
- if(intro&&b.intro)cue(b.intro,.82,370,narrate)
- else narrate()
+ if(s.intro333&&b.intro){
+  s.intro333=false;cue(b.intro,.82,360,narrate)
+ }else narrate()
 }
-function touch318(d){
- const s=S.sess
- if(!reader318(s)||s.paused||s.ended||busy313||!s.wait333)return
- const i=+d.i,goal=s.idx-1,o=s.book.items[i]
- if(!o)return
- if(i!==goal){
-  targets333(goal).forEach(el=>el.classList.add('hint333'))
-  if(performance.now()<(s.retry333||0))return
-  s.retry333=performance.now()+700
-  prompt333(s,s.turn333)
-  return
- }
- clearTimeout(s.turn317);stopGuide()
- s.wait333=false
- const token=++s.turn333
- hear318(s,i)
- if(!s.touched.has(i)){
-  s.touched.add(i);const stat=getWStat(o.v.id);stat.storyTaps=(stat.storyTaps||0)+1
- }
- s.answered=s.touched.size
- targets333(i).forEach(el=>{el.classList.remove('hint333');el.classList.add('hit333')})
- app.querySelector('#part318').textContent='✓ '+o.word
- bookmark318(s);playTing()
- const start=performance.now()
- native319(o.word,1,()=>{
-  if(!reader318(s)||s.turn333!==token||s.paused)return
-  s.turn317=setTimeout(()=>{
-   if(!reader318(s)||s.turn333!==token||s.paused)return
-   s.idx++;tell317(s)
-  },Math.max(390,1300-performance.now()+start))
- })
+function spark327(el){
+ if(!el)return
+ el.classList.add('star327');clearTimeout(el.glint327)
+ el.glint327=setTimeout(()=>el.classList.remove('star327'),520)
+}
+function touch318(d,t){
+ const s=S.sess,i=+d.i
+ if(!reader318(s)||!s.book.items[i])return
+ spark327(t||targets333(i)[0])
+ if(s.touched.has(i))return
+ s.touched.add(i)
+ const stat=getWStat(s.book.items[i].v.id)
+ stat.storyTaps=(stat.storyTaps||0)+1
 }
 function turn318(delta){
  const s=S.sess;if(!reader318(s))return
- if(delta===1&&s.ended&&s.touched.size===s.queue.length){
-  clearTimeout(s.turn317);stopGuide();s.idx=s.queue.length;s.answered=s.touched.size
+ if(delta===1&&s.ended&&s.heard.size===s.queue.length){
+  clearTimeout(s.turn317);stopGuide();s.idx=s.queue.length;s.answered=s.heard.size
   awardStickerToTray(s.queue[0]);finishSession();return
  }
  if(delta<0&&!s.ended){s.paused=false;s.idx=Math.max(1,s.idx-1);tell317(s)}
@@ -5412,13 +5470,13 @@ function prepListenQ(){
 }
 
 function onTapListenOpt(wId){
-  const s=S.sess;if(!s||s.mode!=='listen'||s.locked||s.finished37||!s.opts.some(o=>o.w.id===wId&&!o.gone))return;
+  const s=S.sess;if(!s||s.mode!=='listen'||s.locked||s.finished37||!s.opts.some(o=>String(o.w.id)===String(wId)&&!o.gone))return;
   const option=document.getElementById('wopt_'+wId)
   if(!accept329(option))return
   const target=s.queue[s.idx],st=getWStat(target.id);
   const p=curProf(),maxC=(p&&p.settings&&+p.settings.maxChoices)||12;
 
-  if(wId===target.id){
+  if(String(wId)===String(target.id)){
     s.locked=true;
     playTing();
     st.seen++;
@@ -5449,8 +5507,15 @@ function onTapListenOpt(wId){
 
     awardStickerToTray(target);
     win329(option)
-    const at=performance.now()
-    native319(target.word,1,()=>{if(S.sess===s&&s.locked&&S.view==='play'&&!s.finished37)after317(s,()=>step313(s,prepListenQ),Math.max(180,(calm?610:1280)-performance.now()+at))})
+    const start327=performance.now(),idx327=s.idx
+    let moved327=false
+    const next327=()=>{
+      if(moved327||S.sess!==s||s.idx!==idx327||!s.locked||s.finished37||S.view!=='play')return
+      moved327=true
+      after317(s,()=>step313(s,prepListenQ),Math.max(20,(calm?380:780)-(performance.now()-start327)))
+    }
+    clearTimeout(s.turn317);s.turn317=setTimeout(next327,2600)
+    native319(target.word,1,next327)
   }else{
     s.wrongOnCur++;s.consecAtTier=0;s.streak=0;
     retry329(option)
@@ -5917,12 +5982,15 @@ async function finishSession(timeUp=false){
   if(p&&s){
     if(!timeUp&&s.queue.length>0&&s.answered===s.queue.length&&['learn','listen','speak','sequence'].includes(s.mode)&&(s.mode!=='learn'||s.idx>=s.queue.length))s.new39=earn39()
     if(!p.sessions)p.sessions=[];
+    const before327=lessons327()
     p.sessions.unshift({
       date:Date.now(),mode:s.mode,preset:s.presetKey,topicId:s.topicId,
       durationSec:s.mode==='sequence'?Math.round((Date.now()-s.started)/1000):s.totalSec?Math.round(s.totalSec-Math.max(0,s.remSec)):Math.round((Date.now()-s.started)/1000),
       planned:s.queue.length,answered:s.answered,firstTry:s.firstTryCnt,timeUp
     });
     p.sessions=p.sessions.slice(0,50);
+    const now327=lessons327();progress326()
+    if(now327>before327&&now327<=10)s.dress327=now327<=5?now327:now327+4
     writeLocalCache({profiles:S.profiles,pendingProfiles:false});
     if(S.user&&S.cur){
       for(const k of ['wordStats','sessions','stickers'])savePart310(S.cur,k,clean(p[k]||{}))
@@ -5963,7 +6031,7 @@ function stopCarousel(){if(carTimer){clearInterval(carTimer);carTimer=null}}
 function startCarousel(){
   stopCarousel();
   const s=S.sess;
-  if(!s||s.bookOpts||calm||s.hold311||s.mode!=='learn'||s.miniCheck||s.counting)return;
+  if(!s||s.book||s.bookOpts||calm||s.hold311||s.mode!=='learn'||s.miniCheck||s.counting)return;
   const w0=s.queue[s.idx];
   if(!w0||imgs(w0).length<2)return;
   try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}
@@ -6072,7 +6140,7 @@ function vAlbum(){
   return `<div class="wrap fit album">
     <div class="alb-top">
       <button data-act="gohome" class="alb-back">⬅️</button>
-      <h1>👑 My Sticker Album</h1><button class="p gardenBtn" data-act="magicGarden">✨ Magic Garden</button>
+      <h1>👑 My Stickers</h1>${mascot('princess')?'<button class="gold dress326" data-act="closet38" aria-label="Phòng thay đồ">Thay đồ</button>':''}<button class="p gardenBtn" data-act="magicGarden">✨ Magic Garden</button>
       <div class="alb-scenes">
         ${scenes.map(s=>`<button class="${s.id===sc.id?(s.cls||'p'):''}" data-act="scenebg" data-v="${esc(s.id)}">
           ${s.url&&!s.builtin?`<img class="th" src="${esc(tf(s.url))}" alt="" onerror="this.outerHTML='${esc(s.emoji||'🖼️')}'">`:`<span>${esc(s.emoji||'🖼️')}</span>`}${esc(s.name)}</button>`).join('')}
@@ -6080,7 +6148,7 @@ function vAlbum(){
       <button data-act="clearscene" class="alb-clear">🧹 Clear</button>
     </div>
 
-    <div id="albTools">${curProf()?.mascot==='princess'?'<span style="height:42px;width:32px">'+portrait38(saved38(),"face")+'</span>':''}<button data-act="undo37" aria-label="Undo">↶</button><button data-act="redo37" aria-label="Redo">↷</button><button data-act="border37" aria-label="White outline">◉</button><button id="stamp37" data-act="albcancel" hidden></button></div><div class="alb-stage-col">
+    <div class="albumFriends327"><div class="friends313">${mascotIds().map(id=>mascot(id)).filter(Boolean).map(x=>`<button data-act="setmascot" data-v="${esc(x.id)}" aria-label="${esc(x.name)}" class="${p.mascot===x.id?'sel':''}"> ${x.id==='princess'?portrait38(saved38(),'face'):x.svg}</button>`).join('')}</div></div><div id="albTools">${curProf()?.mascot==='princess'?'<span style="height:42px;width:32px">'+portrait38(saved38(),"face")+'</span>':''}<button data-act="undo37" aria-label="Undo">↶</button><button data-act="redo37" aria-label="Redo">↷</button><button data-act="border37" aria-label="White outline">◉</button><button id="stamp37" data-act="albcancel" hidden></button></div><div class="alb-stage-col">
       <div class="alb-work">
         <div id="sceneStage" class="scene-stage alb-stage">
           ${sceneBgHTML(sc)}
@@ -7345,7 +7413,7 @@ function kingdom312(){
  <div class="sun312"></div>
  <div class="glints312" aria-hidden="true">${Array.from({length:19},(_,i)=>'<i style="left:'+((17*i+7)%96)+'%;top:'+((23*i+14)%90)+'%;--d:-'+(i*.34)+'s;--r:'+(12+7*(i%4))+'px"></i>').join('')}</div>
  <div class="crest312"><svg viewBox="0 0 64 58" width="46" aria-hidden="true"><path d="M10 45 4 14 21 26 32 6 43 26 60 14 54 45Z" fill="#ffce56" stroke="#b46525" stroke-width="3" stroke-linejoin="round"/><path d="M9 44H55V51H9Z" fill="#fff2a4" stroke="#b46525" stroke-width="3"/><path d="M32 23 39 32 32 40 25 32Z" fill="#ff639b" stroke="#fffbce" stroke-width="2"/></svg><span>Royal Kingdom</span></div>
- <nav class="tools312"><button data-act="hello312" aria-label="Nghe lời chào">🔊</button>${mascot('princess')?'<button data-act="closet38" aria-label="Dress Up">👗</button><button data-act="magicGarden" aria-label="Magic Garden">🐇</button>':''}<button data-act="back" aria-label="Chọn bé"><svg width="28" height="28" viewBox="0 0 32 32" fill="#7353a1"><circle cx="16" cy="10" r="7"/><path d="M3 29Q3 18 16 18T29 29Z"/></svg></button></nav>
+ <nav class="tools312"><button data-act="hello312" aria-label="Nghe lời chào">🔊</button>${mascot('princess')?'<button data-act="magicGarden" aria-label="Magic Garden">🐇</button>':''}<button data-act="back" aria-label="Chọn bé"><svg width="28" height="28" viewBox="0 0 32 32" fill="#7353a1"><circle cx="16" cy="10" r="7"/><path d="M3 29Q3 18 16 18T29 29Z"/></svg></button></nav>
  <button class="hero312" data-act="enter312" aria-label="Chạm vào ${esc(m.name)} để vào chơi"><span class="halo312"></span><span class="friend312">${hero}</span><span class="ribbon312"><strong>Hello, ${esc(p.name)}!</strong><b>▶</b></span></button>
  <div class="edge312 left312"></div><div class="edge312 right312"></div>
  </main>`
@@ -7409,7 +7477,7 @@ const act={open320,pet316:d=>pets316(d.who),setQuiet313,tour313,place313,enter31
   
   seqtap(d,el,e){if(e?.detail===0)selectSequence(+d.i)},
   sayword(d){if(S.view==='play')act.v2repeat();else speak(d.w,.88)},
-  trace319,touch318,pause318,prev318(){turn318(-1)},
+  trace319,touch318,spark327(d,t){spark327(t)},pause318,prev318(){turn318(-1)},
   shelf318(d){S.sounds318=+d.i;S.v2TopicPage=0;render()},
   back318(){stopGuide();bookmark318(S.sess);go('topics')},
   reset318:reset333,
