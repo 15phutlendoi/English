@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#7754ba">
 
 
-<title>English Adventure V3.27.0 · Royal Garden</title>
+<title>English Adventure V3.27.2 · Royal Garden</title>
 
 <style>
 :root{
@@ -1510,6 +1510,30 @@ html.low313 #app .guide329:after{opacity:1!important}
 @media(max-height:650px){#app .album{height:auto;min-height:96dvh;gap:6px}#app .album .alb-work{min-height:240px}}
 #app .album .alb-top .dress326:before{content:'👗';font-size:22px}
 @media(max-width:540px){#app .album .alb-top .gardenBtn,#app .album .alb-top .dress326{min-width:0!important;font-size:13px;padding:3px 6px}}
+</style><style>
+#app[data-screen=closet]{padding:8px}
+#app[data-screen=closet] .closet38{width:100%;height:calc(100dvh - 16px);min-height:0}
+#app[data-screen=closet] .room38>*{min-width:0;min-height:0}
+#app[data-screen=closet] .closet38 .rack38 button{min-width:0!important;min-height:0!important}
+#app[data-screen=closet] .rack38 nav button{height:clamp(50px,9vmin,84px)}
+#app[data-screen=closet] .rack38 .sets326 button{height:clamp(40px,6vmin,56px)}
+@media(max-width:740px),(max-height:540px){
+ #app[data-screen=closet] .closet38 header button,#app[data-screen=closet] .closet38 .mirror38 button{min-height:44px!important;min-width:44px!important;font-size:17px;padding:2px}
+ #app[data-screen=closet] .closet38 h1{font-size:clamp(18px,5vw,25px)}
+ #app[data-screen=closet] .bottom38 button{height:44px;font-size:16px;padding:4px 12px}
+ #app[data-screen=closet] .bottom38 span{font-size:14px}
+ #app[data-screen=closet] .rack38 nav button{font-size:11px;padding:1px}
+ #app[data-screen=closet] .rack38 .sets326 button{font-size:12px}
+}
+@media(orientation:portrait) and (max-height:760px){
+ #app[data-screen=closet] .room38{grid-template-rows:minmax(0,1fr) minmax(300px,1.15fr)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #app[data-screen=closet] .room38{grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:minmax(0,1fr);gap:6px}
+ #app[data-screen=closet] .rack38{gap:4px;padding:5px}
+ #app[data-screen=closet] .rack38 nav button{height:40px}
+ #app[data-screen=closet] .rack38 nav span{display:inline;font-size:15px}
+}
 </style></head>
 <body><div id="depth313" aria-hidden="true"><i></i></div>
 <div id="app"><div style="padding:20vh 1em;text-align:center"><h2>🏰 English Adventure</h2><p id="loading312">Đang mở vương quốc…</p><noscript>Hãy mở index.html bằng trình duyệt có JavaScript.</noscript></div></div>
@@ -1698,7 +1722,7 @@ async function liteLoad(path,old='',optional=false){
  const blank=document.createElement('canvas');blank.width=blank.height=1;return blank
  }
 }
-const pool316=Array(26).fill(null)
+const pool316=Array(files316.length+1).fill(null)
 const early=[1,2,3,4,5,6]
 async function photo316(n){
  const path=files316[n-1]
@@ -1742,10 +1766,17 @@ function base315(d,h,k,w){
  const el=document.createElement('canvas');el.width=444;el.height=887
  const ctx=el.getContext('2d',{willReadFrequently:true}),cuts=[0,445,887,1330,1774]
  const actual=d>=1&&d<=5||d>=10
- if(actual&&pool316[20+d]?.width>1){const a=pool316[20+d],sw=a.width/4,sh=a.height/2;ctx.drawImage(a,h*sw,+w*sh,sw,sh,0,0,444,887)}
+ if(actual&&pool316[20+d]?.width>1){const a=pool316[20+d],sw=a.width/4,sh=a.height/2;const dy=w?(d===18?7:d===19?1:0):0
+ ctx.drawImage(a,h*sw,+w*sh,sw,sh,0,dy,444,887)}
  else if(art315[+w].width>1)ctx.drawImage(art315[+w],cuts[h],0,cuts[h+1]-cuts[h],887,0,0,444,887)
  else{ctx.font='330px sans-serif';ctx.fillText('👸',14,540)}
- if(!k&&(actual||!d))return el
+ if(!k&&(actual||!d)){
+  if(d===18||d===19){
+   if(paint315.size>=12)paint315.delete(paint315.keys().next().value)
+   paint315.set(id,el)
+  }
+  return el
+ }
  const px=ctx.getImageData(0,0,444,887),arr=px.data
  const colors=[[0,0,0],[255,127,167],[95,191,255],[70,214,167],[255,195,66],[94,77,196],[0,0,0],[24,177,208],[112,178,72],[95,93,152]]
  const shades=[[],[43,36,49],[228,165,78],[161,55,33]]
@@ -1758,11 +1789,12 @@ function base315(d,h,k,w){
  let lum=.3*col[0]+.54*col[1]+.16*col[2]
  let light=l*(d===5?.72:d===9?.81:.99),sat=Math.min(0.87,(258-light)/60,light/78)
  for(let j=0;j<3;j++)arr[i+j]+=f*(light+(col[j]-lum)*sat-arr[i+j])
- }else if(k&&y<401&&r>b+20&&g>b+3&&l<193){
+ }else if(k&&y<(d>=18?417:401)&&r>b+20&&g>b+3&&l<193){
  let face=((x-244)/75)**2+((y-175)/65)**2<1&&y>113,neck=y>214&&x>194&&x<279,arm=w&&x<170&&y>=191&&y<373&&x>(h?65:102),hand=y>340&&(x<158||x>287&&h!==3),braid=h===3&&y>228&&(x>149&&x<203||x>248&&x<294)
  if(d>=18){
- const plait=h===3&&y>218&&y<411&&Math.abs(Math.abs(x-222)-77)<23
- if(w&&x<98&&y>265||!plait&&(y>286&&(h!==0||x>130&&x<314||y>377)||y>130&&((x-222)/82)**2+((y-225)/85)**2<1))continue
+ if(d===18&&y>297&&r>g*1.65&&b>g*.84)continue
+ const plait=h===3&&y>218&&y<417&&Math.abs(Math.abs(x-222)-77)<23
+ if(w&&x<105&&y>256||!plait&&(y>286&&(h!==0||x>130&&x<314||y>377)||y>130&&((x-222)/82)**2+((y-225)/85)**2<1))continue
  }else if(!braid&&(face||neck||arm||hand||y>244&&h!==0))continue
  let f=Math.min(1,(193-l)/38,(r-b-20)/20),s=shades[k]
  for(let j=0;j<3;j++)arr[i+j]+=f*(s[j]*(l/105)+Math.max(0,l-113)*.4-arr[i+j])
@@ -1774,10 +1806,10 @@ function base315(d,h,k,w){
 }
 function dollURL38(a,wave=false,crop='full'){
  a=valid38(a)||default315
- const id=a.join('-')+wave+crop
- if(a[0]>=10&&!(pool316[20+a[0]]?.width>1))dresses331([a[0]])
+ const id=a.join('-')+Boolean(wave)+crop
+ if(sheet3272(a[0])&&!(pool316[20+a[0]]?.width>1))dresses331([a[0]])
  if(cache315.has(id))return cache315.get(id)
- if(a[0]>=10&&!(pool316[20+a[0]]?.width>1)){
+ if(sheet3272(a[0])&&!(pool316[20+a[0]]?.width>1)){
  const temp=document.createElement('canvas');temp.width=120;temp.height=200
  const pen=temp.getContext('2d');pen.font='42px sans-serif';pen.fillText('👗',34,108)
  const url=temp.toDataURL()+'#look331-'+id;cache315.set(id,url);return url
@@ -1791,7 +1823,7 @@ function dollURL38(a,wave=false,crop='full'){
  function line(path,color,width){c.strokeStyle=color;c.lineWidth=width;c.stroke(new Path2D(path))}
  function pearl(x,y,r,color='#fff2d8'){let g=c.createRadialGradient(x-r*.35,y-r*.4,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.46,color);g.addColorStop(1,'#98617b');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
  c.save()
- if(front)c.translate(0,14)
+ if(front)c.translate(0,14+(h===3?4:0))
  if(t===1||t===5||t===8){
  c.save();c.translate(x,59);c.rotate(front?0:-.12)
  let path='M-76 45Q-15 -4 74 41 M-68 37L-64 6L-42 22L-31 -9L-14 12L0 -40L17 11L34 -10L43 21L65 4L69 38 M-56 30L0 -21L56 30'
@@ -1804,7 +1836,7 @@ function dollURL38(a,wave=false,crop='full'){
  if(t===6||t===7||t===8)for(let n=-4;n<=4;n++)pearl(x+n*19,59+n*n*2.95,t===6?9:5,t===7?'#ff91a9':'#fff9ed')
  c.restore()
  c.save()
- if(front)c.translate(4,d===18?57:71)
+ if(front)c.translate(4,d===18?57:65)
  if(j){
  line('M'+(x-39)+' 250 q36 50 70 1','#a27550',3.2);line('M'+(x-39)+' 249 q36 50 70 1','#ffebbf',1.6)
  if(j===1)for(let n=0;n<11;n++)pearl(x-39+7*n,250+n*(10-n),4.4)
@@ -1822,7 +1854,8 @@ function dollURL38(a,wave=false,crop='full'){
 }
 // Load large costume sheets two at a time without blocking first paint.
 const pending326=new Set()
-async function dresses331(queue=[1,2,3,4,5]){
+function sheet3272(d){return d>=1&&d<=5||d>=10&&d<=19}
+async function dresses331(queue){
  const todo=queue.filter(d=>!pending326.has(d)&&!(pool316[20+d]?.width>1))
  todo.forEach(d=>pending326.add(d))
  const chosen=saved38()?.[0]
@@ -1832,7 +1865,7 @@ async function dresses331(queue=[1,2,3,4,5]){
    const d=todo.shift()
    await photo316(20+d);pending326.delete(d)
    if(!(pool316[20+d]?.width>1)){
-    if(d>=10)for(const image of document.querySelectorAll('img[src*="#look331-'+d+'-"]'))image.alt='Chưa tải được ảnh'
+    for(const image of document.querySelectorAll('img[src*="#look331-'+d+'-"]'))image.alt='Chưa tải được ảnh'
     continue
    }
    for(const m of [cache315,paint315])for(const id of m.keys())if(id.startsWith(d+'-'))m.delete(id)
@@ -1849,7 +1882,7 @@ async function dresses331(queue=[1,2,3,4,5]){
  }
  await Promise.all([worker(),worker()])
 }
-let dressStarted331=false
+
 // V3.10. One namespace per family and child. Progress is a bounded union.
 const closets310=new Map()
 let epoch310=0, connected310=false, stopInfo310
@@ -2213,7 +2246,7 @@ function closet38(){
  const a=draft38,[name,ico,list,crop]=clothes38[tab38]
  const mission=a?goal327(a[0]):''
  const series=tab38===0&&page39<0
- if(series&&series326)dresses331(series326===1?[10,11,12,13,14]:[18,19,15,16,17])
+ if(series)dresses331(series326===0?[1,2,3,4,5]:series326===1?[10,11,12,13,14]:[18,19,15,16,17])
  return `<main class="closet38">
  <header><button data-act="cancel38" aria-label="Back without saving">←</button><h1>Dress Up</h1><button class="vault39" data-act="gifts39" aria-pressed="${page39>=0}">🎁 ${bag39().n}/12</button><button data-act="reset38" aria-label="Restore original princess">↺ <small>Original</small></button></header>
  <div class="room38">
@@ -2252,7 +2285,7 @@ const actions38={...picks39,
  hear38(){speak(draft38?(page39>=0&&focus39>=0?gems39[focus39][2]:tab38===0?'I am wearing a '+name39(0,draft38[0]):name39(tab38,draft38[tab38])):'Hello, princess!',.83)},
  roll38(){focus39=-1;const count=bag39().n;draft38=sizes38.map((n,k)=>{const opts=Array.from({length:n},(_,i)=>i).filter(i=>allowed39(k,i,count));return opts[Math.floor(Math.random()*opts.length)]});refresh38(name39(tab38,draft38[tab38]))},
  wear38(){
- if(draft38?.[0]>=10&&!(pool316[20+draft38[0]]?.width>1)){
+ if(sheet3272(draft38?.[0])&&!(pool316[20+draft38[0]]?.width>1)){
  const label=app.querySelector('.bottom38 span')
  if(label)label.textContent='Đang tải ảnh, thử lại sau nhé!'
  dresses331([draft38[0]]);return
@@ -7217,7 +7250,7 @@ function dl(name,text,type,bom){
 }
 
 function render(){
-  if(S.cur&&!dressStarted331){dressStarted331=true;setTimeout(()=>dresses331().catch(e=>console.warn('Wardrobe',e)),0)}
+
   if(!gardenFrame)music164.enter(S.view+(['topics','play'].includes(S.view)?'/'+(S.view==='play'?S.sess?.mode:S.playMode):''),!!(S.view==='play'&&(S.sess?.listening||S.sess?.playingChildVoice)))
   const V={unit320:view320,
     boot:()=>'<div class="wrap" style="text-align:center;margin-top:30vh"><div class="big">🐾</div></div>',
