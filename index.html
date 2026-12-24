@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Búp / Castle v4 Fairy84 · 2026-12-23 · 84 catalog items · 94 verified CDN assets, no Castle embedded image fallback, dressed princess integration, star redemption. Original Castle API and IDs preserved. -->
+<!-- Búp / Castle v4.1 · 148 catalog items · live revisioned catalog, jewelry slots · Word Castle reward build retained. -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -1483,6 +1483,20 @@ html.low313 #app .guide329:after{opacity:1!important}
 #app .read318 .hit333:after{content:'⭐'}
 #app .read318 .face318 :is(.hit333,.hint333):after{font-size:12px}
 #app .read318 .piece319.aim333{outline:3px solid #ffdf87;outline-offset:-5px;border-radius:24px}
+/* Word Castle review: the picture itself is the answer surface. No target hints. */
+#app .read318.quiz318 .obj318.glow318:after,
+#app .read318.quiz318 .piece319.hero319:before,
+#app .read318.quiz318 :is(.hint333,.hit333):after{content:none!important;box-shadow:none!important}
+#app .read318.quiz318 .aim333{outline:none!important}
+#app .read318.quiz318 .step319,#app .read318.quiz318 .trace319{display:none!important}
+#app .read318.quiz318 #part318{color:#714283}
+#app .read318.quiz318[data-quiz-feedback="correct"] #story318{color:#217854}
+#app .read318.quiz318[data-quiz-feedback="retry"] #story318{color:#98604e}
+#app .read318.quiz318 .paint318[data-act="scenequiz318"]{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#app .read318.quiz318[data-quiz-listening="true"] #part318{color:#98604e}
+#app .read318.quiz318[data-quiz-listening="true"] [data-act=v2repeat]{opacity:.55}
+#app .read318.quiz318 .paint318{transform:none!important}
+
 </style><style>
 #app .series326{grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px}
 #app .sets326{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
@@ -1500,6 +1514,17 @@ html.low313 #app .guide329:after{opacity:1!important}
 #app .read318 .star327:before{content:'⭐';display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;transform:none;z-index:5;pointer-events:none;font-size:clamp(20px,5vmin,44px)}
 #app .read318 article{height:clamp(116px,17vh,175px);overflow:auto}
 @media(orientation:landscape) and (max-height:540px){#app .read318 article{height:100%;min-height:0}}
+@media (orientation:landscape) and (min-width:760px) and (min-height:480px){
+ #app .read318{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,25.5%);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"heading heading" "progress progress" "pictures question" "pictures controls";align-items:center;justify-items:center;gap:12px;overflow:hidden;padding: max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ #app .read318>header{grid-area:heading;width:100%;max-width:none}
+ #app .read318>.lane330{grid-area:progress}
+ #app .read318>.paper318{grid-area:pictures;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0}
+ #app .read318>.paper318>.frame318{width:min(100%,calc((100vh - 148px)*1.5));width:min(100cqw,150cqh);aspect-ratio:1.5;max-width:100%;max-height:100%}
+ #app .read318>article{grid-area:question;align-self:center;box-sizing:border-box;justify-content:center;flex-direction:column;text-align:center;width:100%;height:auto;min-height:180px;max-height:100%;padding:14px 10px;gap:12px;font-size:clamp(20px,2.6vmin,30px);overflow:auto}
+ #app .read318>article .prin318{flex:0 0 82px;width:82px;height:82px;min-height:82px}
+ #app .read318>footer{grid-area:controls;align-self:end;gap:8px;width:100%;justify-content:center;padding-bottom:6px}
+ #app .read318>footer button{min-width:64px!important;min-height:64px!important;height:64px}
+}
 #app :is([data-act=tapopt],[data-u=answer],[data-u=pick],[data-u=pick322],[data-u=try321],[data-act=touch318]){touch-action:manipulation;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #app :is([data-act=tapopt],[data-u=answer],[data-u=pick],[data-u=pick322],[data-u=try321],[data-act=touch318],.seq-node) *{pointer-events:none!important;-webkit-user-drag:none}
 #app .opts .wcard:active{transform:none}
@@ -1873,9 +1898,43 @@ function error312(){
 </script>
 <div id="fxLayer" style="position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden"></div>
 
+
+<style id="castle-parent-assets-v42-style">
+.ca8{max-width:1160px;margin-inline:auto;overflow-wrap:anywhere}
+.ca8-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.ca8-metric{background:#f5effc;border:1px solid #e1d4f2;border-radius:16px;padding:14px;display:grid;gap:5px}
+.ca8-metric small{color:#67527f}.ca8-metric strong{font-size:20px;color:#513a71}
+.ca8-note,.ca8-ok,.ca8-warn{margin:8px 0}.ca8-ok{color:#226342}.ca8-warn{color:#9a4714;background:#fff2de;border-radius:10px;padding:9px}
+.ca8-names{display:block;width:100%;min-height:110px;box-sizing:border-box;margin:10px 0;background:#fff;border:1px solid #d7c6e5;border-radius:12px;padding:12px;resize:vertical;font:16px/1.45 ui-monospace,monospace;color:#34294e}
+.ca8-check{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:14px;line-height:1.4}.ca8-check input{width:23px;height:23px;flex:none;accent-color:#7154a4}
+.ca8-actions{display:flex;gap:10px;flex-wrap:wrap}.ca8 button{min-height:44px;white-space:normal}.ca8 button:disabled{opacity:.5}
+.ca8-results{display:grid;gap:9px;margin:14px 0}.ca8-result{display:flex;gap:14px;align-items:flex-start;padding:12px;background:#faf7ff;border:1px solid #e6dcef;border-radius:14px}
+.ca8-preview{width:94px;height:128px;object-fit:contain;background:#eee7f1;border-radius:12px;flex:none}
+.ca8-info{flex:1;min-width:0;display:grid;gap:6px}.ca8-filename{font:600 15px/1.4 ui-monospace,monospace}
+.ca8-field{display:grid;gap:3px;min-width:0;font-size:13px;color:#5b4c75}.ca8-field input,.ca8-field select{min-width:0;width:100%;min-height:44px;box-sizing:border-box;font-size:16px}
+.ca8-geo{display:grid;grid-template-columns:1.3fr repeat(4,minmax(70px,1fr));gap:8px}.ca8-publish{background:#eee7f8;border:1px solid #e1d3f0;border-radius:16px;margin-top:22px;padding:16px}.ca8-publish h3{margin-top:0}.ca8-path{font-size:12px;overflow-wrap:anywhere;margin-bottom:0}
+@media(max-width:650px){.ca8-metrics{grid-template-columns:1fr}.ca8-geo{grid-template-columns:repeat(2,minmax(0,1fr))}.ca8-preview{width:64px;height:96px}}
+
+.ca8-download{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;margin:8px;box-sizing:border-box;border-radius:12px;background:#fff;color:#63438d;font-weight:700;text-decoration:underline;border:1px solid #d9c8e8}
+
+</style>
+<style id="castle-catalog-v41-style">
+#castleV3 .castle-sync-button{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:15px;font-size:27px;line-height:1;background:#f3eaf8;color:#73538e;border-color:#decce8}
+#castleV3 .castle-sync-button[data-status="checking"]{opacity:.55}
+#castleV3 .castle-catalog-subtitle{white-space:normal;overflow-wrap:anywhere}
+#castleV3 .castle-catalog-count{font-weight:750;white-space:nowrap}
+#castleV3 .castle-shape--neck::before{width:78%;height:72%;top:8%;border-radius:50%;background:none;border:5px solid #dbbb76;border-top-color:transparent}
+#castleV3 .castle-shape--neck::after{width:23%;height:23%;bottom:8%;border-radius:50%;background:#e7a7c3;border:2px solid #fff0d8}
+#castleV3 .castle-shape--ear::before,#castleV3 .castle-shape--ear::after{width:27%;height:49%;top:22%;background:#d7adcb;border:3px solid #f6e0b7;border-radius:48% 48% 55% 55%;box-shadow:0 -8px 0 -4px #d4ac67}
+#castleV3 .castle-shape--ear::before{left:12%}#castleV3 .castle-shape--ear::after{right:12%}
+#castleV3 .castle-category-tabs{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+#castleV3 .castle-category-tabs .castle-category-tab{flex-shrink:0}
+@media (min-width:900px) and (orientation:landscape){#castleV3 .castle-shell--room .castle-header{gap:7px}#castleV3 .castle-shell--room .castle-stats{gap:5px}#castleV3 .castle-shell--room .castle-sync-button{flex-basis:44px}}
+</style>
 <script type="application/json" id="castleCatalogFallback" data-embedded="v4">
 {
   "v": 1,
+  "revision": 1,
   "items": [
     {
       "id": "hair_basic_01",
@@ -2849,6 +2908,658 @@ function error312(){
       "h": 216,
       "x": 1645,
       "y": 1460
+    },
+    {
+      "id": "dress_fairy_13",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "cherry blossom dress",
+      "file": "dress_fairy_13.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_14",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "blue cloud dress",
+      "file": "dress_fairy_14.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_15",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "white feather dress",
+      "file": "dress_fairy_15.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_16",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "autumn leaf dress",
+      "file": "dress_fairy_16.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_17",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "violet flower dress",
+      "file": "dress_fairy_17.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_18",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "mint camellia dress",
+      "file": "dress_fairy_18.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "head_fairy_03",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "mint camellia hat",
+      "file": "head_fairy_03.webp",
+      "starter": false
+    },
+    {
+      "id": "face_fairy_01",
+      "kind": "wear",
+      "slot": "face",
+      "theme": "fairy",
+      "word": "mint camellia glasses",
+      "file": "face_fairy_01.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_03",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "mint camellia shoes",
+      "file": "shoes_fairy_03.webp",
+      "starter": false
+    },
+    {
+      "id": "head_fairy_07",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "mint camellia headband",
+      "file": "head_fairy_07.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_02",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "mint camellia handbag",
+      "file": "hand_fairy_02.webp",
+      "starter": false
+    },
+    {
+      "id": "dress_fairy_19",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "lavender petal dress",
+      "file": "dress_fairy_19.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "head_fairy_04",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "lavender petal hat",
+      "file": "head_fairy_04.webp",
+      "starter": false
+    },
+    {
+      "id": "face_fairy_02",
+      "kind": "wear",
+      "slot": "face",
+      "theme": "fairy",
+      "word": "lavender petal glasses",
+      "file": "face_fairy_02.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_04",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "lavender petal shoes",
+      "file": "shoes_fairy_04.webp",
+      "starter": false
+    },
+    {
+      "id": "head_fairy_08",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "lavender petal headband",
+      "file": "head_fairy_08.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_03",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "lavender petal handbag",
+      "file": "hand_fairy_03.webp",
+      "starter": false
+    },
+    {
+      "id": "dress_fairy_20",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "apricot daisy dress",
+      "file": "dress_fairy_20.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "head_fairy_05",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "apricot daisy hat",
+      "file": "head_fairy_05.webp",
+      "starter": false
+    },
+    {
+      "id": "face_fairy_03",
+      "kind": "wear",
+      "slot": "face",
+      "theme": "fairy",
+      "word": "apricot daisy glasses",
+      "file": "face_fairy_03.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_05",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "apricot daisy shoes",
+      "file": "shoes_fairy_05.webp",
+      "starter": false
+    },
+    {
+      "id": "head_fairy_09",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "apricot daisy headband",
+      "file": "head_fairy_09.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_04",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "apricot daisy handbag",
+      "file": "hand_fairy_04.webp",
+      "starter": false
+    },
+    {
+      "id": "dress_fairy_21",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "seafoam pearl dress",
+      "file": "dress_fairy_21.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "head_fairy_06",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "seafoam pearl hat",
+      "file": "head_fairy_06.webp",
+      "starter": false
+    },
+    {
+      "id": "face_fairy_04",
+      "kind": "wear",
+      "slot": "face",
+      "theme": "fairy",
+      "word": "seafoam pearl glasses",
+      "file": "face_fairy_04.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_06",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "seafoam pearl shoes",
+      "file": "shoes_fairy_06.webp",
+      "starter": false
+    },
+    {
+      "id": "head_fairy_10",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "seafoam pearl headband",
+      "file": "head_fairy_10.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_05",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "seafoam pearl handbag",
+      "file": "hand_fairy_05.webp",
+      "starter": false
+    },
+    {
+      "id": "neck_fairy_01",
+      "kind": "wear",
+      "slot": "neck",
+      "theme": "fairy",
+      "word": "mint camellia necklace",
+      "file": "neck_fairy_01.webp",
+      "starter": false
+    },
+    {
+      "id": "neck_fairy_02",
+      "kind": "wear",
+      "slot": "neck",
+      "theme": "fairy",
+      "word": "lavender petal necklace",
+      "file": "neck_fairy_02.webp",
+      "starter": false
+    },
+    {
+      "id": "neck_fairy_03",
+      "kind": "wear",
+      "slot": "neck",
+      "theme": "fairy",
+      "word": "apricot daisy necklace",
+      "file": "neck_fairy_03.webp",
+      "starter": false
+    },
+    {
+      "id": "neck_fairy_04",
+      "kind": "wear",
+      "slot": "neck",
+      "theme": "fairy",
+      "word": "seafoam pearl necklace",
+      "file": "neck_fairy_04.webp",
+      "starter": false
+    },
+    {
+      "id": "ear_fairy_01",
+      "kind": "wear",
+      "slot": "ear",
+      "theme": "fairy",
+      "word": "rose earrings",
+      "file": "ear_fairy_01.webp",
+      "starter": false
+    },
+    {
+      "id": "ear_fairy_02",
+      "kind": "wear",
+      "slot": "ear",
+      "theme": "fairy",
+      "word": "shell earrings",
+      "file": "ear_fairy_02.webp",
+      "starter": false
+    },
+    {
+      "id": "ear_fairy_03",
+      "kind": "wear",
+      "slot": "ear",
+      "theme": "fairy",
+      "word": "flower vine earrings",
+      "file": "ear_fairy_03.webp",
+      "starter": false
+    },
+    {
+      "id": "ear_fairy_04",
+      "kind": "wear",
+      "slot": "ear",
+      "theme": "fairy",
+      "word": "crescent moon earrings",
+      "file": "ear_fairy_04.webp",
+      "starter": false
+    },
+    {
+      "id": "ear_fairy_05",
+      "kind": "wear",
+      "slot": "ear",
+      "theme": "fairy",
+      "word": "strawberry earrings",
+      "file": "ear_fairy_05.webp",
+      "starter": false
+    },
+    {
+      "id": "ear_fairy_06",
+      "kind": "wear",
+      "slot": "ear",
+      "theme": "fairy",
+      "word": "petal earrings",
+      "file": "ear_fairy_06.webp",
+      "starter": false
+    },
+    {
+      "id": "dress_fairy_22",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "rose blossom gown",
+      "file": "dress_fairy_22.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_23",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "moon and star gown",
+      "file": "dress_fairy_23.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_24",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "lotus petal dress",
+      "file": "dress_fairy_24.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_25",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "pink scalloped dress",
+      "file": "dress_fairy_25.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_26",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "rose lapel gown",
+      "file": "dress_fairy_26.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_27",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "floral ribbon dress",
+      "file": "dress_fairy_27.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_28",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "golden star dress",
+      "file": "dress_fairy_28.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_29",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "pink lotus dress",
+      "file": "dress_fairy_29.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_30",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "heart petal dress",
+      "file": "dress_fairy_30.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "dress_fairy_31",
+      "kind": "wear",
+      "slot": "dress",
+      "theme": "fairy",
+      "word": "rose petal short gown",
+      "file": "dress_fairy_31.webp",
+      "starter": false,
+      "hides": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "id": "head_fairy_11",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "rose ribbon sun hat",
+      "file": "head_fairy_11.webp",
+      "starter": false
+    },
+    {
+      "id": "head_fairy_12",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "star beret",
+      "file": "head_fairy_12.webp",
+      "starter": false
+    },
+    {
+      "id": "head_fairy_13",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "lotus hat",
+      "file": "head_fairy_13.webp",
+      "starter": false
+    },
+    {
+      "id": "head_fairy_14",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "pink frill sun hat",
+      "file": "head_fairy_14.webp",
+      "starter": false
+    },
+    {
+      "id": "head_fairy_15",
+      "kind": "wear",
+      "slot": "head",
+      "theme": "fairy",
+      "word": "rose flower hat",
+      "file": "head_fairy_15.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_06",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "ribbon satchel",
+      "file": "hand_fairy_06.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_07",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "star handbag",
+      "file": "hand_fairy_07.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_08",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "lotus handbag",
+      "file": "hand_fairy_08.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_09",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "scalloped bow handbag",
+      "file": "hand_fairy_09.webp",
+      "starter": false
+    },
+    {
+      "id": "hand_fairy_10",
+      "kind": "wear",
+      "slot": "hand",
+      "theme": "fairy",
+      "word": "rose handbag",
+      "file": "hand_fairy_10.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_07",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "flower strap shoes",
+      "file": "shoes_fairy_07.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_08",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "moon strap shoes",
+      "file": "shoes_fairy_08.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_09",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "lotus bow shoes",
+      "file": "shoes_fairy_09.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_10",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "bow scalloped shoes",
+      "file": "shoes_fairy_10.webp",
+      "starter": false
+    },
+    {
+      "id": "shoes_fairy_11",
+      "kind": "wear",
+      "slot": "shoes",
+      "theme": "fairy",
+      "word": "rose ballet shoes",
+      "file": "shoes_fairy_11.webp",
+      "starter": false
     }
   ]
 }
@@ -2860,20 +3571,28 @@ function error312(){
 (function (global) {
   'use strict';
   const VERSION=1, PREFIX='castleV1:', MAX_EVENTS=200;
-  const WEAR_SLOTS=['back','hair','shoes','bottom','top','dress','face','head','hand'];
+  const WEAR_SLOTS=['back','hair','shoes','bottom','top','dress','neck','ear','face','head','hand'];
   const SURFACE_SLOTS=['wall','floor','front'];
   const THEMES=['basic','fairy','modern','street'];
-  const ID_RE=/^(hair|dress|top|bottom|shoes|head|face|hand|back|furn|decor|wall|floor|front)_(basic|fairy|modern|street)_\d{2}$/;
+  const ID_RE=/^(hair|dress|top|bottom|shoes|head|face|hand|back|neck|ear|furn|decor|wall|floor|front)_(basic|fairy|modern|street)_\d{2}$/;
   const GROUPS=['wear','furniture','decoration'];
   const DOLL_W=1024,DOLL_H=2048;
-  const DOLL_LAYERS=[['back','back'],...['back','shoes','bottom','top','dress','face','head','hand'].map(slot=>[slot+'-back',slot]),['hair-back','hair'],['body',null],['shoes','shoes'],['bottom','bottom'],['top','top'],['dress','dress'],['hair-front','hair'],['face','face'],['head','head'],['hand','hand']];
-  const WARDROBE_TABS=[['all','🧺','Tất cả'],['hair','💇','Tóc'],['dress','👗','Váy'],['top','👚','Áo'],['bottom','👖','Quần'],['shoes','👟','Giày'],['head','👑','Đội đầu'],['face','👓','Mặt'],['hand','👜','Cầm tay'],['back','🦋','Sau lưng']];
+  const DOLL_LAYERS=[['back','back'],...['back','shoes','bottom','top','dress','neck','ear','face','head','hand'].map(slot=>[slot+'-back',slot]),['hair-back','hair'],['body',null],['shoes','shoes'],['bottom','bottom'],['top','top'],['dress','dress'],['neck','neck'],['hair-front','hair'],['ear','ear'],['face','face'],['head','head'],['hand','hand']];
+  const WARDROBE_TABS=[['all','🧺','Tất cả'],['hair','💇','Tóc'],['dress','👗','Váy'],['top','👚','Áo'],['bottom','👖','Quần'],['shoes','👟','Giày'],['head','👑','Đội đầu'],['face','👓','Mặt'],['neck','📿','Vòng cổ'],['ear','💎','Khuyên tai'],['hand','👜','Cầm tay'],['back','🦋','Sau lưng']];
   const UNDO_LIMIT=30;
   let wardrobeCategory='all',wardrobeDOM=null,wardrobeObserver=null;
   const undoByProfile=new Map(),measurements=new Map();
   let thumbnailRefs=[];
   const scriptURL=document.currentScript&&document.currentScript.src?document.currentScript.src:document.baseURI;
-  const catalogURL=new URL('castle-catalog.json',scriptURL).href;
+  // A publicly readable JSON beside the ImageKit assets; no credentials or directory listing.
+  const CATALOG_CACHE_PREFIX='castleCatalogV1:', CATALOG_CHECK_MS=5*60*1000, CATALOG_MIN_GAP=60*1000;
+  let catalogLocation='',catalogSyncPromise=null,lastCatalogCheck=0,catalogSyncText='Chưa kiểm tra',catalogSyncBusy=false;
+  let catalogFileRevs=new Map(),catalogSyncListeners=false,catalogSource='embedded';
+  let catalogRenderTimer=null;
+  function catalogURL(){
+    const base=String(host?.assetBase||'./');
+    return new URL('castle-catalog.json',new URL(base.endsWith('/')?base:base+'/',document.baseURI)).href;
+  }
   let host=null,catalog=null,byId=new Map(),starterIds=[],ready=false,initPromise=null,initGeneration=0,queued=[];
   let root=null,view='room',shownProfile=null,modal=null,page=0,message='',failure='';
   const celebrations=new Map();
@@ -2888,38 +3607,334 @@ function error312(){
   function keyFor(id){return PREFIX+id;}
   function groupOf(item){return item.kind==='wear'?'wear':item.kind==='furniture'?'furniture':'decoration';}
   function validateCatalog(raw){
-    if(!raw||raw.v!==VERSION||!Array.isArray(raw.items))throw new Error('castle-catalog.json không đúng v:1.');
-    const seen=new Set();
+    if(!raw||raw.v!==VERSION||!Number.isSafeInteger(raw.revision)||raw.revision<1||!Array.isArray(raw.items)||raw.items.length>5000)throw new Error('Catalog cần v:1, revision nguyên dương và items hợp lệ.');
+    const seen=new Set(),items=[];
     for(const it of raw.items){
       const match=it&&typeof it.id==='string'&&ID_RE.exec(it.id);
-      if(!match||seen.has(it.id)||it.theme!==match[2]||!THEMES.includes(it.theme)||!str(it.word)||it.file!==it.id+'.webp'||typeof it.starter!=='boolean')throw new Error('Catalog không hợp lệ: '+(it&&it.id||'thiếu id'));
+      if(!match||seen.has(it.id)||it.theme!==match[2]||!THEMES.includes(it.theme)||!str(it.word)||it.word.length>160||it.file!==it.id+'.webp'||typeof it.starter!=='boolean')throw new Error('Catalog không hợp lệ: '+(it&&it.id||'thiếu id'));
+      if(it.assetRev!==undefined&&(!Number.isSafeInteger(it.assetRev)||it.assetRev<1))throw new Error('Sai assetRev: '+it.id);
       seen.add(it.id);const type=match[1];
+      const clean={id:it.id,kind:it.kind,theme:it.theme,word:it.word.trim(),file:it.file,starter:it.starter};
       if(WEAR_SLOTS.includes(type)){
         if(it.kind!=='wear'||it.slot!==type)throw new Error('Sai slot đồ mặc: '+it.id);
-        if(it.backFile!==undefined&&it.backFile!==it.id+'_back.webp')throw new Error('Sai backFile: '+it.id);
-        if(it.hides!==undefined&&(!Array.isArray(it.hides)||it.hides.some(s=>!WEAR_SLOTS.includes(s))))throw new Error('Sai hides: '+it.id);
+        clean.slot=type;
+        if(it.backFile!==undefined){if(it.backFile!==it.id+'_back.webp')throw new Error('Sai backFile: '+it.id);clean.backFile=it.backFile;}
+        if(it.hides!==undefined){if(!Array.isArray(it.hides)||it.hides.some(s=>!WEAR_SLOTS.includes(s)))throw new Error('Sai hides: '+it.id);clean.hides=Object.freeze([...new Set(it.hides)]);}
       }else if(SURFACE_SLOTS.includes(type)){
-        if(it.backFile!==undefined)throw new Error('backFile chỉ dùng cho đồ mặc: '+it.id);
-        if(it.kind!=='surface'||it.slot!==type)throw new Error('Sai slot bề mặt: '+it.id);
+        if(it.backFile!==undefined||it.kind!=='surface'||it.slot!==type)throw new Error('Sai slot bề mặt: '+it.id);
+        clean.slot=type;
       }else{
-        if(it.backFile!==undefined)throw new Error('backFile chỉ dùng cho đồ mặc: '+it.id);
-        if(it.kind!==(type==='furn'?'furniture':'decor')||!['wall','floor','rug'].includes(it.zone)||![it.w,it.h,it.x,it.y].every(finite)||it.w<=0||it.h<=0||it.x<0||it.x>2048||it.y<(it.zone==='wall'?0:1000)||it.y>(it.zone==='wall'?960:1500))throw new Error('Sai kích thước hoặc zone: '+it.id);
+        if(it.backFile!==undefined||it.kind!==(type==='furn'?'furniture':'decor')||!['wall','floor','rug'].includes(it.zone)||![it.w,it.h,it.x,it.y].every(finite)||it.w<=0||it.h<=0||it.w>2048||it.h>1536||it.x<0||it.x>2048||it.y<(it.zone==='wall'?0:1000)||it.y>(it.zone==='wall'?960:1500))throw new Error('Sai kích thước hoặc zone: '+it.id);
+        for(const name of ['zone','w','h','x','y'])clean[name]=it[name];
       }
+      if(it.assetRev!==undefined)clean.assetRev=it.assetRev;
+      items.push(Object.freeze(clean));
     }
-    const map=new Map(raw.items.map(it=>[it.id,Object.freeze({...it,...(it.hides?{hides:Object.freeze([...it.hides])}:{})})]));
+    const map=new Map(items.map(it=>[it.id,it]));
     const required=['hair_basic_01','wall_basic_01','floor_basic_01','front_basic_01','furn_basic_01'];
-    for(const id of required)if(!map.get(id)||!map.get(id).starter)throw new Error('Thiếu món starter bắt buộc: '+id);
-    return {v:VERSION,items:Object.freeze([...map.values()])};
+    for(const id of required)if(!map.get(id)?.starter)throw new Error('Thiếu món starter bắt buộc: '+id);
+    return Object.freeze({v:VERSION,revision:raw.revision,items:Object.freeze(items)});
   }
-  async function loadCatalog(){
-    // HTTP(S) uses the real JSON beside castle.js. The demo's exact embedded
-    // snapshot is only a file:// / failed-fetch fallback, generated from JSON.
-    const fallback=()=>{const e=document.getElementById('castleCatalogFallback');return e?JSON.parse(e.textContent):null;};
-    if(document.getElementById('castleCatalogFallback')?.dataset.embedded==='v4'){return validateCatalog(fallback());}
-    if(global.location&&global.location.protocol==='file:'){const data=fallback();if(data)return validateCatalog(data);}
-    try{const res=await fetch(catalogURL,{cache:'no-cache'});if(!res.ok)throw new Error('HTTP '+res.status);return validateCatalog(await res.json());}
-    catch(e){const data=fallback();if(data&&global.location&&global.location.protocol==='file:')return validateCatalog(data);throw new Error('Không tải được catalog: '+e.message);}
+  function fallbackCatalog(){const e=document.getElementById('castleCatalogFallback');return validateCatalog(JSON.parse(e.textContent));}
+  function checkCatalogUpgrade(next,current){
+    if(next.revision<current.revision)throw new Error('Catalog cũ hơn bản hiện tại.');
+    if(next.revision===current.revision){
+      if(JSON.stringify(next)!==JSON.stringify(current))throw new Error('Nội dung thay đổi nhưng chưa tăng revision.');
+      return false;
+    }
+    const map=new Map(next.items.map(it=>[it.id,it]));
+    for(const old of current.items){
+      const it=map.get(old.id);
+      if(!it||it.kind!==old.kind||it.slot!==old.slot||it.starter!==old.starter||(old.backFile&&!it.backFile)||(it.assetRev||0)<(old.assetRev||0))throw new Error('Không được xóa hoặc đổi định danh vật phẩm: '+old.id);
+    }
+    return true;
   }
+  function catalogCacheKey(url){return CATALOG_CACHE_PREFIX+url;}
+  function loadCatalog(){
+    const base=fallbackCatalog(),url=catalogURL();catalogLocation=url;catalogSource='embedded';
+    try{
+      const raw=global.localStorage.getItem(catalogCacheKey(url));
+      if(raw){const cache=validateCatalog(JSON.parse(raw));if(checkCatalogUpgrade(cache,base)){catalogSource='cache';return cache;}}
+    }catch(error){console.warn('[Castle Catalog] Bỏ qua cache không hợp lệ.',error.message);}
+    return base;
+  }
+  function setCatalog(data,source){
+    catalog=data;byId=new Map(data.items.map(it=>[it.id,it]));starterIds=data.items.filter(it=>it.starter).map(it=>it.id);
+    catalogFileRevs=new Map();
+    for(const it of data.items)if(it.assetRev){
+      catalogFileRevs.set(it.file,it.assetRev);
+      if(it.backFile)catalogFileRevs.set(it.backFile,it.assetRev);
+      if(it.slot==='hair'&&!it.backFile)catalogFileRevs.set(it.id+'_back.webp',it.assetRev);
+    }
+    catalogSource=source;portraitCatalog=null;
+  }
+  function updateCatalogControls(){
+    if(!root)return;const control=root.querySelector('.castle-sync-button');
+    if(control){control.disabled=catalogSyncBusy;control.setAttribute('aria-busy',String(catalogSyncBusy));control.title=catalogSyncText;control.dataset.status=catalogSyncBusy?'checking':'idle';}
+    const label=root.querySelector('.castle-catalog-count');if(label&&catalog)label.textContent=catalog.items.length+' món';
+  }
+  function catalogIdle(){return !(modal||roomDOM?.drag||roomDOM?.parentPanel);}
+  function scheduleCatalogRender(){
+    if(catalogRenderTimer!==null)return;
+    const pending=()=>{catalogRenderTimer=null;if(!root||root.hidden)return;
+      if(catalogIdle()){renderSafe();return;}catalogRenderTimer=global.setTimeout(pending,350);};
+    catalogRenderTimer=global.setTimeout(pending,350);
+  }
+  function catalogNotice(text,manual=false){
+    catalogSyncText=text;updateCatalogControls();
+    if(root&&!root.hidden&&catalogIdle()&&(manual||text.startsWith('Đã thêm'))){message=text;renderSafe();}
+  }
+  function probeCatalogImage(url,wear){
+    return new Promise(resolve=>{
+      const im=new global.Image();im.crossOrigin='anonymous';let done=false;
+      const finish=value=>{if(done)return;done=true;global.clearTimeout(timer);im.onload=im.onerror=null;resolve(value);};
+      const timer=global.setTimeout(()=>{finish(false);im.src='';},9000);
+      im.onload=()=>finish(im.naturalWidth>0&&im.naturalHeight>0&&(!wear||(im.naturalWidth===DOLL_W&&im.naturalHeight===DOLL_H)||standardGemini(im)));
+      im.onerror=()=>finish(false);im.src=url;
+    });
+  }
+  async function verifyCatalogDelta(next,current,base){
+    // Check only new or explicitly revised images, so offline users keep the last good catalog.
+    const map=new Map(current.items.map(it=>[it.id,it])),files=[];
+    for(const it of next.items){
+      const before=map.get(it.id),rev=it.assetRev||0;
+      if(!before||rev!==(before.assetRev||0)){
+        files.push({file:it.file,rev,wear:it.kind==='wear'});
+        if(it.backFile)files.push({file:it.backFile,rev,wear:true});
+      }else if(it.backFile&&!before.backFile)files.push({file:it.backFile,rev,wear:true});
+    }
+    for(let i=0;i<files.length;i+=8){
+      const batch=files.slice(i,i+8);
+      const checks=await Promise.all(batch.map(x=>probeCatalogImage(assetURLForBase(x.file,base,x.rev),x.wear)));
+      const bad=batch.filter((x,j)=>!checks[j]);if(bad.length)throw new Error('Ảnh mới chưa tải được hoặc sai khung: '+bad.map(x=>x.file).join(', '));
+    }
+  }
+  function refreshCatalog(force=false,manual=false){
+    if(!ready||!host||!catalog)return Promise.resolve({ok:false,reason:'not-ready'});
+    if(catalogSyncPromise)return catalogSyncPromise;
+    if(!force&&Date.now()-lastCatalogCheck<CATALOG_MIN_GAP)return Promise.resolve({ok:true,checked:false,count:catalog.items.length,revision:catalog.revision});
+    const generation=initGeneration,url=catalogURL(),base=host.assetBase;
+    lastCatalogCheck=Date.now();catalogSyncBusy=true;catalogSyncText='Đang kiểm tra vật phẩm mới…';updateCatalogControls();
+    const current=()=>generation===initGeneration&&url===catalogURL();
+    const task=(async()=>{
+      const controller=new AbortController(),timer=global.setTimeout(()=>controller.abort(),8000);
+      try{
+        const checkUrl=new URL(url);checkUrl.searchParams.set('check',String(Date.now()));
+        const res=await global.fetch(checkUrl.href,{cache:'no-store',credentials:'omit',signal:controller.signal});
+        if(!res.ok)throw new Error('HTTP '+res.status);
+        const str=await res.text();if(str.length>2500000)throw new Error('Catalog vượt kích thước cho phép.');
+        const next=validateCatalog(JSON.parse(str));if(!current())return {ok:false,reason:'stale-host'};
+        if(!checkCatalogUpgrade(next,publishedCatalog)){
+          catalogSource='remote';catalogNotice('Đã có bản mới nhất · '+catalog.items.length+' món',manual);
+          return {ok:true,changed:false,count:catalog.items.length,revision:catalog.revision};
+        }
+        global.clearTimeout(timer);
+        await verifyCatalogDelta(next,publishedCatalog,base);if(!current())return {ok:false,reason:'stale-host'};
+        const oldCount=catalog.items.length;
+        activateCatalog(next,'remote');
+        const added=catalog.items.length-oldCount;
+        try{global.localStorage.setItem(catalogCacheKey(url),JSON.stringify(next));}catch(error){console.warn('[Castle Catalog] Không thể lưu cache.',error.message);}
+        measurements.clear();portraitCache.clear();
+        // Refresh visible castle only when there is no active gift, drag, or parent dialog.
+        // The snapshot is additive, so busy interactions remain valid until their next normal render.
+        catalogNotice(added>0?'Đã thêm '+added+' món mới!':'Đã cập nhật hình ảnh và catalog.',manual);
+        if(root&&!root.hidden){if(!catalogIdle())scheduleCatalogRender();else if(!manual&&added===0)renderSafe();}
+        global.dispatchEvent(new CustomEvent('castle-catalog-updated',{detail:{revision:next.revision,count:catalog.items.length,added,pending:parentEdits.length}}));
+        return {ok:true,changed:true,added,count:catalog.items.length,revision:next.revision};
+      }catch(error){
+        if(current()){
+          console.warn('[Castle Catalog] Giữ bản hiện tại:',error.message);
+          catalogNotice('Chưa cập nhật được · giữ '+catalog.items.length+' món',manual);
+        }
+        return {ok:false,reason:error.message,count:catalog?.items.length,revision:catalog?.revision};
+      }finally{
+        global.clearTimeout(timer);
+        if(current()){catalogSyncBusy=false;updateCatalogControls();}
+      }
+    })();
+    catalogSyncPromise=task;task.finally(()=>{if(catalogSyncPromise===task)catalogSyncPromise=null;});
+    return task;
+  }
+  function startCatalogSync(){
+    if(!catalogSyncListeners){
+      catalogSyncListeners=true;
+      global.addEventListener('online',()=>{if(ready)void refreshCatalog(true);});
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)void refreshCatalog();});
+      global.setInterval(()=>{if(!document.hidden&&ready)void refreshCatalog();},CATALOG_CHECK_MS);
+    }
+    void refreshCatalog();
+  }
+  // T8 · catalogue editor for the existing parental gate. The published snapshot
+  // and local pending edits are independent; an older CDN revision cannot undo a local edit.
+  const PARENT_DRAFT_PREFIX='castleCatalogParentV1:';
+  let publishedCatalog=null,parentEdits=[],parentConflicts=[],parentBusy=false,parentSyncEpoch=0;
+  const sameItem=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+  const draftKey=url=>PARENT_DRAFT_PREFIX+url;
+  const managerAllowed=()=>!!(ready&&host&&typeof host.canManageAssets==='function'&&host.canManageAssets());
+  function requireManager(){if(!managerAllowed())throw new Error('Hãy mở Khu vực phụ huynh → Tài nguyên lâu đài.');}
+  function composeParentCatalog(base,edits,exporting=false){
+    const changes=new Map(edits.map(e=>[e.item.id,e.item]));
+    const items=base.items.map(it=>{const next=changes.get(it.id);changes.delete(it.id);return next||it;});
+    items.push(...changes.values());
+    const result=validateCatalog({v:VERSION,revision:base.revision+(exporting&&edits.length?1:0),items});
+    if(edits.length)checkCatalogUpgrade(validateCatalog({...result,revision:base.revision+1}),base);
+    return result;
+  }
+  function reconcileParentDraft(base,edits){
+    const map=new Map(base.items.map(it=>[it.id,it])),keep=[],conflicts=[],seen=new Set();
+    for(const e of edits){
+      if(!e||!e.item||typeof e.item.id!=='string'||seen.has(e.item.id))continue;
+      seen.add(e.item.id);
+      const official=map.get(e.item.id)||null;
+      if(sameItem(official,e.item))continue; // already published
+      if(!sameItem(official,e.previous)){
+        conflicts.push(e.item.id);continue; // remote wins a concurrent change to this ID
+      }
+      try {const candidate=[...keep,e];composeParentCatalog(base,candidate);keep.push(e);}
+      catch(error){conflicts.push(e.item.id);}
+    }
+    return {edits:keep,conflicts};
+  }
+  function readParentDraft(base,url){
+    try{
+      const raw=JSON.parse(global.localStorage.getItem(draftKey(url))||'[]');
+      if(!Array.isArray(raw)||raw.length>5000)return {edits:[],conflicts:[]};
+      return reconcileParentDraft(base,raw);
+    }catch(error){console.warn('[Castle Assets] Không đọc được bản nháp:',error.message);return {edits:[],conflicts:[]};}
+  }
+  function persistParentDraft(edits,url){global.localStorage.setItem(draftKey(url),JSON.stringify(edits));}
+  function activateCatalog(base,source,reconcile=true){
+    publishedCatalog=base;
+    if(reconcile){
+      const r=reconcileParentDraft(base,parentEdits);parentEdits=r.edits;
+      parentConflicts=[...new Set([...parentConflicts,...r.conflicts])];
+      try{persistParentDraft(parentEdits,catalogLocation);}catch(error){console.warn('[Castle Assets] Không lưu được bản nháp:',error.message);}
+    }
+    setCatalog(composeParentCatalog(base,parentEdits),source);
+    parentSyncEpoch++;
+  }
+  function emitCatalogChange(added){
+    measurements.clear();portraitCache.clear();
+    updateCatalogControls();
+    if(root&&!root.hidden){if(catalogIdle())renderSafe();else scheduleCatalogRender();}
+    global.dispatchEvent(new CustomEvent('castle-catalog-updated',{detail:{revision:catalog.revision,count:catalog.items.length,added,pending:parentEdits.length}}));
+  }
+  function managerStatus(){
+    return {ready,count:catalog?.items.length||0,publishedCount:publishedCatalog?.items.length||0,
+      revision:publishedCatalog?.revision||0,pending:parentEdits.length,source:catalogSource,
+      checking:catalogSyncBusy,busy:parentBusy,conflicts:[...parentConflicts],message:catalogSyncText};
+  }
+  const typeWords={hair:'hair',dress:'dress',top:'top',bottom:'bottoms',shoes:'shoes',head:'head accessory',face:'face accessory',hand:'hand accessory',back:'back accessory',neck:'necklace',ear:'earrings',furn:'furniture',decor:'decoration',wall:'wall',floor:'floor',front:'curtain'};
+  const typeVi={hair:'Tóc',dress:'Váy',top:'Áo',bottom:'Quần',shoes:'Giày',head:'Đội đầu',face:'Phụ kiện mặt',hand:'Cầm tay',back:'Sau lưng',neck:'Vòng cổ',ear:'Khuyên tai',furn:'Đồ đạc',decor:'Trang trí',wall:'Tường',floor:'Sàn',front:'Tiền cảnh'};
+  function parseAssetNames(text){
+    if(String(text||'').length>20000)throw new Error('Danh sách tên file quá dài.');
+    const names=[...new Set(String(text||'').split(/[\s,;]+/).map(s=>s.trim()).filter(Boolean))];
+    if(!names.length)throw new Error('Nhập ít nhất một tên file WebP.');
+    if(names.length>100)throw new Error('Mỗi lượt tối đa 100 tên file.');
+    const groups=new Map(),errors=[];
+    const aliases=new Map(Object.entries(fairyPropFiles).map(([canonical,actual])=>[actual,canonical]));
+    for(const entered of names){
+      // Only actual file basenames (or an extensionless ID), not arbitrary paths/URLs.
+      const name=/^[a-z0-9_]+$/.test(entered)?entered+'.webp':entered;
+      const actual=aliases.get(name)||name;
+      const m=/^([a-z0-9_]+?)(_back)?\.webp$/.exec(actual),id=m?.[1],back=!!m?.[2],match=id&&ID_RE.exec(id);
+      if(!match||(!name.endsWith('.webp'))||(back&&!WEAR_SLOTS.includes(match[1]))){errors.push({name:entered,error:'Tên không đúng chuẩn v4 (slot_theme_NN.webp; lớp sau: _back.webp).'});continue;}
+      // Physical names of the six existing props stay as acc_fairy_01–06.
+      const g=groups.get(id)||{id,type:match[1],theme:match[2],main:false,back:false,names:[]};
+      g[back?'back':'main']=true;g.names.push(entered);groups.set(id,g);
+    }
+    return {groups:[...groups.values()],errors};
+  }
+  function assetProbeInfo(url,wear){
+    return new Promise(resolve=>{
+      const im=new global.Image();im.crossOrigin='anonymous';let done=false;
+      const finish=(info)=>{if(done)return;done=true;global.clearTimeout(timer);im.onload=im.onerror=null;resolve(info);};
+      const timer=global.setTimeout(()=>{finish(null);im.src='';},9000);
+      im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight;finish(w>0&&h>0&&(!wear||(w===DOLL_W&&h===DOLL_H)||standardGemini(im))?{w,h,legacy:wear&&standardGemini(im),url}:null);};
+      im.onerror=()=>finish(null);im.src=url;
+    });
+  }
+  function suggestedAsset(group,info){
+    const {id,type,theme}=group;
+    const item={id,kind:WEAR_SLOTS.includes(type)?'wear':SURFACE_SLOTS.includes(type)?'surface':type==='furn'?'furniture':'decor',theme,
+      word:theme+' '+typeWords[type]+' '+id.slice(-2),file:id+'.webp',starter:false,assetRev:1};
+    if(item.kind==='wear'||item.kind==='surface'){item.slot=type;if(type==='dress')item.hides=['top','bottom'];}
+    else {
+      // Only a suggestion for new furniture; no geometry of existing items is changed.
+      const rug=type==='decor'&&info.w/info.h>2.2,box=rug?[900,300]:type==='furn'?[640,820]:[320,400];
+      const scale=Math.min(box[0]/info.w,box[1]/info.h,1);
+      Object.assign(item,{zone:rug?'rug':'floor',w:Math.max(1,Math.round(info.w*scale)),h:Math.max(1,Math.round(info.h*scale)),x:1024,y:rug?1470:1350});
+    }
+    return item;
+  }
+  async function inspectParentNames(text,replaceImages=false){
+    requireManager();
+    const {groups,errors}=parseAssetNames(text),epoch=parentSyncEpoch,results=[];
+    for(let i=0;i<groups.length;i+=6){
+      const list=await Promise.all(groups.slice(i,i+6).map(async g=>{
+        const old=byId.get(g.id)||null,wear=WEAR_SLOTS.includes(g.type);
+        const row={id:g.id,names:g.names,previous:old,action:'',file:g.id+'.webp'};
+        if(!old&&!g.main)return {...row,error:'Cần ảnh chính '+g.id+'.webp trước khi thêm lớp sau.'};
+        const mainRefresh=!!(old&&g.main&&replaceImages),backRefresh=!!(old&&g.back&&replaceImages);
+        const addingBack=g.back&&!old?.backFile;
+        if(old&&!mainRefresh&&!backRefresh&&!addingBack){
+          const checks=[];
+          if(g.main)checks.push([old.file,wear]);if(g.back)checks.push([g.id+'_back.webp',true]);
+          const info=await Promise.all(checks.map(([f,w])=>assetProbeInfo(assetURLForBase(f,host.assetBase,old.assetRev||0),w)));
+          return {...row,action:'existing',info:info[0],error:info.some(x=>!x)?'File đã có trong catalog nhưng ảnh không tải được / sai khung.':null};
+        }
+        const rev=old?(old.assetRev||0)+1:1;
+        const mainInfo=await assetProbeInfo(assetURLForBase(g.id+'.webp',host.assetBase,rev),wear);
+        if(!mainInfo)return {...row,error:'Ảnh chính chưa tải được hoặc sai khung v4.'};
+        const item=old?{...old,assetRev:rev}:suggestedAsset(g,mainInfo);
+        // If explicit rear requested or already declared, validate it with the new revision.
+        if(g.back)item.backFile=g.id+'_back.webp';
+        if(item.backFile){
+          const rear=await assetProbeInfo(assetURLForBase(item.backFile,host.assetBase,rev),true);
+          if(!rear)return {...row,error:'Ảnh lớp sau chưa tải được hoặc sai khung: '+item.backFile};
+        }
+        return {...row,action:!old?'add':'update',candidate:item,info:mainInfo,preview:mainInfo.url};
+      }));
+      results.push(...list);
+    }
+    requireManager();
+    if(epoch!==parentSyncEpoch)throw new Error('Catalog vừa thay đổi. Kiểm tra lại danh sách một lần.');
+    return [...results,...errors];
+  }
+  async function applyParentRows(rows){
+    requireManager();if(parentBusy)throw new Error('Đang lưu bản cập nhật, vui lòng chờ.');
+    if(!Array.isArray(rows)||!rows.length||rows.length>100)throw new Error('Không có vật phẩm hợp lệ để cập nhật.');
+    const epoch=parentSyncEpoch,url=catalogLocation,active=catalog,seen=new Set(),nextEdits=new Map(parentEdits.map(e=>[e.item.id,e]));
+    const official=new Map(publishedCatalog.items.map(it=>[it.id,it]));
+    parentBusy=true;
+    try{
+      for(const row of rows){
+        const item=row?.candidate,old=item&&byId.get(item.id)||null;
+        if(!item||seen.has(item.id)||!sameItem(old,row.previous))throw new Error('Danh sách đã cũ hoặc có ID trùng. Kiểm tra lại tên file.');
+        if(old&&(item.id!==old.id||item.kind!==old.kind||item.slot!==old.slot||item.starter!==old.starter||(old.backFile&&!item.backFile)||(item.assetRev||0)<(old.assetRev||0)))throw new Error('Không được đổi định danh món đã có.');
+        if(!old&&item.starter!==false)throw new Error('Món mới phải là vật phẩm nhận thưởng, không tự cấp miễn phí.');
+        seen.add(item.id);
+        nextEdits.set(item.id,{previous:official.get(item.id)||null,item});
+      }
+      let edits=[...nextEdits.values()];
+      const checked=composeParentCatalog(publishedCatalog,edits);
+      // Keep canonical normalized items in pending data. Validate all changed images again.
+      const canonical=new Map(checked.items.map(it=>[it.id,it]));
+      edits=edits.map(e=>({previous:e.previous,item:canonical.get(e.item.id)}));
+      await verifyCatalogDelta(checked,active,host.assetBase);
+      requireManager();
+      if(epoch!==parentSyncEpoch||url!==catalogLocation)throw new Error('Catalog vừa thay đổi; hãy kiểm tra lại danh sách.');
+      // Write the local draft first, then update visible catalog; never touch castleV1 states.
+      persistParentDraft(edits,url);
+      parentEdits=edits;
+      const added=checked.items.length-active.items.length;
+      setCatalog(checked,catalogSource);parentSyncEpoch++;emitCatalogChange(added);
+      return {...managerStatus(),added,updated:rows.length-added};
+    }finally{parentBusy=false;}
+  }
+  function exportParentCatalog(){requireManager();return composeParentCatalog(publishedCatalog,parentEdits,true);}
+  global.CastleAssetsT8=Object.freeze({status:managerStatus,inspect:inspectParentNames,apply:applyParentRows,exportCatalog:exportParentCatalog});
+
   function defaultState(){
     return {v:1,stars:0,boxes:0,owned:[...starterIds],wearing:{hair:'hair_basic_01'},
       room:{wall:'wall_basic_01',floor:'floor_basic_01',front:'front_basic_01',doll:{x:1024,y:1400},placed:[{id:'furn_basic_01',x:500,y:1300,flip:false}]},events:[],spentStars:0};
@@ -3056,16 +4071,21 @@ function error312(){
     'decor_fairy_11.webp':'acc_fairy_05.webp',
     'decor_fairy_12.webp':'acc_fairy_06.webp'
   });
-  function assetURL(file){
-    const base=String(host.assetBase||'./');
+  function assetURLForBase(file,base,explicitRev){
+    base=String(base||'./');
     const cdn=/\/lau_dai_bup_be_v4_assets\/?$/.test(base);
     const actual=cdn?(fairyPropFiles[file]||file):file;
-    return new URL(actual,new URL(base.endsWith('/')?base:base+'/',document.baseURI)).href;
+    const url=new URL(actual,new URL(base.endsWith('/')?base:base+'/',document.baseURI));
+    const rev=explicitRev??catalogFileRevs.get(file);
+    if(rev)url.searchParams.set('av',String(rev));
+    return url.href;
   }
+  function assetURL(file){return assetURLForBase(file,host.assetBase);}
+
   const pngFrame={left:-89.5/DOLL_W,top:-41.3/DOLL_H,w:1512*.7956/DOLL_W,h:2688*.7956/DOLL_H};
   const pngWarnings=new Set();
   // Checked source canvases with the isolated small mark in the reserved corner.
-  const pngTrimIds=new Set(["doll_base","hair_basic_01","hair_basic_02","hair_basic_03","hair_basic_04","dress_fairy_01","dress_fairy_02","dress_fairy_03","dress_fairy_04","dress_modern_01","dress_modern_02","dress_modern_03","dress_modern_04","dress_street_01","dress_street_02","dress_street_03","dress_street_04","shoes_fairy_01","shoes_fairy_02","shoes_modern_01","shoes_modern_02","shoes_street_01","shoes_street_02","head_fairy_01","head_fairy_02","head_modern_01","head_modern_02","head_street_01","head_street_02","back_fairy_01","hand_fairy_01","face_modern_01","hand_modern_01","back_street_01","face_street_01","hair_basic_02_back"]);
+  const pngTrimIds=new Set(["doll_base","hair_basic_01","hair_basic_02","hair_basic_03","hair_basic_04","dress_fairy_01","dress_fairy_02","dress_fairy_03","dress_fairy_04","dress_modern_01","dress_modern_02","dress_modern_03","dress_modern_04","dress_street_01","dress_street_02","dress_street_03","dress_street_04","shoes_fairy_01","shoes_fairy_02","shoes_modern_01","shoes_modern_02","shoes_street_01","shoes_street_02","head_fairy_01","head_fairy_02","head_modern_01","head_modern_02","head_street_01","head_street_02","back_fairy_01","hand_fairy_01","face_modern_01","hand_modern_01","back_street_01","face_street_01","hair_basic_02_back",...Array.from({length:13},(_,i)=>"dress_fairy_"+String(i+5).padStart(2,"0"))]);
   // This adapter describes original Gemini geometry, not transport encoding.
   // Raw PNG and the newly uploaded WebP share the same canvas coordinates.
   function pngSource(url){
@@ -3157,7 +4177,7 @@ function error312(){
     // A front layer's hides masks covered slots without deleting their saved choices.
     // This also avoids a hidden item's own hides affecting other visible clothes.
     // For ordinary v3 dresses, top and bottom are underneath and hidden.
-    const priority=['hand','head','face','hair','dress','top','bottom','shoes','back'];
+    const priority=['hand','head','face','ear','hair','neck','dress','top','bottom','shoes','back'];
     const visible={};
     for(const slot of priority){const it=equipped[slot];if(!it||hidden.has(slot))continue;visible[slot]=it;for(const h of it.hides||[]){if(h!==slot){hidden.add(h);delete visible[h];}}}
     return {equipped,visible,hidden};
@@ -3222,7 +4242,7 @@ function error312(){
       const useDress=dresses&&(!separates||Math.random()<.65);
       if(useDress)w.dress=pick('dress');else for(const slot of ['top','bottom']){const id=pick(slot);if(id)w[slot]=id;}
       const shoes=pick('shoes');if(shoes)w.shoes=shoes;
-      for(const slot of ['back','face','head','hand'])if(Math.random()<.55){const id=pick(slot);if(id)w[slot]=id;}
+      for(const slot of ['back','face','head','hand','neck','ear'])if(Math.random()<.55){const id=pick(slot);if(id)w[slot]=id;}
       // Do not retain covered layers in a freshly generated outfit.
       const visible=resolveWear({...state,wearing:w}).visible;for(const slot of WEAR_SLOTS)if(slot!=='hair'&&w[slot]&&!visible[slot])delete w[slot];
       return w;
@@ -3298,7 +4318,7 @@ function error312(){
   }
   function paperShape(slot,item){
     const box=el('div','castle-paper-shape castle-paper--'+slot);if(item){box.dataset.variant=item.id.slice(-2);box.dataset.theme=item.theme;}box.setAttribute('aria-hidden','true');setStyle(box,'--cv-paper',paperColor(item));
-    const variants={body:['leg-left','leg-right','arm-left','arm-right','foot-left','foot-right','torso','ear-left','ear-right','head','eye-left','eye-right','cheek-left','cheek-right','mouth'],back:['wing-left','wing-right'],shoes:['left','right'],bottom:['left','right'],top:['shirt'],dress:['skirt','bodice','belt','decoration'],hair:['cap','lock-left','lock-right'],face:['lens-left','lens-right','bridge'],head:['crown','jewel'],hand:['bag','handle']};
+    const variants={body:['leg-left','leg-right','arm-left','arm-right','foot-left','foot-right','torso','ear-left','ear-right','head','eye-left','eye-right','cheek-left','cheek-right','mouth'],back:['wing-left','wing-right'],shoes:['left','right'],bottom:['left','right'],top:['shirt'],dress:['skirt','bodice','belt','decoration'],hair:['cap','lock-left','lock-right'],face:['lens-left','lens-right','bridge'],head:['crown','jewel'],hand:['bag','handle'],neck:['chain','pendant'],ear:['left','right']};
     for(const part of variants[slot]||[])box.append(el('span','castle-part castle-part--'+part));
     return box;
   }
@@ -3325,7 +4345,7 @@ function error312(){
     layer.dataset.assetId=plan.id;layer.dataset.file=plan.file;layer.hidden=false;layer.replaceChildren();
     const optionalBack=plan.name.endsWith('-back');const type=plan.name==='body'?'body':plan.item.slot;
     const content=el('div','castle-layer-content'+(animated?' castle-paper-enter':''));
-    const placeholder=optionalBack?null:paperShape(type,plan.item);if(placeholder)content.append(placeholder);
+    const placeholder=optionalBack||type==='neck'||type==='ear'?null:paperShape(type,plan.item);if(placeholder)content.append(placeholder);
     const img=el('img','castle-layer-image');img.alt='';img.draggable=false;img.hidden=true;content.append(img);layer.append(content);
     if(plan.name==='body')setFootAnchor(doll,null);
     let url;try{url=assetURL(plan.file);}catch(e){return;}
@@ -3665,8 +4685,8 @@ function error312(){
     failure='';disposeWardrobe();disposeRoom();
     const shell=el('div','castle-shell'+(view==='wardrobe'?' castle-shell--wardrobe':''));const header=el('header','castle-header');
     header.append(button('castle-back','‹','Quay lại',closeScreen));
-    const heading=el('div','castle-heading');heading.append(el('h1','','Lâu đài của bé'),el('p','',view==='wardrobe'?'Phòng thay đồ':'Phòng của bé'));header.append(heading);
-    const stat=el('div','castle-stats');const star=el('div','castle-stat','');star.append(el('strong','castle-star-balance','⭐ '+starBalance(s)),el('small','castle-star-caption','Đã kiếm '+s.stars+' sao'));star.setAttribute('aria-label',starBalance(s)+' sao có thể đổi, tổng '+s.stars+' sao');const gift=button('castle-gift-button','🎁 '+s.boxes,'Mở hộp quà',startGift);gift.disabled=s.boxes===0||remaining(s).length===0;stat.append(star,gift);header.append(stat);shell.append(header);
+    const heading=el('div','castle-heading');heading.append(el('h1','','Lâu đài của bé'));const sub=el('p','castle-catalog-subtitle',view==='wardrobe'?'Phòng thay đồ · ':'Phòng của bé · ');sub.append(el('span','castle-catalog-count',catalog.items.length+' món'));heading.append(sub);header.append(heading);
+    const stat=el('div','castle-stats');const star=el('div','castle-stat','');star.append(el('strong','castle-star-balance','⭐ '+starBalance(s)),el('small','castle-star-caption','Đã kiếm '+s.stars+' sao'));star.setAttribute('aria-label',starBalance(s)+' sao có thể đổi, tổng '+s.stars+' sao');const gift=button('castle-gift-button','🎁 '+s.boxes,'Mở hộp quà',startGift);gift.disabled=s.boxes===0||remaining(s).length===0;const sync=button('castle-sync-button','↻','Cập nhật vật phẩm',()=>{void refreshCatalog(true,true);});sync.title=catalogSyncText;sync.disabled=catalogSyncBusy;sync.setAttribute('aria-busy',String(catalogSyncBusy));sync.dataset.status=catalogSyncBusy?'checking':'idle';stat.append(star,gift,sync);header.append(stat);shell.append(header);
     const tabs=el('nav','castle-tabs');for(const [v,label] of [['room','🛏 Phòng của bé'],['wardrobe','👗 Phòng thay đồ']]){let b=button('castle-tab'+(view===v?' is-active':''),label,label,()=>{view=v;page=0;wardrobeCategory='all';roomCategory='all';modal=null;message='';renderSafe();});b.setAttribute('aria-pressed',String(view===v));tabs.append(b);}shell.append(tabs);
     if(view==='wardrobe'){
       const content=buildWardrobe(profile,s);shell.append(content);root.replaceChildren(shell);bindDollResize();
@@ -3697,19 +4717,23 @@ function error312(){
   }
   async function init(newHost){
     if(!newHost||typeof newHost.profileId!=='function'||typeof newHost.speak!=='function'||typeof newHost.exit!=='function'||typeof newHost.assetBase!=='string')throw new TypeError('Castle.init(host): cần profileId(), speak(text), exit(), assetBase.');
-    if(ready&&host===newHost){readState(profileId());return;}
-    const generation=++initGeneration;host=newHost;ready=false;queued=[];modal=null;shownProfile=null;page=0;wardrobeCategory='all';roomCategory='all';disposeWardrobe();disposeRoom();undoByProfile.clear();roomUndoByProfile.clear();measurements.clear();if(root)root.hidden=true;
+    if(ready&&host===newHost){readState(profileId());void refreshCatalog();return;}
+    const generation=++initGeneration;host=newHost;ready=false;catalogSyncPromise=null;catalogSyncBusy=false;lastCatalogCheck=0;queued=[];modal=null;shownProfile=null;page=0;wardrobeCategory='all';roomCategory='all';disposeWardrobe();disposeRoom();undoByProfile.clear();roomUndoByProfile.clear();measurements.clear();if(root)root.hidden=true;
     const work=(async()=>{try{
-      const data=catalog||await loadCatalog();if(generation!==initGeneration)return;
-      catalog=data;byId=new Map(catalog.items.map(it=>[it.id,it]));starterIds=catalog.items.filter(it=>it.starter).map(it=>it.id);ready=true;
+      const reuse=publishedCatalog&&catalogLocation===catalogURL();
+      const data=reuse?publishedCatalog:loadCatalog();if(generation!==initGeneration)return;
+      if(!reuse){const pending=readParentDraft(data,catalogLocation);parentEdits=pending.edits;parentConflicts=pending.conflicts;}
+      activateCatalog(data,catalogSource);ready=true;
       readState(profileId());const pending=queued;queued=[];for(const q of pending)reward(q.kind,q.id,q.profile);
       if(!storageListenerInstalled){storageListenerInstalled=true;global.addEventListener('storage',event=>{if(root&&!root.hidden&&(event.key===null||event.key===keyFor(shownProfile)))renderSafe();});global.addEventListener('resize',refreshWardrobeLayout);}
+      if(catalogSource==='cache')global.dispatchEvent(new CustomEvent('castle-catalog-updated',{detail:{revision:catalog.revision,count:catalog.items.length,added:0}}));
+      startCatalogSync();
     }catch(e){if(generation===initGeneration){ready=false;report(e);}throw e;}})();
     initPromise=work;return work;
   }
   function open(which){
     if(which!=='room'&&which!=='wardrobe')throw new TypeError("Castle.open chỉ nhận 'room' hoặc 'wardrobe'.");
-    const display=()=>{readState(profileId());ensureRoot();root.hidden=false;view=which;modal=null;page=0;wardrobeCategory='all';roomCategory='all';shownProfile=profileId();message=celebrations.get(shownProfile)||'';celebrations.delete(shownProfile);renderSafe();};
+    const display=()=>{readState(profileId());ensureRoot();root.hidden=false;view=which;modal=null;page=0;wardrobeCategory='all';roomCategory='all';shownProfile=profileId();message=celebrations.get(shownProfile)||'';celebrations.delete(shownProfile);renderSafe();void refreshCatalog();};
     if(ready){try{display();return true;}catch(e){report(e);return false;}}
     if(!initPromise)throw new Error('Hãy gọi Castle.init(host) trước.');
     return initPromise.then(()=>{display();return true;}).catch(e=>{report(e);return false;});
@@ -3728,8 +4752,8 @@ function error312(){
       // Profile with the untouched original starter hair still uses its prior mascot art.
       const visible=resolveWear(state,map).visible;
       if(!Object.entries(visible).some(([slot,it])=>slot!=='hair'||it.id!=='hair_basic_01'))return null;
-      const layers=makeLayerPlan(state,map).filter(x=>x.file);
-      return {key:JSON.stringify([String(scope),String(base),layers.map(x=>x.file)]),layers};
+      const layers=makeLayerPlan(state,map).filter(x=>x.file).map(x=>({...x,url:assetURLForBase(x.file,base,x.item?.assetRev||0)}));
+      return {key:JSON.stringify([String(scope),String(base),layers.map(x=>x.url)]),layers};
     }catch(e){return null;}
   }
   function loadPortraitImage(url){
@@ -3745,7 +4769,7 @@ function error312(){
   }
   async function composePortrait(plan,base){
     try{
-      const result=await Promise.all(plan.layers.map(async layer=>({layer,img:await loadPortraitImage(new URL(layer.file,new URL(String(base).endsWith('/')?base:base+'/',document.baseURI)).href)})));
+      const result=await Promise.all(plan.layers.map(async layer=>({layer,img:await loadPortraitImage(layer.url)})));
       // Never publish a partial outfit with a missing front layer.
       if(result.some(x=>!x.img&&!x.layer.name.endsWith('-back')))return null;
       const can=document.createElement('canvas');can.width=512;can.height=1024;
@@ -3780,6 +4804,10 @@ function error312(){
     portraitTimer=global.setTimeout(()=>{portraitTimer=null;getPortrait(profile,host.assetBase);},180);
   }
   global.CastlePortraitT6=Object.freeze({get:getPortrait});
+  global.CastleCatalogT7=Object.freeze({
+    refresh:()=>refreshCatalog(true,true),
+    status:()=>({ready,count:catalog?.items.length||0,revision:catalog?.revision||0,source:catalogSource,url:host?catalogURL():null,checking:catalogSyncBusy,message:catalogSyncText})
+  });
   // Keep the five-method public contract unchanged.
   global.Castle=Object.freeze({init,open,addStar:eventId=>receive('star',eventId),addBox:eventId=>receive('box',eventId),count});
 })(window);
@@ -5103,14 +6131,15 @@ const S={
    - Tự động đồng bộ lại lên Firebase ngay khi có mạng trở lại
    ============================================================================ */
 // T5 · Host adapter only. Castle stays independent from app-private state.
-// T5 WebP bridge — 84-item catalog, direct Gemini geometry, PNG fallback. Learning assets stay unchanged.
+// T5 WebP bridge — 148-item snapshot and live catalog, canonical/legacy geometry. Learning assets stay unchanged.
 const castleAssetBaseT5='https://ik.imagekit.io/dreamteams/english_adventure/assets/lau_dai_bup_be_v4_assets/';
 function castlePortraitScopeT6(pid){if(!pid)return null;return cloud310?encodeURIComponent(S.user.uid)+':'+encodeURIComponent(pid):String(pid);}
 function castleAvatarTagT6(pid=S.cur,crop='full',attrs='',wave=false){
   let entry=null;try{const scope=castlePortraitScopeT6(pid);if(scope)entry=window.CastlePortraitT6.get(scope,castleAssetBaseT5);}catch{}
   const variant=crop==='face'?'face':'full';
   const src=entry?.src?.[variant]||dollURL38(saved38(pid)||default315,wave,crop);
-  const tag=entry?' data-castle-portrait-key="'+esc(entry.key)+'" data-castle-portrait-variant="'+variant+'"':'';
+  const scope=castlePortraitScopeT6(pid);
+  const tag=scope?' data-castle-portrait-scope="'+esc(scope)+'" data-castle-portrait-variant="'+variant+'"'+(entry?' data-castle-portrait-key="'+esc(entry.key)+'"':''):'';
   if(entry&&!entry.src)entry.promise.then(images=>{
     if(!images)return;
     for(const img of document.querySelectorAll('img[data-castle-portrait-key]')){
@@ -5119,6 +6148,15 @@ function castleAvatarTagT6(pid=S.cur,crop='full',attrs='',wave=false){
   }).catch(()=>{});
   return '<img alt="" draggable="false" '+attrs+tag+' src="'+esc(src)+'">';
 }
+window.addEventListener('castle-catalog-updated',()=>{
+  for(const img of document.querySelectorAll('img[data-castle-portrait-scope]')){
+    const scope=img.dataset.castlePortraitScope,entry=window.CastlePortraitT6.get(scope,castleAssetBaseT5);
+    if(!entry)continue;
+    img.dataset.castlePortraitKey=entry.key;
+    const apply=images=>{if(images&&img.isConnected&&img.dataset.castlePortraitKey===entry.key)img.src=images[img.dataset.castlePortraitVariant]||images.full;};
+    if(entry.src)apply(entry.src);else entry.promise.then(apply).catch(()=>{});
+  }
+});
 let castleInitScopeT5=null,castleInitPromiseT5=null,castleReadyScopeT5=null;
 let castleOverlayOpenT5=false,castleOverlayTokenT5=0,castlePreviousInertT5=false;
 const castleSessionsT5=new WeakMap();
@@ -5144,6 +6182,7 @@ function castleNewIdT5(){
   return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
 }
 function castleSessionIdT5(s){
+  if(s?.book&&s.reward318?.runId)return s.reward318.runId;
   if(!castleSessionsT5.has(s))castleSessionsT5.set(s,castleNewIdT5());
   return castleSessionsT5.get(s);
 }
@@ -5151,7 +6190,8 @@ const castleHostT5={
   profileId:castleProfileT5,
   speak(text){if(castleOverlayOpenT5){stopGuide();speak(text,.86)}},
   exit(){closeCastleT5()},
-  assetBase:castleAssetBaseT5
+  assetBase:castleAssetBaseT5,
+  canManageAssets:()=>S.view==='admin'&&S.tab==='castleAssets'&&!!S.user&&!!curProf()
 };
 // Legacy wardrobe migration (v1). One-to-one mapping in gems39 unlock order.
 // All IDs are existing, non-starter catalog v4 items; no API or castleV1 schema change.
@@ -5214,7 +6254,7 @@ function initCastleT5(){
   let scope;
   try{scope=castleProfileT5()}catch{return Promise.resolve(false)}
   if(castleInitScopeT5===scope&&castleInitPromiseT5)return castleInitPromiseT5.then(ok=>{
-    if(ok&&castleInitScopeT5===scope)castleMigrateLegacy39T5(scope);
+    if(ok&&castleInitScopeT5===scope){castleMigrateLegacy39T5(scope);if(typeof flushStoredStoryRewards318==='function')flushStoredStoryRewards318();}
     return ok;
   });
   // Capture the old collection synchronously on profile entry, before new rewards.
@@ -5224,7 +6264,9 @@ function initCastleT5(){
     castleInitPromiseT5=Promise.resolve(window.Castle.init(castleHostT5)).then(()=>{
       if(castleInitScopeT5!==scope)return false;
       castleMigrateLegacy39T5(scope);
-      castleReadyScopeT5=scope;castleRefreshCountersT5();return true;
+      castleReadyScopeT5=scope;
+      if(typeof flushStoredStoryRewards318==='function')flushStoredStoryRewards318();
+      castleRefreshCountersT5();return true;
     }).catch(error=>{
       if(castleInitScopeT5===scope){castleInitScopeT5=null;castleInitPromiseT5=null;castleReadyScopeT5=null;}
       console.warn('[Castle T5] Không thể nạp Lâu đài; bài học vẫn hoạt động.',error);return false;
@@ -5681,7 +6723,7 @@ function startBubbles(game=null){
  }
  function pop(p){
  const b=p.b
- if(document.hidden||wave.hidden||b.disabled||!active()||game?.wait()||!b.isConnected||app.inert)return
+ if(document.hidden||wave.hidden||b.disabled||s.pops>=34||!pool.includes(p)||!active()||game?.wait()||!b.isConnected||app.inert)return
  pool.splice(pool.indexOf(p),1);wave.wake331()
  b.disabled=true;b.style.pointerEvents='none';s.pops++
  const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2
@@ -5705,12 +6747,13 @@ function startBubbles(game=null){
  el.style.left=Math.max(sz*.6,Math.min(box.width-sz*.6,cx-box.left))+'px'
  el.style.top=Math.max(sz*.7,Math.min(box.height-sz*.7,cy-box.top))+'px'
  if(word){
+ if(s.book)recordStoryBubble318(s,word);
  el.innerHTML=renderWordVisual(word,sz*.82)+'<strong>'+esc(word.word)+'</strong>'
  if(Date.now()-bubSpokeAt>900){bubSpokeAt=Date.now();speak(word.word,.88)}
  }else{
- const t=awardBubbleSticker();s.found++
- el.classList.add('got37');el.innerHTML=renderStickerThumb(t,sz,true)+'<strong>⭐ +1</strong>'
- if(Date.now()-bubSpokeAt>1400){bubSpokeAt=Date.now();speak(safeLabel(t),.92)}
+ const t=s.book?recordStoryBubble318(s,null):awardBubbleSticker();if(!s.book)s.found++
+ el.classList.add('got37');el.innerHTML=t?renderStickerThumb(t,sz,true)+'<strong>⭐ +1</strong>':'<strong>Great job!</strong>'
+ if(t&&Date.now()-bubSpokeAt>1400){bubSpokeAt=Date.now();speak(safeLabel(t),.92)}
  }
  wave.append(el);setTimeout(()=>el.remove(),2070)
  castleRefreshCountersT5()
@@ -6661,7 +7704,7 @@ function startSession(mode,topicId,customWordIds=null,opts={}){
   }
   if(localChoice('relax',false))totalSec=0;
   S.sess={
-    mode,topicId,presetKey,queue,idx:0,started:Date.now(),
+    mode,topicId,presetKey,queue,idx:0,started:Date.now(),newStory318:!!opts.newStory318,
     totalSec,remSec:totalSec,timeUp:false,
     // Bậc thang số ảnh 2 -> 4 -> 8 -> 12
     choices:2,consecAtTier:0,streak:0,wrongOnCur:0,hintGlow:false,
@@ -6740,7 +7783,7 @@ function awardStickerToTray(wordObj=null){
   if(!p.stickers[stk.id])p.stickers[stk.id]={got_at:Date.now(),count:1};
   else {const old=p.stickers[stk.id];p.stickers[stk.id]={...(typeof old==='object'?old:{}),count:Math.max(0,Number(old.count??1)||0)+1}}
 
-  castleAnswerT5(s);
+  if(!s.book)castleAnswerT5(s);
 
   // Sticker bay từ ô vừa chọn xuống khay (đường cong nhẹ, chỉ hình sticker, không khung)
   const fx=document.getElementById('fxLayer');
@@ -6784,8 +7827,8 @@ const bubPctOf=st=>{const v=st&&st.bubbleStickerPct;const n=(v===undefined||v===
 function nextBubbleWord(layer){
   if(!layer._bag||!layer._bag.length){
     const all=(S.words&&S.words.length?S.words:buildDefaultWords()).filter(playable);
-    let src=((S.sess&&S.sess.queue)||[]).filter(playable);   // ưu tiên các từ bé vừa học trong lượt này
-    if(src.length<6)src=src.concat([...all].sort(()=>Math.random()-.5).slice(0,12));
+    let src=((S.sess&&S.sess.queue)||[]).filter(S.sess?.book?Boolean:playable);   // ưu tiên các từ bé vừa học trong lượt này
+    if(!S.sess?.book&&src.length<6)src=src.concat([...all].sort(()=>Math.random()-.5).slice(0,12));
     const seen=new Set();src=src.filter(w=>!seen.has(w.id)&&seen.add(w.id));
     layer._bag=src.sort(()=>Math.random()-.5);
   }
@@ -6929,7 +7972,7 @@ function frame319(s,o){
  const ox=!!b.letter
  if(ox&&!frame.dataset.pg){prep322(b.items.map(x=>x.word));for(const {word:w} of b.items)image322(window.OPW_CARDS[key319(w)])}
  const i=b.items.indexOf(o)
- const page=s.ended?5:!o?0:ox?i+1:1+Math.floor(4*i/b.items.length)
+ const page=s.quiz318||s.ended?5:!o?0:ox?i+1:1+Math.floor(4*i/b.items.length)
  if(ox&&frame.dataset.pg){
   const label=frame.querySelector('.step319')
   if(label)label.textContent=s.ended?'★':page+' / 4'
@@ -6961,7 +8004,7 @@ function frame319(s,o){
  if(!scenic)stage.querySelector('.edge319').style.opacity='.56'
 }
 function trace319(){
- const s=S.sess;if(!reader318(s)||!s.book.letter)return
+ const s=S.sess;if(!reader318(s)||!s.book.letter||s.quiz318)return
  stopGuide();const was=s.paused;s.paused=true
  const d=document.createElement('dialog');d.className='draw319'
  d.innerHTML='<button aria-label="Close">×</button><canvas width="720" height="360"></canvas><button aria-label="Clear">↻</button>'
@@ -7759,15 +8802,139 @@ function run320(k,v,t){
  show320()
 }
 
+function bookKey318(id){return 'book318.'+(S.user?.uid||'local')+'.'+S.cur+'.'+id}
 function history318(id){
- try{return JSON.parse(localStorage.getItem('book318.'+(S.user?.uid||'local')+'.'+S.cur+'.'+id)||'null')}catch{return null}
+ try{return JSON.parse(localStorage.getItem(bookKey318(id))||'null')}catch{return null}
+}
+function newReward318(){return {runId:castleNewIdT5(),stars:[],sent:[],complete:false,completionSticker:null,bubbles:[],stickerSent:[],registered:false}}
+function validReward318(r,n){
+ return !!r&&typeof r.runId==='string'&&r.runId.length>0&&r.runId.length<=128&&Array.isArray(r.stars)&&r.stars.every(i=>Number.isInteger(i)&&i>=0&&i<n)&&new Set(r.stars).size===r.stars.length&&Array.isArray(r.sent)&&r.sent.every(x=>typeof x==='string')&&Array.isArray(r.stickerSent)&&r.stickerSent.every(x=>typeof x==='string')&&typeof r.complete==='boolean'&&(r.completionSticker===null||typeof r.completionSticker==='string')&&Array.isArray(r.bubbles)&&r.bubbles.length<=34&&r.bubbles.every(x=>x===null||typeof x==='string')
+}
+function persistStoryProfile318(field){
+ const p=curProf();if(!p)return
+ writeLocalCache({profiles:S.profiles,pendingProfiles:false})
+ if(S.user&&S.cur)savePart310(S.cur,field,clean(p[field]||{}))
 }
 function bookmark318(s){
- if(s?.ended&&s.topicId==='fruits'&&!s.book?.custom){
+ if(!s?.book)return
+ if(s.ended&&s.topicId==='fruits'&&!s.book.custom){
   try{const unlocked=localChoice('unlocked326',[]);unlocked[3]=true;localStorage.setItem(prefsKey('unlocked326'),JSON.stringify(unlocked))}catch{}
  }
- if(!s?.book||s.book.custom)return
- try{localStorage.setItem('book318.'+(S.user?.uid||'local')+'.'+S.cur+'.'+s.topicId,JSON.stringify({i:s.idx,ended:s.ended,heard:[...s.heard],touched:[...s.touched]}))}catch{}
+ const r=s.reward318,key=bookKey318(s.topicId)
+ // Preserve acknowledgements written by the profile-initialization retry.
+ try{
+  const saved=history318(s.topicId)
+  if(r&&saved?.reward318?.runId===r.runId){
+   r.sent=[...new Set([...r.sent,...(saved.reward318.sent||[])])]
+   r.stickerSent=[...new Set([...r.stickerSent,...(saved.reward318.stickerSent||[])])]
+  }
+  localStorage.setItem(key,JSON.stringify({i:s.ended?s.queue.length+1:s.idx,ended:s.ended,heard:[...s.heard],touched:[...s.touched],signature:s.book.items.map(o=>o.v.id),...(s.quiz318?{quiz:{order:s.quiz318.order,step:s.quiz318.step,firstTry:s.firstTryCnt,wrong:s.quiz318.wrong}}:{}),...(r?{reward318:r}:{})}))
+ }catch(error){console.warn('[Word Castle] Chưa lưu được tiến độ.',error)}
+}
+function storySticker318(id){
+ return allStickers().find(t=>t.id===id)||{id,name:id,rarity:'common',emoji:'⭐'}
+}
+function storyRewardEvents318(r){
+ const events=r.stars.map(i=>['answer:'+i,'star'])
+ if(r.complete)events.push(['complete','box'])
+ r.bubbles.forEach((id,i)=>{if(id)events.push(['bubble:'+(i+1),'star'])})
+ return events
+}
+function committedStoryEvent318(id){
+ try{return JSON.parse(window.localStorage.getItem('castleV1:'+castleProfileT5())||'null')?.events?.includes(id)===true}catch{return false}
+}
+function durableStoryProfile318(){
+ if(cloud310)return curProf()
+ try{return JSON.parse(localStorage.getItem('ea313_map_preview')||'null')?.users?.[S.user?.uid]?.profiles?.[S.cur]||null}catch{return null}
+}
+function storySessionSaved318(runId){
+ return durableStoryProfile318()?.sessions?.some(x=>x.storyRunId===runId)===true
+}
+function grantStorySticker318(r,tag,id){
+ if(!id||r.stickerSent.includes(tag))return
+ const p=curProf();if(!p)return
+ p.stickers??={}
+ const old=p.stickers[id],previous=Array.isArray(old?.storyEvents318)?old.storyEvents318:[]
+ const event=r.runId+':'+tag
+ if(!previous.includes(event)){
+  p.stickers[id]={...(typeof old==='object'&&old?old:{}),got_at:old?.got_at||Date.now(),count:(old?Math.max(0,Number(old.count??1)||0):0)+1,storyEvents318:[...previous,event].slice(-200)}
+ }
+ // A sticker's count and receipt are written together; never acknowledge a
+ // quota-failed local profile write. A retry keeps the same sticker and count.
+ persistStoryProfile318('stickers')
+ if(durableStoryProfile318()?.stickers?.[id]?.storyEvents318?.includes(event))r.stickerSent.push(tag)
+}
+function deliverStoryRewards318(r){
+ if(!r)return
+ for(const [tag,kind] of storyRewardEvents318(r)){
+  if(r.sent.includes(tag))continue
+  const id='bup:t5:'+r.runId+':'+tag
+  if(!committedStoryEvent318(id))castleRewardT5(kind,id)
+  // Castle.addStar/addBox may return true while initialization is still queuing;
+  // only acknowledge an event once castleV1 actually contains its transaction.
+  if(committedStoryEvent318(id))r.sent.push(tag)
+ }
+ if(r.complete)grantStorySticker318(r,'complete',r.completionSticker)
+ r.bubbles.forEach((id,i)=>{if(id)grantStorySticker318(r,'bubble:'+(i+1),id)})
+}
+function flushWordCastle318(s){
+ if(!s?.book||!s.reward318||s!==S.sess)return
+ bookmark318(s);deliverStoryRewards318(s.reward318);bookmark318(s)
+}
+function pendingStoryRewards318(r){
+ return storyRewardEvents318(r).some(([tag])=>!r.sent.includes(tag))||
+  !!(r.complete&&r.completionSticker&&!r.stickerSent.includes('complete'))||
+  r.bubbles.some((id,i)=>id&&!r.stickerSent.includes('bubble:'+(i+1)))
+}
+function flushStoredStoryRewards318(){
+ // This is called only after Castle.init, for the selected profile. A pending
+ // durable award must be delivered even if the child opens another activity.
+ if(!S.cur||!curProf())return
+ const prefix=bookKey318('')
+ try{
+  const keys=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(prefix))keys.push(key)}
+  for(const key of keys){
+   let mark;try{mark=JSON.parse(localStorage.getItem(key)||'null')}catch{continue}
+   const r=mark?.reward318
+   const n=Array.isArray(mark?.signature)?mark.signature.length:0
+   if(!n||!validReward318(r,n))continue
+   if(S.sess?.book&&S.sess.reward318?.runId===r.runId&&key===bookKey318(S.sess.topicId)){
+    flushWordCastle318(S.sess);continue
+   }
+   const before=r.sent.length+r.stickerSent.length
+   deliverStoryRewards318(r)
+   if(key.startsWith(prefix+'pending.')&&!pendingStoryRewards318(r))localStorage.removeItem(key)
+   else if(before!==r.sent.length+r.stickerSent.length)localStorage.setItem(key,JSON.stringify(mark))
+  }
+ }catch(error){console.warn('[Word Castle] Chưa đồng bộ được phần thưởng đang chờ.',error)}
+}
+function restoreStoryHaul318(s){
+ const r=s.reward318
+ s.pops=r.bubbles.length;s.found=r.bubbles.filter(Boolean).length
+ s.tray=[r.completionSticker,...r.bubbles].filter(Boolean).map(storySticker318)
+}
+function completeStoryReward318(s){
+ const r=s.reward318
+ if(!r.complete){
+  r.complete=true;r.completionSticker=drawSticker(false,s.queue[0])?.id||null
+ }
+ // Recover a legacy (pre-per-answer stars) in-progress quiz without minting
+ // rewards again for historical completed lessons.
+ for(const i of s.quiz318.order)if(!r.stars.includes(i))r.stars.push(i)
+ flushWordCastle318(s);restoreStoryHaul318(s)
+}
+function recordStoryBubble318(s,word){
+ const r=s.reward318
+ if(!r?.complete||!s.finished37||s!==S.sess||S.view!=='summary')return null
+ const i=s.pops-1
+ if(i<0||i>=34)return null
+ if(i===r.bubbles.length){
+  const item=word?null:drawSticker(false,null)?.id||null
+  r.bubbles.push(item)
+  flushWordCastle318(s)
+ }
+ restoreStoryHaul318(s)
+ return r.bubbles[i]?storySticker318(r.bubbles[i]):null
 }
 function library318(active){
  if(S.sounds318===1)return shelf319()
@@ -7793,30 +8960,58 @@ function begin318(s){
  }).filter(Boolean)
  if(!items.length){go('topics');return}
  s.bookOpts=true;s.book={...data,items,custom};s.queue=items.map(t=>t.v)
- s.heard=new Set();s.touched=new Set();s.idx=0;s.paused=false;s.ended=false
- const mark=history318(s.topicId)
- s.idx=1;s.intro333=true
- if(mark&&!mark.ended&&mark.i>0&&mark.i<=items.length){
-  const valid=new Set(mark.heard||mark.touched||[])
-  while(s.idx<mark.i&&valid.has(s.idx-1)){s.heard.add(s.idx-1);s.idx++}
-  for(const i of mark.touched||[])if(items[i])s.touched.add(i)
-  s.answered=s.heard.size;s.intro333=s.idx===1
+ s.heard=new Set();s.touched=new Set();s.idx=1;s.paused=false;s.ended=false
+ s.answered=0;s.firstTryCnt=0;delete s.quiz318
+ const saved=history318(s.topicId),signature=items.map(o=>o.v.id)
+ const match=saved&&(!saved.signature?!custom:JSON.stringify(saved.signature)===JSON.stringify(signature))
+ const savedValid=!!(saved&&validReward318(saved.reward318,Array.isArray(saved.signature)?saved.signature.length:items.length))
+ const valid=match&&savedValid
+ const resumeBonus=!!(valid&&saved.ended&&saved.reward318.complete&&saved.reward318.bubbles.length<34&&!s.newStory318)
+ const mark=match&&!s.newStory318&&(!saved.ended||resumeBonus)?saved:null
+ if(!mark&&savedValid&&pendingStoryRewards318(saved.reward318)){
+  // Preserve an interrupted transfer even if the child explicitly starts over.
+  try{localStorage.setItem(bookKey318('pending.'+saved.reward318.runId),JSON.stringify(saved))}catch(error){console.warn('[Word Castle] Chưa lưu được lượt thưởng cũ.',error)}
  }
+ s.reward318=mark&&valid?saved.reward318:newReward318()
+ s.intro333=true
+ if(mark&&Number.isInteger(mark.i)&&mark.i>0&&mark.i<=items.length+1){
+  const valid=new Set(Array.isArray(mark.heard)?mark.heard:Array.isArray(mark.touched)?mark.touched:[])
+  while(s.idx<mark.i&&s.idx<=items.length&&valid.has(s.idx-1)){s.heard.add(s.idx-1);s.idx++}
+  for(const i of Array.isArray(mark.touched)?mark.touched:[])if(items[i])s.touched.add(i)
+  s.intro333=s.idx===1
+  if(s.heard.size===items.length&&validQuiz318(mark.quiz,items.length)){
+   s.quiz318={order:[...mark.quiz.order],step:mark.quiz.step,wrong:!!mark.quiz.wrong,feedback:null,retry:false,intro:false,ready:false,speaking:false}
+   s.answered=mark.quiz.step
+   s.firstTryCnt=Math.max(0,Math.min(s.answered,Math.floor(Number(mark.quiz.firstTry)||0)))
+  }
+ }
+ // Prior version had no per-question reward; only resume its unfinished
+ // quiz and backfill answers already correctly chosen in that active attempt.
+ if(s.quiz318&&!valid)for(const i of s.quiz318.order.slice(0,s.quiz318.step))s.reward318.stars.push(i)
+ if(resumeBonus&&quizComplete318(s)){
+  s.ended=true;s.idx=s.queue.length;restoreStoryHaul318(s);flushWordCastle318(s)
+  const recorded=s.reward318.registered||curProf()?.sessions?.some(x=>x.storyRunId===s.reward318.runId)
+  if(recorded){if(!s.reward318.registered){persistStoryProfile318('sessions');s.reward318.registered=storySessionSaved318(s.reward318.runId)}s.finished37=true;bookmark318(s);S.view='summary';render();return}
+  // Interrupted between claiming the reward and saving the lesson record.
+  finishSession();return
+ }
+ flushWordCastle318(s)
  if(s.totalSec)startTimer()
  render();tell317(s)
 }
 function castle317(s){
  const b=s.book
  return `<main class="read318"><header><button data-act="back318" aria-label="Story Library">‹</button><div><small>${esc(b.level?'PHONICS '+b.level:'WORD CASTLE')}</small><strong>${esc(b.title)}</strong></div><button data-act="reset318" aria-label="Restart story">↻</button></header>
- ${lane330()}<section class="paper318"><div class="frame318"><div class="paint318" style="${painting318(b)}">
+ ${lane330()}<section class="paper318"><div class="frame318"><div class="paint318" data-act="scenequiz318" style="${painting318(b)}">
  ${(b.letter?[]:b.items).map((o,i)=>[[o.x,o.y],...(o.extra?[o.extra]:[])].map(([x,y])=>`<button class="obj318" aria-label="${esc(o.word)}" data-act="touch318" data-i="${i}" style="left:${x/4}%;top:${y*.375}%;width:${o.w/4}%;height:${o.h*.375}%">${b.custom?renderWordVisual(o.v,64):''}</button>`).join('')).join('')}</div></div></section>
  <article><button data-act="spark327" class="prin318" aria-label="Princess">${castleAvatarTagT6(S.cur,'full','',true)}</button><div><small id="part318"></small><div id="story318" aria-live="polite"></div></div></article>
  <footer><button data-act="prev318" aria-label="Previous">‹</button><button data-act="pause318" aria-label="Play or pause">Ⅱ</button><button data-act="v2repeat" aria-label="Listen again">🔊</button></footer></main>`
 }
 function show318(s,o,line){
  const root=app.querySelector('.read318');if(!root)return
+ root.classList.remove('quiz318');delete root.dataset.quizFeedback;delete root.dataset.quizListening
+ const replay=root.querySelector('[data-act=v2repeat]');if(replay){replay.disabled=false;replay.setAttribute('aria-disabled','false')}
  const b=s.book,i=b.items.indexOf(o)
- const page=o?i+1:s.ended?b.items.length+1:0
  root.querySelectorAll('.obj318').forEach(el=>el.classList.toggle('glow318',+el.dataset.i===i))
  frame319(s,o)
  root.querySelector('#part318').textContent=o?o.word:s.ended?'The End':'Once upon a time'
@@ -7831,37 +9026,116 @@ function show318(s,o,line){
 function reader318(s){return S.view==='play'&&s&&S.sess===s&&s.book&&!s.finished37&&!document.hidden}
 function hear318(s,i){
  if(s.heard.has(i))return
- s.heard.add(i);lesson330();const st=getWStat(s.queue[i].id);st.storyHeard=(st.storyHeard||0)+1
+ s.heard.add(i);lesson330();const st=getWStat(s.queue[i].id);st.storyHeard=(st.storyHeard||0)+1;persistStoryProfile318('wordStats')
 }
 function targets333(i){
  return app.querySelectorAll('.read318 [data-act="touch318"][data-i="'+i+'"]')
+}
+// The review asks every story item exactly once, in a shuffled order.
+// A wrong tap never reveals the answer or advances the question.
+function validQuiz318(q,n){
+ return !!q&&Array.isArray(q.order)&&q.order.length===n&&new Set(q.order).size===n&&q.order.every(i=>Number.isInteger(i)&&i>=0&&i<n)&&Number.isInteger(q.step)&&q.step>=0&&q.step<=n
+}
+function quizComplete318(s){
+ return !!s?.book&&s.queue.length>0&&s.heard.size===s.queue.length&&validQuiz318(s.quiz318,s.queue.length)&&s.quiz318.step===s.queue.length&&s.answered===s.queue.length
+}
+function question318(s,i){
+ const word=s.book.items[i].word
+ if(s.topicId==='colors')return 'Can you find '+word+'?'
+ if(/^(ears|eyes|hands|feet|pants|socks|shoes|pajamas|grapes|blocks|bubbles)$/i.test(word))return 'Where are the '+word+'?'
+ return 'Where is the '+word+'?'
+}
+function startQuiz318(s){
+ if(s.quiz318)return
+ s.quiz318={order:seqShuffle(s.book.items.map((_,i)=>i)),step:0,wrong:false,feedback:null,retry:false,intro:true,ready:false,speaking:false}
+ s.answered=0;s.firstTryCnt=0;s.ended=false
+ bookmark318(s);lesson330()
+}
+function showQuiz318(s){
+ const root=app.querySelector('.read318'),q=s.quiz318
+ if(!root||!q)return
+ root.classList.add('quiz318')
+ const feedback=q.feedback!==null?'correct':q.retry?'retry':''
+ root.dataset.quizFeedback=feedback;root.dataset.quizListening=String(q.speaking&&!s.paused)
+ root.querySelectorAll('[data-act="touch318"]').forEach(el=>el.classList.remove('glow318','aim333','hero319','hint333','hit333','star327'))
+ frame319(s,null)
+ // Phonics creates its object buttons in frame319; remove hints there as well.
+ root.querySelectorAll('[data-act="touch318"]').forEach(el=>el.classList.remove('glow318','aim333','hero319','hint333','hit333','star327'))
+ const n=q.order.length,i=q.order[q.step]
+ root.querySelector('#part318').textContent=(q.speaking&&!feedback&&!s.paused?'Listen! · ':'Find it! · ')+Math.min(q.feedback!==null?q.step:q.step+1,n)+' / '+n
+ root.querySelector('#story318').textContent=q.feedback!==null?'Great job!':q.retry?'Try again!':i===undefined?'Well done!':question318(s,i)
+ root.querySelector('[data-act=pause318]').textContent=s.paused?'▶':'Ⅱ'
+ root.querySelector('[data-act=prev318]').disabled=true
+ const replay=root.querySelector('[data-act=v2repeat]');if(replay){replay.disabled=!!q.speaking&&!s.paused;replay.setAttribute('aria-disabled',String(replay.disabled))}
+}
+// iPad speech synthesis may finish canceling shortly after cancel() returns.
+// Give every Word Castle utterance a guarded quiet interval, including manual replay.
+function storyVoice318(s,live,text,rate,delay,after){
+ clearTimeout(s.turn317)
+ s.turn317=setTimeout(()=>{if(live())cue(text,rate,delay,after)},180)
+}
+function tellQuiz318(s,live){
+ const q=s.quiz318
+ q.ready=false;q.speaking=true
+ showQuiz318(s);bookmark318(s)
+ const current=()=>live()&&s.quiz318===q
+ if(q.feedback!==null){
+  storyVoice318(s,current,'Great job!',.87,420,()=>{
+   if(!current())return
+   q.speaking=false;q.feedback=null;tell317(s)
+  });return
+ }
+ if(quizComplete318(s)){q.speaking=false;turn318(1);return}
+ if(q.retry){
+  storyVoice318(s,current,'Try again!',.83,260,()=>{
+   if(!current())return
+   q.speaking=false;q.retry=false;tell317(s)
+  });return
+ }
+ const prompt=question318(s,q.order[q.step]),intro=q.intro
+ q.intro=false
+ // A new answer is accepted only after speech synthesis and a short audio tail have ended.
+ storyVoice318(s,current,(intro?'Let’s find the pictures! ':'')+prompt,.82,160,()=>{
+  if(!current())return
+  q.speaking=false;q.ready=true;showQuiz318(s)
+ })
+}
+function repeat318(s){
+ if(!reader318(s)||s.ended)return
+ // Ignore repeated taps while the narrator is speaking; replay once after it stops.
+ if(s.quiz318?.speaking&&!s.paused)return
+ s.paused=false;tell317(s)
 }
 function tell317(s){
  if(!reader318(s)||s.paused)return
  clearTimeout(s.turn317);stopGuide()
  const token=s.turn333=(s.turn333||0)+1
  const live=()=>reader318(s)&&!s.paused&&s.turn333===token
- const i=s.idx-1,b=s.book,o=b.items[i]
- s.ended=i>=b.items.length
+ const b=s.book
+ // If an interrupted/revisited story has a missing paragraph, read it before review.
+ if(s.idx>b.items.length&&!s.quiz318&&s.heard.size<b.items.length){
+  s.idx=b.items.findIndex((_,i)=>!s.heard.has(i))+1
+ }
+ const i=s.idx-1,o=b.items[i]
+ if(i>=b.items.length||s.quiz318){
+  s.idx=b.items.length+1
+  startQuiz318(s);tellQuiz318(s,live);return
+ }
+ s.ended=false
  bookmark318(s)
  app.querySelectorAll('.aim333').forEach(n=>n.classList.remove('aim333'))
- if(s.ended){
-  show318(s,null,'Well done!')
-  cue('Well done!',.84,750,()=>{if(live())turn318(1)})
-  return
- }
  show318(s,o,o.line)
  targets333(i).forEach(el=>el.classList.add('aim333'))
  const narrate=()=>{
   if(!live())return
-  cue(o.line,.82,420,()=>{
+  storyVoice318(s,live,o.line,.82,420,()=>{
    if(!live())return
-   hear318(s,i);s.answered=s.heard.size;s.idx++
+   hear318(s,i);s.idx++
    tell317(s)
   })
  }
  if(s.intro333&&b.intro){
-  s.intro333=false;cue(b.intro,.82,360,narrate)
+  s.intro333=false;storyVoice318(s,live,b.intro,.82,360,narrate)
  }else narrate()
 }
 function spark327(el){
@@ -7869,33 +9143,175 @@ function spark327(el){
  el.classList.add('star327');clearTimeout(el.glint327)
  el.glint327=setTimeout(()=>el.classList.remove('star327'),520)
 }
-function touch318(d,t){
- const s=S.sess,i=+d.i
- if(!reader318(s)||!s.book.items[i])return
+// Visible outlines traced from ImageKit story illustrations at 800×533.
+ // Each word is independent of question/order. Word Castle drawings remain untouched.
+const animalRegions318=Object.freeze({"pets_farm":{"cat":[[108,376,115,351,133,345,146,359,139,369,128,373,129,397,145,407,147,382,163,348,164,336,145,310,150,292,146,254,154,251,182,267,204,263,224,237,234,241,249,272,263,286,269,306,257,327,245,337,240,360,240,390,250,423,241,436,216,441,181,437,160,435,139,429,123,418]],"dog":[[252,404,254,383,267,365,286,359,287,371,277,389,293,374,315,349,299,357,283,351,275,331,276,304,293,279,315,261,349,251,385,259,405,272,422,288,429,314,422,333,409,337,404,347,391,355,391,393,400,426,390,441,366,445,343,442,316,443,299,435,288,430,270,428,256,418]],"horse":[[169,206,172,165,182,143,204,128,236,123,251,98,264,72,282,55,292,42,300,40,305,51,318,51,326,42,331,45,334,63,331,77,337,99,339,112,332,125,318,130,305,122,299,115,294,139,288,164,291,186,289,225,287,240,270,242,265,232,268,210,252,209,251,235,243,242,228,239,225,230,230,205,214,208,214,228,209,238,193,238,189,228,193,202,188,190,180,207]],"cow":[[309,196,316,168,329,142,348,129,381,125,395,114,376,110,377,101,392,98,407,100,404,88,407,80,417,92,437,86,453,89,465,80,470,81,471,96,489,91,499,98,488,110,472,116,478,137,475,151,464,160,455,181,452,223,456,251,442,261,428,256,426,235,418,238,420,253,411,259,395,254,391,232,375,226,360,229,361,244,353,252,339,250,334,243,336,219,331,218,327,245,316,251,307,245,310,225,307,216]],"sheep":[[482,168,496,157,502,142,515,131,536,129,555,140,565,155,583,154,589,165,603,170,611,194,608,222,595,239,594,259,586,267,575,264,572,249,555,248,551,267,541,272,530,267,527,249,521,269,507,273,500,264,503,244,491,236,484,221,479,194]],"pig":[[621,155,634,148,652,157,674,151,691,158,705,160,718,175,731,181,747,182,750,174,763,171,766,179,760,187,752,191,756,211,749,234,746,259,737,270,721,273,714,265,715,246,702,243,698,266,686,274,672,269,671,252,661,245,653,264,639,267,633,258,632,240,621,225,615,207,614,185,623,173]],"duck":[[446,344,468,351,477,359,482,342,481,326,469,326,467,317,479,313,483,296,499,285,519,284,536,294,546,314,541,336,538,348,561,343,577,337,587,340,587,351,582,362,572,375,557,387,546,413,539,422,538,432,548,436,544,441,520,440,515,431,508,430,503,439,478,441,478,435,492,428,486,416,470,407,463,391,452,376,446,364]],"chicken":[[608,268,608,255,616,250,624,254,631,249,640,254,648,252,655,258,651,271,658,288,669,301,691,309,716,319,724,292,733,281,743,291,748,300,752,295,760,305,767,323,766,342,755,366,742,389,721,405,708,419,713,435,725,440,717,446,694,444,683,438,672,442,655,441,647,438,657,431,666,419,652,408,630,386,616,360,610,333,609,316,600,309,598,299,607,294,610,285]]},"wild_animals":{"monkey":[[603,86,597,75,603,66,614,65,625,47,643,40,656,46,654,35,648,20,641,6,647,0,658,0,672,11,670,35,684,58,704,69,703,82,693,96,699,104,713,101,725,108,729,122,722,134,736,128,738,138,725,146,706,147,694,140,683,140,672,126,660,151,646,157,643,170,654,183,670,191,685,189,694,179,693,172,683,168,680,178,674,177,670,166,677,158,691,157,701,166,703,180,696,193,681,203,664,202,649,191,637,180,628,179,620,169,627,148,638,123,638,108,625,106,608,98]],"giraffe":[[18,286,14,251,22,221,46,199,70,179,82,155,94,116,108,74,105,63,89,55,85,44,93,34,118,43,130,31,128,19,132,11,141,13,143,25,151,27,153,13,162,10,167,18,164,31,180,37,200,35,203,44,194,56,177,58,183,71,188,81,183,92,171,98,153,91,142,81,133,100,126,131,119,168,115,196,112,221,107,241,108,281,105,313,96,324,84,322,81,313,86,268,77,260,71,277,68,310,57,319,46,314,46,298,54,254,39,253,36,286,33,307,24,309,19,300,22,282]],"elephant":[[123,249,126,206,139,171,158,151,158,134,169,116,189,105,215,100,237,106,263,98,285,99,309,109,322,124,330,104,342,90,352,90,360,99,359,111,347,121,347,138,363,149,365,168,356,191,340,203,320,194,309,206,299,208,301,233,299,252,290,264,272,276,257,284,253,309,237,324,221,313,207,288,195,267,174,265,158,276,145,272,133,262]],"zebra":[[323,234,328,218,350,206,372,203,381,184,388,166,403,148,399,134,403,117,413,116,424,131,434,117,444,121,453,112,465,116,467,128,459,143,468,160,481,168,485,185,480,198,467,206,452,200,442,192,439,223,436,256,433,277,423,285,417,269,416,251,405,242,389,238,355,239]],"hippo":[[573,315,577,293,595,284,613,273,618,254,629,247,641,257,653,254,672,255,691,263,699,255,709,260,710,273,735,280,757,293,778,316,792,345,798,370,790,386,770,389,757,399,728,398,705,391,690,398,662,397,636,392,610,397,599,388,600,376,588,359,587,340,577,331]],"tiger":[[112,397,110,377,112,352,125,336,142,329,152,337,149,346,135,349,129,361,128,379,143,391,148,375,163,352,169,328,152,318,141,301,139,280,141,261,150,256,169,264,189,255,206,259,220,246,229,252,232,266,245,282,250,301,238,319,225,330,223,359,235,388,239,414,249,423,246,433,225,436,208,434,193,436,177,432,159,436,145,428,133,416,121,414]],"bear":[[411,383,409,361,422,341,434,315,444,291,455,273,473,248,470,231,478,219,490,217,505,227,528,222,544,227,554,237,565,241,572,253,565,268,562,285,557,302,561,328,575,350,585,375,582,391,571,404,555,412,532,414,507,410,483,415,468,415,452,421,434,414,417,404]],"lion":[[258,356,266,349,275,352,282,364,278,378,268,388,268,404,280,416,282,386,292,367,282,353,275,332,276,308,271,288,281,270,294,262,309,246,329,237,351,233,372,239,389,248,408,263,417,281,426,302,424,326,414,346,400,360,393,382,394,406,404,420,404,433,387,438,370,438,349,441,334,438,317,438,300,435,285,427,268,429,256,414,253,392,258,373]]},"sea_animals":{"whale":[[309,108,305,89,309,73,331,56,359,44,392,34,427,32,455,35,486,41,516,49,548,61,579,73,604,78,613,66,610,60,585,58,563,43,554,26,554,18,566,19,581,24,608,21,624,29,642,16,668,10,689,7,688,21,678,43,656,54,638,64,639,90,629,128,610,149,588,160,552,170,545,185,533,191,515,188,494,178,466,184,448,185,455,199,451,207,438,209,421,202,409,186,382,177,352,164,329,145,315,126]],"dolphin":[[45,201,48,192,61,181,76,180,84,155,88,125,107,97,117,83,105,74,98,69,96,63,107,56,131,58,150,63,174,55,196,51,215,54,230,67,239,82,258,86,264,94,257,101,238,101,247,111,241,119,223,121,211,116,205,136,194,151,183,156,182,148,185,137,169,146,145,157,128,163,108,178,99,188,106,201,107,216,97,212,87,203,73,204,56,213,46,211]],"turtle":[[70,278,77,269,95,261,85,251,90,238,106,220,124,207,149,199,173,193,199,197,222,204,227,197,238,187,254,183,268,186,280,192,289,207,286,223,271,232,252,238,250,249,250,270,252,289,241,310,227,314,222,303,225,285,226,277,209,279,197,300,184,320,165,326,151,322,143,311,153,293,155,282,135,282,119,288,108,292,99,288,89,295,79,295,68,290]],"fish":[[322,234,324,222,333,220,350,229,351,218,358,211,372,212,375,204,387,202,396,206,402,215,416,219,427,229,435,246,433,260,426,272,415,279,402,281,394,279,386,285,378,282,374,275,359,273,352,260,343,263,328,258,323,248]],"shark":[[529,220,535,209,555,201,588,197,626,201,651,190,672,183,693,182,688,194,683,210,706,225,728,233,744,213,764,204,771,204,766,221,754,241,753,254,762,275,765,284,751,284,735,270,723,271,710,288,704,306,691,307,675,295,658,289,638,286,608,284,594,302,584,306,579,299,587,279,568,271,544,259,530,243]],"crab":[[166,403,172,394,191,393,184,380,182,369,178,357,183,342,195,330,213,328,218,335,209,344,217,342,223,349,218,360,206,368,194,372,202,381,216,371,232,367,231,358,226,354,227,346,236,339,244,345,247,353,242,360,241,369,264,369,265,359,262,352,263,345,272,341,281,346,281,355,275,360,275,370,290,375,301,369,296,364,289,350,292,341,302,340,305,347,304,334,299,323,307,322,323,329,331,341,335,355,329,366,319,372,314,387,324,393,335,398,337,410,332,416,326,404,315,399,319,412,326,423,325,437,319,439,316,427,309,421,308,438,300,440,297,427,291,417,277,422,255,425,235,424,216,420,207,428,204,439,195,441,194,430,200,417,192,414,185,423,182,434,174,434,174,423,182,411,191,407,178,407,174,417,167,417]],"octopus":[[499,415,502,402,515,391,538,391,546,395,548,380,542,368,533,363,535,371,530,376,523,368,525,355,536,347,550,350,559,361,565,377,578,375,586,365,581,351,587,329,605,313,625,306,650,307,670,316,682,331,689,352,689,368,684,383,695,381,705,370,717,361,734,358,746,362,755,375,754,386,746,397,737,397,737,389,743,382,736,374,728,376,718,391,709,401,724,402,741,410,753,425,754,440,748,450,738,452,729,444,733,437,743,439,741,429,732,421,720,419,706,418,710,438,709,453,700,465,687,472,672,472,658,461,658,450,665,443,672,449,668,455,677,460,687,456,690,444,684,432,671,427,647,416,645,439,635,458,617,469,604,470,591,463,587,451,589,444,597,442,603,448,596,454,605,459,615,454,620,443,620,422,605,430,590,434,575,432,561,436,550,445,556,451,567,451,569,444,576,445,579,454,573,462,558,464,547,459,539,450,540,437,548,424,560,413,547,412,532,406,520,413,517,423,524,430,528,425,535,429,532,437,521,443,509,437,502,428]],"starfish":[[377,412,381,406,405,399,414,371,420,362,427,365,441,390,466,388,477,390,482,396,477,405,456,422,471,444,472,454,465,457,440,448,432,441,413,461,404,466,398,461,400,445,407,427,384,423]]},"op_a":{"ant":[[416,353,420,334,434,319,452,314,487,316,501,324,506,312,506,298,514,286,523,281,530,268,542,251,563,245,566,250,546,256,538,269,564,266,576,259,592,258,608,270,605,276,589,266,574,268,566,279,577,291,577,320,568,334,552,344,536,344,541,355,551,361,557,380,566,386,566,392,550,389,540,367,528,363,521,352,522,369,534,395,540,398,537,404,525,400,514,371,506,364,489,363,487,389,482,405,472,406,472,400,479,382,478,366,473,365,458,380,431,396,425,393,438,379,446,366,434,372,420,366]],"alligator":[[12,256,15,235,30,215,40,198,58,184,79,176,100,173,97,179,74,190,66,202,61,216,67,230,90,234,111,226,134,239,150,221,158,197,170,176,190,163,202,137,219,130,239,138,250,128,263,131,275,144,277,157,301,157,325,145,344,141,357,144,369,155,375,170,370,182,347,190,349,197,341,205,349,218,340,229,327,238,306,244,303,255,315,266,325,283,326,296,313,301,297,300,283,295,268,295,253,296,236,303,220,306,208,297,198,301,188,310,172,309,146,301,131,298,111,291,91,291,68,287,48,283,25,272]],"apple":[[343,265,349,251,365,245,385,247,390,235,384,222,398,212,405,215,398,230,409,224,432,219,456,225,448,235,429,246,416,248,431,258,441,274,438,298,425,319,406,329,388,328,371,324,357,311,345,291]],"ax":[[607,100,616,84,641,78,653,83,681,65,709,48,736,34,763,21,780,20,784,29,785,40,775,48,755,58,735,71,713,87,690,101,677,110,680,121,696,145,681,154,653,166,624,162,616,138]]},"op_at":{"cat":[[1,181,2,141,15,112,33,91,59,75,90,70,117,70,148,81,169,99,177,119,174,137,157,152,137,155,132,165,171,157,205,162,229,174,248,177,283,183,302,183,330,151,345,151,355,166,370,198,389,217,408,233,418,258,419,285,406,310,402,326,420,343,417,371,402,382,373,384,351,379,338,367,316,380,294,393,263,393,237,389,214,384,177,389,151,388,128,372,117,351,108,374,89,384,65,383,45,373,28,348,21,317,19,277,31,240,11,220]],"rat":[[561,247,573,241,589,231,615,230,648,235,673,246,680,240,697,243,704,255,705,270,693,281,679,283,680,299,687,310,695,319,692,329,681,336,681,349,687,365,684,383,675,395,700,402,713,392,718,369,725,347,739,336,752,337,762,343,763,348,753,345,745,346,735,357,730,378,728,391,718,407,700,415,685,414,695,422,686,424,665,419,650,413,633,416,601,414,578,424,555,423,550,417,557,410,573,406,564,391,561,370,569,347,576,326,573,302,565,287,563,268,553,259]],"hat":[[572,211,575,201,588,195,605,195,620,203,638,194,655,194,672,198,688,213,687,227,677,242,664,241,647,230,632,224,611,223,592,225,578,224]],"bat":[[651,343,662,330,680,294,700,258,716,230,731,216,743,214,755,222,764,235,764,247,749,263,719,294,697,320,679,341,658,360,650,361,642,354]]},"op_b":{"bear":[[140,231,143,202,151,168,169,144,200,127,210,96,211,73,225,48,225,31,232,14,249,8,266,13,271,29,290,26,316,30,334,32,343,26,357,27,368,35,369,48,357,65,364,83,366,106,360,131,347,148,362,159,382,161,400,154,426,157,434,182,433,197,447,205,455,222,451,237,435,244,415,240,397,241,379,254,347,263,321,266,289,263,268,252,247,256,226,263,201,271,175,271,154,258]],"bird":[[605,92,617,95,630,77,650,71,668,75,679,88,684,109,697,116,713,141,741,124,750,123,746,133,733,147,719,156,722,173,709,176,692,173,681,183,674,190,672,204,663,205,661,196,648,204,637,210,626,204,629,199,640,190,638,184,622,175,611,159,608,143,614,120,606,118,613,106]],"banana":[[552,299,560,294,572,300,590,295,623,291,672,279,701,258,720,235,730,233,742,241,742,253,734,282,720,312,701,334,673,351,645,362,614,364,588,356,571,340,556,322]],"bed":[[82,156,82,139,92,128,105,132,118,145,112,166,110,184,128,204,133,224,143,251,160,269,193,272,224,262,267,268,308,257,347,262,380,251,410,244,453,241,485,247,513,259,522,251,538,252,549,263,550,285,546,310,549,434,536,441,503,446,470,455,433,461,385,466,323,478,291,477,273,467,269,436,209,432,167,417,137,400,122,382,112,359,106,320,87,306,78,290]]},"op_c":{"cat":[[18,326,34,302,54,281,60,252,79,228,102,209,103,194,83,171,67,173,52,192,37,195,28,184,28,169,38,148,57,134,83,128,109,136,134,157,146,181,149,201,174,202,199,206,223,215,228,187,248,172,267,183,282,198,312,200,342,213,363,200,391,181,399,183,397,205,390,233,391,265,388,295,379,320,398,326,420,330,433,343,436,359,427,372,403,380,378,377,356,369,337,363,308,373,328,386,334,401,327,416,311,426,275,427,251,415,236,398,213,377,190,344,158,333,154,349,144,363,128,361,112,350,110,325,96,316,73,320,53,346,36,349,20,338]],"car":[[440,388,452,366,466,354,480,328,494,309,517,301,545,300,575,300,608,309,628,324,646,351,665,357,686,372,696,392,707,407,712,427,715,442,707,456,694,460,667,460,640,464,608,470,586,481,563,479,546,465,540,449,517,442,497,454,476,456,457,446,450,432,447,416,438,411]],"cup":[[342,72,354,59,377,54,387,59,391,44,419,38,469,37,513,41,527,50,531,64,519,100,514,126,498,148,480,159,440,158,411,148,394,143,375,129,353,110,342,93]],"cake":[[537,136,545,126,570,119,571,76,579,65,595,63,597,43,607,35,619,38,625,31,638,25,651,27,660,36,671,28,687,33,699,29,711,36,717,48,714,64,727,75,731,120,749,126,762,136,760,146,749,156,714,165,665,168,620,164,580,161,549,150]]},"op_bl":{"black":[[308,339,316,317,333,304,350,303,352,311,340,319,337,342,345,355,354,358,361,345,357,318,353,293,347,267,352,244,350,211,349,190,355,182,377,189,402,205,430,200,450,181,464,171,473,181,478,205,490,228,492,257,489,281,480,303,487,325,489,357,488,376,477,388,461,395,446,393,431,397,413,392,398,397,379,391,365,376,349,378,325,365,315,355]],"clock":[[462,101,475,57,502,27,543,8,585,4,625,10,655,24,682,50,694,84,695,123,688,163,670,195,641,216,605,229,564,230,527,219,501,200,478,170,465,137]],"club":[[649,404,650,392,662,378,676,335,690,288,707,238,723,186,729,140,742,110,754,94,771,90,783,97,785,110,777,135,768,163,751,206,735,253,718,300,700,347,686,388,701,398,698,409,683,420,664,418]],"blanket":[[209,440,224,408,248,383,275,360,314,347,318,354,347,377,370,390,408,397,452,398,485,389,492,367,515,342,554,332,581,333,602,344,613,365,615,387,621,406,620,433,607,449,570,464,528,475,486,486,446,497,407,505,377,501,360,490,342,497,313,491,282,479,252,467,230,472,216,464,205,464]]},"toys":{"teddy bear":[[479,286,485,263,505,242,495,213,498,194,511,183,513,163,528,155,547,164,563,162,588,160,609,169,624,165,635,176,639,193,642,213,630,239,625,247,643,266,652,293,650,314,638,325,627,337,604,345,579,338,557,340,539,343,515,343,495,335,484,324,479,308]],"kite":[[163,23,245,0,275,63,185,116,184,127,173,145,152,164,132,189,126,208,117,218,108,241,100,251,99,237,110,218,116,205,112,194,123,177,143,151,141,139,122,140,110,155,102,159,99,151,113,137,128,132,150,131,174,121,181,115],[156,157,161,163,151,187,138,201,132,224,126,222,135,205,137,194,144,180,153,172]],"bubbles":[[400,57,402,43,413,29,428,22,445,22,460,29,471,42,474,56,470,69,461,80,447,87,432,87,415,80,405,69],[369,110,373,98,383,90,395,89,405,96,412,107,409,121,402,130,389,134,376,128,369,119],[456,126,458,115,469,105,481,101,494,104,506,114,511,125,506,139,495,150,482,153,469,148,460,138],[504,26,509,14,521,6,536,5,546,12,552,25,548,38,537,49,525,52,513,46,506,37],[526,108,527,100,535,93,546,94,555,99,558,110,553,119,543,124,532,118],[491,73,494,65,503,62,511,65,514,74,509,82,500,85,493,80]],"balloon":[[568,56,570,40,578,24,590,12,608,4,627,3,647,10,660,23,668,41,671,56,667,76,658,91,641,106,623,113,621,119,627,122,620,127,608,128,605,122,612,114,594,105,582,92,573,76],[613,125,617,125,618,150,620,171,616,173,613,151]],"ball":[[121,295,126,267,136,246,154,232,180,222,206,220,233,225,251,237,263,254,266,276,270,301,261,324,249,341,225,353,204,361,177,362,153,354,135,337,126,320]],"doll":[[279,258,286,246,295,236,294,225,300,205,312,185,333,174,351,170,373,171,391,178,406,191,415,208,413,226,420,232,433,232,439,245,440,264,430,273,418,267,430,283,443,296,444,305,453,309,456,322,452,334,439,344,423,346,409,336,402,328,398,339,388,348,372,349,360,343,359,331,345,334,331,327,316,321,303,324,296,319,298,309,306,293,314,280,300,279,286,271]],"blocks":[[204,461,204,416,227,407,227,381,250,375,270,380,269,355,303,324,345,350,347,378,354,386,395,395,397,430,381,443,349,442,349,427,331,443,311,442,310,417,299,409,299,455,272,462,249,453,227,459]],"puzzle":[[409,445,459,351,679,370,652,417,672,431,688,413,709,423,719,442,696,460,673,451,657,449,646,478,435,460,413,461]]},"colors":{"red":[[114,153,119,131,137,121,153,124,153,107,166,97,192,98,209,108,211,122,233,111,251,116,261,132,254,147,265,165,264,182,251,198,235,204,226,218,204,219,186,229,169,230,153,218,143,204,127,195,116,183]],"yellow":[[288,173,302,155,287,138,314,137,308,121,333,133,337,112,351,122,367,110,376,133,397,115,395,139,423,132,413,153,430,151,414,172,426,183,405,189,416,205,391,202,390,222,370,211,358,230,344,211,332,224,326,206,304,210,311,191,287,190,298,178]],"blue":[[449,163,449,141,459,126,475,117,495,116,516,113,539,113,555,119,573,131,578,143,577,162,582,174,574,184,552,194,534,201,509,207,488,202,471,196,455,183]],"orange":[[597,207,602,183,611,163,620,153,608,143,605,127,619,123,645,138,658,153,669,122,674,114,688,113,702,129,704,147,728,127,744,130,749,144,735,159,752,168,759,185,760,212,747,202,740,188,715,183,704,199,702,215,687,230,678,225,667,204,648,190,626,186,610,201,603,210]],"pink":[[106,328,119,316,122,303,137,296,145,286,166,281,185,279,211,284,224,281,240,289,253,303,253,317,265,328,272,346,267,358,271,372,255,385,235,395,209,399,187,393,169,400,148,394,126,386,119,371,109,360]],"purple":[[298,336,297,319,305,303,322,292,343,288,360,290,378,282,401,289,420,298,436,318,437,335,427,348,436,361,430,378,416,389,414,398,394,410,376,414,350,409,333,400,314,385,307,371,314,355]],"black":[[630,287,646,299,649,281,661,279,666,292,676,280,689,273,708,277,719,287,728,279,744,287,751,300,767,299,761,317,749,344,729,365,707,377,684,378,664,371,648,354,639,329]],"green":[[273,386,296,382,315,394,336,415,341,453,328,453,314,434,295,428,282,409],[345,452,348,429,367,415,390,412,417,417,410,429,396,438,365,440,353,454]]},"fruits":{"apple":[[110,177,113,152,125,136,147,128,177,131,186,144,199,124,207,107,203,104,190,114,188,133,208,128,228,137,239,151,243,177,239,209,229,231,215,242,193,246,177,241,158,245,139,237,126,220,117,200],[120,110,136,98,161,93,178,96,192,105,176,121,148,125,119,125]],"banana":[[258,193,260,181,272,180,292,190,315,193,336,191,351,180,366,161,379,141,383,117,397,115,402,128,401,144,411,167,410,189,401,209,384,225,363,235,337,239,312,234,288,224,267,208]],"grapes":[[424,180,430,164,442,153,447,140,458,132,472,133,482,125,494,134,503,117,504,104,516,93,529,92,519,103,512,114,533,109,544,98,554,104,571,109,581,120,591,138,579,135,581,159,571,177,567,193,559,206,542,211,537,222,520,228,500,226,486,236,467,227,451,240,437,234,433,220,442,207,430,197]],"strawberry":[[619,169,623,147,638,135,659,132,650,121,667,123,675,115,688,127,707,122,704,132,732,142,713,148,732,163,714,170,724,189,713,209,697,226,678,234,655,236,636,231,624,219,619,196]],"watermelon":[[76,292,257,259,267,282,274,307,270,333,260,354,245,370,220,386,188,398,156,398,124,388,98,373,79,357,69,336,67,319]],"pear":[[353,267,357,253,366,250,370,254,367,268,390,274,401,289,409,316,419,346,415,370,402,387,381,399,358,404,330,402,306,390,294,372,291,352,298,332,311,316,320,287,332,274],[370,253,397,253,419,265,433,280,432,312,413,300,393,287,380,269]],"pineapple":[[469,279,481,267,464,254,485,252,500,257,486,240,515,249,498,221,526,246,538,210,547,237,560,220,576,210,566,241,589,236,573,252,598,248,584,269,592,285,571,286,584,302,585,324,590,350,584,377,571,396,552,409,528,416,503,412,479,403,467,386,459,362,460,337,467,309,484,293,471,296]],"cherry":[[622,348,633,335,650,328,665,294,680,270,681,259,689,258,694,265,719,272,739,280,761,300,765,322,742,317,723,305,704,284,692,271,694,287,707,311,719,332,735,328,749,335,761,351,760,371,746,389,726,399,706,398,691,389,676,396,654,396,636,383,626,371]]},"body":{"hair":[[347,113,357,95,376,85,382,72,399,61,417,61,435,68,444,61,460,67,477,80,484,94,484,110,477,121,465,103,453,94,437,95,421,107,408,109,400,117,392,130,388,153,378,143,369,136,361,130,350,126]],"eyes":[[405,121,409,111,420,108,429,112,433,121,429,129,418,131,411,128],[447,117,451,108,461,106,467,113,470,123,463,128,453,126]],"nose":[[432,125,440,122,447,126,451,133,446,137,435,137,430,132]],"mouth":[[419,140,434,146,446,145,459,138,458,152,449,162,437,166,426,159,420,151]],"ears":[[373,140,381,136,389,140,396,151,402,160,395,169,385,165,376,157]],"hands":[[263,203,265,196,278,185,290,181,282,171,284,166,293,171,303,181,315,180,327,185,328,201,311,201,298,196,277,209,271,208,285,198,267,206],[559,149,573,140,574,130,585,124,587,115,592,111,596,122,610,121,626,128,639,132,642,137,637,141,619,140,610,146,598,146,577,158,562,160]],"tummy":[[413,200,430,192,448,200,462,195,480,202,497,193,514,212,519,255,529,274,506,286,492,290,482,266,468,278,441,283,419,278,425,258,419,238]],"feet":[[284,409,286,395,306,380,326,361,343,366,345,382,328,396,315,414,307,428,299,433,291,430,283,418],[442,416,468,423,460,447,465,461,468,474,480,482,481,490,474,495,460,494,447,487,440,478,429,472,425,465,427,457,437,441]]},"family":{"daddy":[[77,363,84,327,98,292,92,274,96,237,117,198,136,169,165,150,197,133,200,108,196,91,201,65,218,47,216,38,239,30,255,22,280,23,300,30,310,48,305,64,310,86,300,115,283,132,288,142,308,151,324,166,331,210,309,245,303,277,267,295,232,289,217,303,212,327,238,338,232,354,222,356,212,346,202,343,185,325,174,313,164,327,173,353,190,385,177,407,145,416,133,435,111,445,92,438,81,429,68,425,65,402],[98,293,114,297,137,304,154,313,173,326,201,339,221,338,231,347,237,360,227,364,213,353,216,365,204,360,192,351,170,349,140,334,109,317]],"mommy":[[306,116,314,96,332,80,354,60,373,54,394,56,416,70,428,91,436,103,431,116,437,134,430,155,419,174,403,189,409,209,399,233,397,267,405,282,421,304,414,331,399,352,385,376,380,407,357,436,337,449,320,436,318,408,303,384,294,350,294,306,306,266,305,240,312,216,326,191,339,183,327,171,314,151],[332,236,345,240,349,258,361,271,376,277,404,270,423,273,432,284,423,300,405,313,374,316,350,307,332,289,324,268]],"baby":[[394,181,394,163,400,150,413,137,432,132,452,132,468,142,478,155,485,171,488,192,478,208,481,225,467,239,454,240,434,235,415,244,401,238,393,225,388,205],[439,199,459,190,472,184,480,186,478,195,465,207,457,218,443,217]],"grandma":[[477,142,480,116,491,92,506,72,524,57,550,52,571,59,586,73,597,93,603,116,595,142,579,160,575,177,588,189,608,209,627,226,636,258,621,292,610,324,590,352,598,384,579,418,543,422,506,417,481,389,469,356,472,315,467,282,472,239,486,209,507,184,512,170,495,161]],"grandpa":[[587,63,601,40,622,28,647,24,675,27,704,42,717,55,718,74,704,85,712,112,703,138,680,154,681,168,709,153,727,152,746,164,759,187,771,222,778,257,775,292,766,326,774,360,772,396,765,422,768,437,758,449,727,451,708,439,693,411,687,378,666,353,648,325,633,293,638,270,627,245,635,229,618,208,600,199,594,183,612,173,622,158,605,143,598,119,598,91]],"brother":[[167,433,175,413,191,399,198,379,191,356,185,332,184,305,183,279,190,248,202,233,215,223,228,208,251,204,275,208,300,224,314,244,322,268,319,296,313,316,324,343,336,373,337,404,350,422,351,440,340,454,305,465,277,467,255,463,216,477,196,475,193,466,181,458,168,443]],"sister":[[327,391,340,378,345,350,356,325,369,301,383,285,401,280,418,278,448,280,472,290,492,310,506,332,515,351,520,384,519,413,523,438,509,449,496,449,488,464,472,464,460,458,449,455,437,464,419,463,408,453,385,459,363,455,351,445,350,432,337,422,331,407]],"friend":[[524,420,528,388,530,357,535,329,528,302,527,278,539,252,552,235,569,222,595,218,619,226,643,240,653,259,659,283,653,307,644,329,663,357,666,384,683,394,701,405,711,424,706,445,689,459,673,465,661,468,639,467,617,463,597,469,581,467,564,470,546,466,532,456,522,440]]},"food":{"milk":[[124,263,124,199,130,163,144,132,145,117,137,112,137,100,152,96,174,96,191,103,191,112,184,116,184,134,199,165,208,190,211,226,211,262,205,274,184,279,155,280,136,275]],"water":[[221,202,231,195,259,193,286,197,292,202,287,277,280,287,264,289,242,287,229,281]],"cake":[[312,216,310,184,311,164,325,149,329,135,341,128,356,137,359,147,358,115,357,109,364,88,369,109,367,114,371,145,384,142,383,113,381,108,388,87,394,109,391,116,395,140,408,137,408,113,406,107,413,79,419,109,416,115,418,141,434,148,433,114,431,105,439,85,446,106,442,113,444,151,449,131,460,127,473,137,475,150,488,158,493,176,490,220,477,234,447,241,412,243,372,241,343,234,320,225]],"ice cream":[[532,161,529,147,537,132,550,121,566,116,583,117,599,126,609,142,611,158,617,171,614,186,603,195,594,225,573,271,567,276,552,245,538,202,532,193,526,183,527,172]],"cookie":[[635,267,639,254,650,244,670,238,694,236,714,243,731,255,738,269,736,288,723,298,697,299,676,297,650,293,639,282]],"bread":[[99,350,104,330,121,313,143,301,168,292,187,288,204,291,224,291,249,300,266,316,282,337,289,356,283,370,266,379,238,382,195,385,156,384,124,377,108,365]],"egg":[[341,347,345,331,356,318,371,314,386,317,396,326,402,337,424,330,442,332,453,342,457,356,451,371,439,381,426,386,408,384,395,379,390,376,378,381,359,378,347,368,342,358]],"rice":[[482,316,487,307,501,299,512,290,536,284,560,282,583,286,604,289,624,300,639,307,646,319,641,352,632,373,614,391,588,401,586,405,557,407,535,403,513,392,496,374,485,350]]},"clothes":{"pants":[[209,143,269,144,270,182,274,210,268,286,263,294,243,293,237,216,232,232,231,293,207,294,204,281,206,211]],"dress":[[281,148,287,141,302,137,312,145,322,148,337,139,353,138,365,151,368,165,357,176,344,174,344,194,362,217,378,240,392,270,407,303,400,313,387,314,379,322,361,323,342,323,333,325,312,324,294,323,278,320,264,314,257,307,265,286,278,259,285,238,297,217,308,194,308,173,295,175,285,168]],"shirt":[[367,147,377,133,395,125,411,144,427,126,442,133,452,149,461,173,455,184,442,177,444,229,429,234,388,233,381,227,379,179,366,184,363,175]],"jacket":[[456,153,470,138,484,129,495,146,506,130,520,137,531,147,538,177,542,201,544,230,524,236,521,222,518,240,493,245,470,243,460,234,463,219,451,220,450,184]],"pajamas":[[539,149,548,137,565,127,577,142,592,129,608,141,616,152,621,177,625,224,612,231,610,313,583,319,577,269,574,317,545,317,541,232,533,229,533,195],[552,226,580,229,606,227,609,258,609,316,583,318,576,270,573,318,544,317,544,253]],"hat":[[228,384,232,374,248,369,248,354,256,347,276,343,296,346,308,356,313,371,328,378,337,389,334,398,323,403,308,404,322,413,320,418,300,412,290,402,283,415,270,423,267,414,271,402,245,402,233,395]],"shoes":[[348,382,353,369,364,352,376,348,387,353,386,365,397,352,410,348,420,355,420,371,416,386,409,394,397,397,383,394,380,389,369,395,356,394,348,389],[432,385,439,371,445,356,455,349,468,350,476,359,476,372,484,354,495,350,502,355,507,369,504,385,499,395,486,398,475,394,470,387,463,395,447,396,436,391]],"socks":[[518,388,532,375,539,350,545,348,559,349,564,354,557,382,549,397,537,402,526,401,520,397],[550,390,563,378,570,352,581,347,592,349,596,353,592,382,582,396,569,404,555,402,550,398]]},"home":{"light":[[359,59,369,53,376,43,374,37,381,31,377,22,377,17,384,10,394,10,400,17,400,26,397,31,403,35,403,43,411,51,420,60,418,66,411,67,410,87,402,99,396,102,394,111,387,113,383,105,377,102,369,94,365,78,365,67]],"door":[[620,123,623,99,634,77,653,58,675,48,694,46,713,46,735,53,754,72,763,98,763,278,619,278]],"bed":[[29,356,30,232,29,222,35,211,28,210,38,209,49,209,58,218,57,230,63,242,93,229,132,219,186,210,221,210,230,234,245,225,269,223,298,231,332,242,372,262,388,288,390,315,376,327,350,337,337,353,308,365,278,374,251,389,223,403,190,396,156,383,122,374,91,361,71,354,56,352,54,378,35,380],[235,206,237,135,244,125,239,117,241,108,251,104,260,110,261,117,257,125,264,136,261,148,278,128,295,121,316,119,335,125,358,143,380,157,381,143,388,138,382,132,382,126,389,121,400,122,406,131,400,139,406,144,405,267,391,261,380,240,368,231,373,202,379,174,355,165,332,160,298,157,266,159,248,171],[227,215,240,177,252,164,270,158,296,157,327,161,353,164,377,174,369,204,356,231,330,232,294,224,256,218]],"chair":[[220,289,219,277,226,274,238,281,249,303,257,398,247,426,237,398,229,344],[242,280,258,263,276,255,294,255,322,270,331,285,327,303,304,294,284,293,263,300,247,312],[261,299,273,297,282,380,269,387],[292,294,306,294,312,378,298,382],[327,255,336,251,345,257,350,279,349,385,334,388,327,288],[244,410,255,397,284,385,312,379,350,383,371,386,391,393,410,405,420,417,422,438,408,450,353,464,298,455,260,442,245,433],[250,441,271,448,264,483,256,519,239,519,240,506],[328,462,352,463,352,533,329,533],[385,456,404,451,420,506,411,514,399,508],[268,472,328,490,328,503,265,486],[352,487,394,475,400,487,352,503]],"cup":[[448,267,452,258,475,254,502,253,529,255,542,260,547,268,549,276,560,270,569,271,576,281,574,297,565,311,549,321,542,339,530,348,508,352,485,353,465,347,455,338,450,322],[549,286,551,279,565,279,568,287,563,302,551,309]],"bowl":[[620,294,626,286,649,282,682,281,712,283,732,288,736,294,733,318,727,334,715,346,699,352,702,357,662,358,652,354,637,344,625,328]],"spoon":[[529,364,536,358,551,352,575,341,586,330,601,326,612,329,616,336,612,343,601,349,587,350,559,366,543,374,534,375,528,371]],"table":[[388,350,391,332,405,318,429,306,450,299,482,295,522,292,578,288,635,286,694,286,738,292,768,304,784,321,791,342,790,359,779,379,759,391,750,432,736,438,726,431,718,411,641,418,632,434,639,454,634,471,620,482,643,485,661,498,677,518,686,533,659,533,642,512,612,506,597,517,588,533,532,533,538,517,551,500,574,484,580,481,569,470,577,449,575,420,477,413,467,430,460,440,442,440,439,398,419,389,401,379,390,365]]},"vehicles":{"train":[[91,133,101,126,102,113,112,102,124,98,124,87,134,87,141,98,151,98,150,85,162,85,169,99,175,99,181,94,223,93,230,98,259,98,269,101,303,101,315,107,344,111,352,117,353,140,91,146]],"airplane":[[462,49,481,42,464,22,474,19,501,30,524,26,543,18,573,12,592,9,610,13,619,20,618,30,607,39,588,47,567,54,560,63,533,70,515,76,511,70,524,57,496,60,485,68,475,67,473,61,489,56,462,56]],"bus":[[203,239,203,208,211,185,222,177,244,174,264,177,280,176,316,179,328,188,332,208,331,240,318,245,314,253,301,256,288,254,281,248,259,252,255,262,240,263,232,254,214,254,205,248]],"car":[[21,274,29,255,42,242,50,226,63,218,83,211,115,211,137,218,151,233,156,244,166,256,170,277,164,291,154,292,149,301,138,302,132,291,110,294,107,303,91,305,80,300,48,300,30,293]],"truck":[[601,253,600,205,611,194,636,191,695,192,712,202,726,206,735,217,742,234,750,250,750,263,740,271,722,272,717,282,700,282,692,273,673,275,667,269,651,269,646,273,633,269,630,263,615,262,605,255]],"boat":[[328,313,347,318,352,302,359,296,381,296,387,288,381,284,381,279,441,276,441,254,446,250,447,256,474,263,467,269,450,267,450,280,454,285,450,294,450,309,480,310,495,310,498,316,502,327,498,343,484,354,454,362,409,366,375,365,348,355,338,346]],"bicycle":[[137,419,141,405,150,396,167,392,179,395,190,386,189,379,170,380,170,371,181,369,195,375,207,377,206,358,195,356,192,351,220,354,228,364,240,358,242,351,249,353,253,362,268,369,271,374,271,396,261,400,270,409,277,427,275,446,264,463,248,470,231,470,218,465,207,451,204,438,197,440,191,446,181,448,172,457,159,460,147,453,140,441]],"fire truck":[[540,407,544,370,556,345,570,338,568,332,574,324,587,323,595,326,608,323,620,327,623,322,601,316,595,309,606,302,631,303,651,310,682,315,714,322,736,330,748,334,751,341,753,351,756,407,745,412,739,425,727,432,713,429,705,415,671,427,663,442,647,446,634,440,629,432,597,437,590,446,574,448,562,441,546,437,539,430]]},"nature":{"sun":[[69,89,73,69,85,53,101,44,120,42,141,43,160,53,174,72,178,93,173,113,163,131,145,143,126,146,105,143,87,135,74,118,70,104]],"cloud":[[248,132,249,112,260,100,277,94,281,80,295,75,311,75,322,58,342,50,357,51,369,60,377,72,387,72,402,83,405,96,420,95,431,104,441,109,447,122,442,136,431,145,412,151,374,153,350,150,319,151,285,147,265,146,251,140]],"rain":[[279,171,286,152,292,170,289,178,284,179],[298,194,306,174,311,193,309,200,303,202,299,199],[313,164,319,148,324,165,321,172,316,171],[318,213,325,198,331,213,327,220,322,220],[338,177,344,161,350,178,347,184,342,183],[347,202,354,186,361,202,359,209,352,210],[354,166,360,150,367,169,363,173,358,173],[376,191,381,174,388,190,385,199,378,199],[389,154,394,145,400,159,397,167,392,167],[392,208,398,195,402,211,399,217,394,216],[403,177,410,159,416,178,413,185,407,186]],"moon":[[595,81,568,84,550,93,535,107,528,126,531,147,543,162,559,169,576,172,590,165,602,154,590,157,575,155,562,148,553,138,550,123,555,108,565,96,581,88]],"star":[[638,150,645,166,662,169,649,182,651,199,636,190,621,198,624,181,610,170,628,167]],"tree":[[670,263,689,235,678,210,690,178,685,160,689,135,677,112,670,90,653,68,631,60,604,49,575,34,555,18,550,0,568,0,579,12,604,24,635,39,669,55,690,53,679,26,663,6,680,0,693,20,713,49,728,32,741,0,761,0,752,23,742,48,765,26,788,11,800,0,800,33,783,56,773,88,782,105,800,93,800,115,785,137,778,165,781,192,775,223,791,260,767,275,734,280,705,268,682,276]],"rainbow":[[309,267,326,246,347,229,373,216,396,206,421,202,453,202,481,211,506,224,529,241,550,262,559,281,536,290,522,273,505,259,485,248,461,241,438,237,414,239,390,247,368,257,350,270,333,288,311,285]],"flower":[[558,365,572,349,592,331,606,315,597,298,603,286,614,278,630,275,650,281,664,293,678,274,695,268,715,267,728,274,737,286,740,306,750,318,759,337,762,358,752,368,737,370,723,366,717,380,704,392,685,403,668,406,654,422,645,424,632,412,624,402,609,390,592,388,577,385,561,383]]},"op_ar":{"farm":[[0,157,67,81,144,64,145,48,139,48,160,26,176,25,198,42,190,48,189,70,209,60,229,59,258,95,251,89,250,77,261,66,279,60,297,63,309,74,315,92,311,102,310,229,271,243,269,247,25,247,17,239,20,205,12,190,12,165]],"star":[[435,40,460,38,473,16,483,38,510,41,491,56,499,83,474,70,450,83,455,59]],"park":[[510,266,509,257,521,252,531,236,548,215,563,204,566,158,557,153,558,147,600,117,610,112,651,141,655,153,647,159,647,202,658,207,671,165,694,158,741,159,758,156,766,161,768,194,780,263,769,267,754,183,750,174,746,232,737,243,722,249,712,243,714,233,720,229,724,236,735,236,737,170,704,171,700,233,707,240,697,245,686,243,677,238,678,230,682,232,688,236,693,234,695,173,682,175,660,252,674,268,657,267,637,237,632,266,615,268,610,258,568,265,557,269,527,269]],"car":[[207,367,215,359,216,331,226,308,240,271,261,242,286,231,320,224,372,224,406,232,434,248,448,269,457,297,464,287,474,284,479,294,479,305,490,310,509,319,523,335,530,353,533,380,529,399,520,404,511,420,497,429,479,429,465,417,445,411,374,412,366,430,350,439,332,436,317,424,313,411,270,399,268,412,254,421,237,418,227,403,222,383,212,382,208,375]]},"op_ae":{"mane":[[252,119,267,104,267,93,281,76,294,63,296,44,321,32,311,20,335,27,351,11,378,8,398,2,423,3,452,9,470,21,488,31,504,44,515,68,527,84,543,96,532,104,541,122,535,145,528,164,517,179,495,192,472,197,455,194,443,207,424,201,402,190,379,194,361,182,342,186,320,178,299,180,284,168,269,173,261,157,259,136]],"cape":[[48,181,59,156,79,139,111,126,137,117,153,120,175,132,190,151,207,165,226,156,244,152,268,157,293,167,319,179,354,178,388,188,422,185,451,187,473,186,496,180,513,190,521,210,514,230,506,238,513,251,508,266,495,283,482,286,469,271,440,253,409,244,383,248,353,256,335,265,313,277,296,294,273,296,258,306,237,315,219,310,214,291,191,294,167,289,147,282,140,272,141,257,124,254,109,247,98,251,90,252,81,245,82,220,90,200,72,175,48,188]],"tape":[[370,455,395,443,419,428,439,409,452,381,463,344,477,291,489,260,506,236,524,227,547,223,585,224,620,224,637,232,612,230,588,241,572,267,559,298,550,337,545,373,547,400,558,419,576,427,553,443,535,441,511,460,488,478,459,479,428,469,398,462],[588,241,612,230,637,232,653,250,664,279,667,311,663,345,654,382,644,411,629,436,611,449,589,454,559,449,535,441,555,413,572,409,591,405,609,387,623,363,633,328,633,296,626,277,614,266,601,264,590,270,578,285,569,307,557,337,550,373,545,369,550,337,559,298,572,267]],"cane":[[640,166,646,146,657,131,674,120,697,117,715,124,728,141,733,160,730,180,725,202,724,222,716,242,710,271,702,309,694,346,687,383,678,424,676,451,683,455,680,477,649,474,651,451,658,447,661,419,671,376,680,333,689,287,699,245,703,220,709,196,713,176,712,155,705,143,693,140,679,143,669,156,664,179,661,186,648,185,641,178]]}})
+const foreground318=Object.freeze({
+ pets_farm:['horse','cow','sheep','pig','cat','dog','duck','chicken'],
+ wild_animals:['giraffe','elephant','zebra','monkey','hippo','tiger','lion','bear'],
+ sea_animals:['whale','dolphin','turtle','fish','shark','crab','octopus','starfish'],
+ op_a:['alligator','apple','ant','ax'],op_at:['cat','rat','hat','bat'],
+ op_b:['bed','bear','bird','banana'],op_c:['cup','cake','cat','car'],
+ op_bl:['clock','club','blanket','black'],
+ colors:['green','red','yellow','blue','orange','pink','purple','black'],
+ body:['tummy','hair','ears','hands','feet','eyes','nose','mouth'],
+ family:['daddy','mommy','grandpa','grandma','baby','brother','sister','friend'],
+ toys:['kite','balloon','bubbles','ball','teddy bear','doll','blocks','puzzle'],
+ clothes:['pants','shirt','dress','jacket','pajamas','hat','shoes','socks'],
+ home:['bed','door','light','table','chair','cup','bowl','spoon'],
+ nature:['tree','sun','cloud','rainbow','moon','star','flower','rain'],
+ op_ar:['farm','park','star','car'],op_ae:['mane','cape','tape','cane']
+})
+function polyHit318(poly,x,y,sx,sy){
+ let inside=false,edge=Infinity
+ for(let i=0,j=poly.length-2;i<poly.length;j=i,i+=2){
+  const ax=poly[j]*sx,ay=poly[j+1]*sy,bx=poly[i]*sx,by=poly[i+1]*sy
+  if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside
+  const dx=bx-ax,dy=by-ay,tt=dx||dy?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy))):0
+  edge=Math.min(edge,Math.hypot(x-ax-tt*dx,y-ay-tt*dy))
+ }
+ return {inside:inside||edge<.01,edge}
+}
+// A real tap is resolved against the visible object, not whichever overlapping invisible
+// hit button received the event. The full painting is clickable; scenery is not an answer.
+// 48×48 bit-packed alpha occupancy grids derived from the actual 104 CDN WebP cards.
+// Geometry metadata only, not embedded images; remote WebP stays the sole artwork.
+const cardRegions318=Object.freeze({"alligator":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf8AAAALj//gAAAf///wAAAf///4AAA////+AAH/////AAP/////gD//////wD//////wH//////4H//////4D//////4D//////4B//////4APzv///4AAAPz8P4AAAOAAP4AAAAAAP4AAAAAAH4AAAAAAH4AAAAAAH4AAAAAAHwAAAAAAPwAAAAAAfwAAAAAA/gAAAAAA/gAAAAAD/AAAAAAP/AAAAAA/+AAAAAA/8AAAAAD/4AAAAAH/wAAAAAP+AAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","ant":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAD/AAAAAADBgAAAAAAA4AAAAAAAIAAAAAAAMAAAAAABEAAAAAAfkAAAAAAw0AAAAABgWAAAAABgWAAAAABAaAAAAABAPAAPwADAPgA/4AAB/gB/8AAD/3D/+AAD//n//AAD//3//AAD/////gAD/////gAH/////wAH/////wAH/////wAH/////wAH+////wAH9////wAH58f//gAHx8d//AACB8c/+AAAD8cH4AAAD8OAAAAAD8OAAAAAD4OAAAAAf4GAAAAAdIDAAAAABYDAAAAADYDAAAAAOYBwAAAANwBwAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","apple":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAAMP+AAAAAMf+AAAAAO/8AAAAAG/8AAAAAH/4AAAAAD/wAAAAA7/wAAAAH//4AAAAP//8AAAAf//+AAAA///+AAAA////AAAB////AAAB////AAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////AAAB////AAAB////AAAB////AAAA///+AAAA///+AAAAf//8AAAAP//4AAAAH//4AAAAD//gAAAAB//AAAAAAQcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","ax":"AAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAcAAAAAAA+AAAAAAB/AAAAAAD/AAAAAAD/gAAAAAH/gAAAAAP/gAAAAAP/wAAAAAf/wAAAAAf/4AAAAA//8AAAAA//8AAAAB/9+AAAAB/8/AAAAB/4fgAAAB/4fwAAAB/4PwAAAA/wH4AAAAfwD+AAAAfwD/AAAAPgB/gAAAHgA/wAAAAAAf4AAAAAAP+AAAAAAD/AAAAAAB/gAAAAAA/wAAAAAAf8AAAAAAP+AAAAAAH/AAAAAAD/gAAAAAB/wAAAAAA/wAAAAAAf4AAAAAAf4AAAAAAP8AAAAAAH8AAAAAAD8AAAAAAB8AAAAAAB4AAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAA","banana":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAcAAAAAAA+AAAAAAA/AAAAAAA/AAAAAAB/AAAAAAB/gAAAAAB/gAAAAAB/wAAAAAB/wAAAAAB/wAAAAAA/4AAAAAA/4MAAAAA/8/AAAAA/8/gAAAA///wAAAA///wAAAAf//4AAAAf//4AAAH///8AAAP///8AAAf///8AAAf///+AAA////+AAA/H//+AAB+H//+AAB8D//+AAB8B///AAB4B///gAB4A///4AB4A///8AB4A///+ABwAf///ABwAf///gAwAf///gA4AP///wAYAP///wAAAHz//gAAAH4//AAAAD8HwAAAAB4AAAAAAAwAAAAAAAAAAAAAAAAAAA","bear":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+AAAAAAf/gAAAA///wAAAH///4AA/v///8AB/////8AA/////+AA/////+AA/////+AA//////gD//////wD//////wD//////wD//////gB//////AB//////AA//////AAP/////AAB/////AAAf////AAAf////AAAf///+AAA/f//+AAA/P//+AAA/H/n+AAA/H8H/gAA/D8H/wAB+D8H/4AB+B8D/4AB8B8D/4AB8A8Dx4AB4A8Px4AD4H8fx4APwP8fgwAPwP8PAgAPgP4OAAADAHQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","bed":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAADgAAAAAAD/gAAAAAD/4AAAAAD/8AAAAAD/+AAAAAD//AAAAAD//gAAAAD3/gAAAADh/8AAAADA/8EAAACAf8OAAAAAP8OwAAeAH8P+AH8AD8P/H/+AD4P////AA4P////gD4P////wH4P////wPwH////8PwH////+fwH/////fwH//////wH//////gH//////gH//////gH//////gH//////gH//////gH//////gH//////gH/////7gDf////DgDH///+BgAD///wBAAA//+AAAAAf/4AAAAAH/AAAAAAHwAAAAAAGAAAAAAAGAAAAAAAGAAAAAAAAAAAAA","bird":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAMAAAAAAAeAYAAAAAeYYAAAAA/Y4AAAPg+d/AAAfx+9/AAA/5///AAA/7///AAB/////wAB/////wAB/////wAD/////gAD/////AAD////+AAD////8AAB////4AAA////gAAA///+AAAA///8AAAA///8AAAA///4AAAA///4AAAAf//4AAAAf//wAAAAf//wAAAAP//gAAAAP//gAAAAH//AAAAAH/+AAAAAD/8AAAAAB/+AAAAAA/+AAAAAAH+AAAAAAD8AAAAAAD4AAAAAAD4AAAAAAPwAAAAAAPwAAAAAADwAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAA","box":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAD/8DwAAAf/8H+AAAP/+H/gAAf//P/8AA///P/+AAf////+AAP////8AAP////8AAH////8AAD////4AAD////4AAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAD////wAAB////gAAAP//+AAAAD//wAAAAA/+AAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","car":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAH/wAAAAAf/8AAAAA//+AAAAB///gAAAf///wAAAf///4AAAf///8AAAf////AAB/////AAH/////AAP/////AA//////AB//////gB//////AD/////+AD/////8AH/////4AH/////4AH/////4AH/////wAH////3wAH////ngAH///+CAAD///4AAAD///wAAAB///AAAAA///AAAAAf//AAAAAP/+AAAAAH5+AAAAAAA8AAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","cat":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAA+AAAAAAB+AAAAAAB/AAAAAAD3AAAAAADiAAAAAcDgAAAAD8DgAAAAf8BwAAAH/8B/AAAH/8A/wAAH/8A/4AAH/8AP4AAD/8AA4AAD//AA8AAD/+AAcAAD///gcAAD///8cAAD////8AAD////8AAB////4AAB////4AAH////4AAD////4AAG3///wAABn///wAABH///wAAAH///wAAAH///wAAAH///wAAAH///wAAAH///wAAAH///wAAAPcAfwAAAPcAfwAAAOcAdwAAAeOA9wAAAeOB5wAAAcOA7wAAAAcABgAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAA","computer":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAB/gAAAAAH/gAAAAAf/gAAAAA//gAAAAD//gAAAAD//wAAAAD////AAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////gAAD////AAAD////AAAD////AAAD////AAAD////AAAD////AAAD/v//AAAD/AP/AAAD+AfAAAAAcAfAAAAAAAfAAAAAAfgAAAAAA//gAAAAB//8AAAAB//9gAAAB//7wAAAAD/7wAAAAAPzgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","cup":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAH/8AAAAAf//AAAAA///gAAAB///gAAAD////AAAD////gAAD////wAAD////wAAD////4AAD////4AAD////4AAD////4AAD////4AAD////4AAD////wAAB////wAAB////gAAB////AAAB///+AAAB///wAAAA///AAAAA///AAAAA///AAAAAf/+AAAAAP/+AAAAAH/8AAAAAD/4AAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","desk":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAD///gAAf////+AA//////gA//////gA//////gA//////gAf/////gAf/////AAf/////AAf/////AAf/////AAP/////AAP/////AAP/////AAP////3AAO///8HAAOf/48HAAOPwA8HAAOPAAcHAAOPAAcHAAOPAAcHAAOPAAcHAAOPAAcHAAOPAAcHAAOPAAcHgAOPAAYHgAGPAAYHgAAHAAYHgAAHAAAHgAAHAAAHgAAHAAADgAAHAAADAAAHAAAAAAAHAAAAAAAHAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","dog":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAP8AAAAAAf+AAAAAAf+AAAAAA//AAAAAB//gAAAAB//gAAAAB//AAAAAA//AAAAAA//AAAAAAf/wAAAAAf/8AAAAAH///4AAAD///+AAAD////wAAD/////4AB/////8AB/////4AB////vwAB////nwAB////jAAB////gAAB////wAAB////wAAA////wAAA////wAAAf///wAAAf///wAAAf///wAAAP4D/wAAAP4A/wAAAP4AfwAAAf4AP4AAAfwAP4AAAfwAP4AAAfwAP4AAA/wAP4AAB/gAO4AAA/AAe4AAAfAAP4AAAOAAB4AAAGAAB4AAAAAAAAAAAAAAAAA","doll":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAPwAAAAAAf4AAAAAA/8AAAAAB/8AAAAAB/8AAAAAB/+AAAAAD/+AAAAAD/+AAAAAD/+AAAAAj/+AAAABz/+AAAABz/+AAAADz/+AAAAB///gAAAAf//gAAAAf//gAAAAP//gAAAAH//gAAAAH//AAAAAB/+AAAAAB/4AAAAAB/4AAAAAH/4AAAAAf/4AAAAA//8AAAGD//8AAAfv//8AAAf///8AAAf///8AAAf///8AAAP4P/8AAAAA//8AAAAf//8AAAA//j8AAAA/+AAAAAA/wAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","duck":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAHwAAAAAAPwAAAAAAP4AAAAAAf4AAAAAD/4AAAAAD/4AAAAAB/4AAAAAA/4AAAAAAH4AAAAAAD4AAAAAADwAAAAAAHwAAAAAAGQAAAAAAPgAAAAAAP3wAAAAAP/8AAAAAf//AAAAAf//gAAAAf//wAAAAf//4AAAAf//+AAAAf///8AAAf///4AAAP///wAAAP///gAAAH///gAAAD///AAAAB//8AAAAA//wAAAAAP+AAAAAADMAAAAAADGAAAAAABGAAAAAADGAAAAAADGAAAAAACGAAAAAB/8AAAAAB/8AAAAAB98AAAAABhwAAAAAAAAAAAAAAAAAAAAAAAAAAA","egg":"AAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAPwAAAAAAf4AAAAAA/8AAAAAB/2AAAAAD/AAAAAAD/AAAAAAH/AgAAAAH/AgAAAAP/AwAAAAP/AwAAAAP/gwAAAAf/k4AAAAf/14AAAAf//4AAAAf//8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAA///8AAAAf//8AAAAf//4AAAAf//4AAAAP//4AAAAP//wAAAAH//gAAAAH//gAAAAD//AAAAAB/+AAAAAAf4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","elbow":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAf///gAAB////wAAD////wAAD////4AAH////4AAH////4AAH////4AAP////4AA/////4AB/////4AB/////4AB/////4AB3////4AAH////4AAH////4AAH////4AAH////4AAH////4AAH////4AAH////4AAH////wAAH////wAAH////4AAH////4AAH////4AAH////4AAH////4AAH////4AAH////4AAH////4AAD////4AAD////4AAD////4AAD////wAAB////wAAA////gAAAf4P/AAAAPgP+AAAAAAPsAAAAAAP8AAAAAAGwAAAAAAAAAAAAAAAAAAAAAAAAAA","elephant":"AAAAAAAAAAAAAAAAAAAAAAAAAAH/PwAAAA///4AAAB///+AAAB////AAAB////gAAD////gAAD////wAAD////4AAH////4AAP////4AAP////8AAf////8AAf////8AA/////8AD/////8AH/////+AH/////+AD/////+AB/////+AB7f///+AB6P///+ABwH///+ABwH///+AB4D///+AB4H///+AB8D///2AA/D///2AAfz///2AAfj///gAAHD///gAAAD+//gAAAH+H/gAAAH+H/gAAAH+H/gAAAH+H/gAAAH+H/gAAAH+H/gAAAH+H/gAAAD+A/gAAAB/A/gAAAA8AeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","envelope":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAD/+AAAAH//+AAAH///+AAP////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////+AA/////4AA/////AAA///+AAAA///AAAAA//AAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","fan":"AAAAAAAAAAAAAAAAAAAEOAAAAAAP+AAAAAD//gAAAAH//+AAAAH///AAAA////AAAB////gAAB////4AAD////8AAD////+AAP////+AAf////+AA//////AA//////gA//////wB//////wB//////wD//////wH//////wH//////wH//////4H//////8H//////8H//////8B//////8A//////8Af/////4AH/////gAD////+AAA////8AAAf///wAAAB///AAAAAf/wAAAAAP/AAAAAAH+AAAAAAD4AAAAAAHwAAAAAAP4AAAAAAP8AAAAAAP8AAAAAAH8AAAAAAD8AAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAA","farm":"AAAAAAAAAAAAAAAAAAAAAAAAAA8AD/8AAH/////AAz////+ABj/////wD//////wD//////4H//////4H//////4H//////4H//////4H//////4H//////4H//////4H//////4H//////4H//////4H//////4H//////4H//////wD//////wD//////wD//////wD//////wD//////wH//////wH//////wH//////wH//////wH//////wH//////4H//////4H//////4H//////4H//////4D//////4D//////4D//////4B//////wB//////wA//////gAf/////AAP/gD/+AAD4AAHgAAAAAAAAAAAAAAAAA","fish":"AAAAAAAAAMAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAACABgAAAAAAPwAAAAAgf8AAAAAg/8AD/AAA/+AP/gAA//9//wAg/////4B2/////4D2////wAHx////wAHz////wAPz////4AP///+f+AH///+H/AH///+B/AD//+/A/gB//8eA/ww//4AAfww//3gAHwA///gAA4B///gAAQB///gAAAB///gAAAJ///gAAAN///gAAAD//fAAAAD//PAAAAD//GAAAAB/+AAAAAB/+AAAAAB/+AAAAAA/8AAAAAAf8AAAAAAP4AAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","fork":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAOAAAAAAAfgAAAAAAd4AAAAAA38AAAAAAb+AAAAABv/AAAAAA3/gAAAAA7/wAAAAAd/wAAAAAP/wAAAAAH/4AAAAAD/4AAAAAB/4AAAAAAf8AAAAAAP/AAAAAADvgAAAAAAHwAAAAAAD8AAAAAAB+AAAAAAA/AAAAAAAfwAAAAAAP4AAAAAAD8AAAAAAB+AAAAAAA/AAAAAAAfwAAAAAAP4AAAAAAH8AAAAAAD+AAAAAAA/AAAAAAAfgAAAAAAPgAAAAAADwAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","fox":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAA4AAAAAAAcAAAAAAAeAAQAAAAeAAYIAAAfAAYcAAAfAA8cAAAfAA8cAAAfgA/8AAAfgAf4AAA/gAf4AAB/gAf4AAD/AAf4AAH/AA/4AAH+AA/8AAP+AA//AAf8AA//wD/4AB//+//gAH////8AAD+f//4AAAAf//4AAAAf//4AAAAf//4AAAAP//4AAAAP//wAAAAP//4AAAAP//8AAAAP//8AAAAc4DuAAAAZwBuAAABxwBsAAADxgBsAAADjABsAAAAHADsAAAAHAHIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","gift":"AAAAAAAAAAAAAAAAAAAAAwAAAAAAB8AAAAAAD8AAAAAAP+AAAAAH//AAAAA///AAAAP///gAAB////wAAP////4AA/////8AA/////+AA//////AA//////gA//////wA//////wA//////wA//////wA//////wA//////wA//////wA//////gA//////gA//////gA//////gA//////gA//////gA//////gA//////gAf/////gAf/////gAf/////AAP////8AAP////wAAH///+AAAH///4AAAD///AAAAD//8AAAAB//gAAAAB/8AAAAAA/wAAAAAA+AAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","girl":"AAAAAAAAAAAADgAAAAAA/wAAAAAB/wAAAAAD/4AAAAAH/4AAAAAH/4AAAAAH/4AAAAAH/8AAAAAH/+AAAAAH/8AAAAAH/8AAAAHH/AAAAAHD8AAAAAHD8AAAAAHh4AAAAADh8AAAAAD3+AAAAAB//AAAAAB//gAAAAA//wAAAAAf/wAAAAAD9wAAAAAD84AAAAAD+4AAAAAD+4AAAAAD+4AAAAAD+4AAAAAD+4AAAAAH+4AAAAAH+AAAAAAP+AAAAAAf/AAAAAA//AAAAAA//gAAAAA//wAAAAA//gAAAAAf/AAAAAA5dAAAAAA4cAAAAABwcAAAAADwMAAAAADgOAAAAACAOAAAAAAAHAAAAAAACAAAAAAAAAAAAAAAAAAA","goat":"ABgAAAAAABgAAAAAABwAAAAAABwAAAAAAB4IAAAAAA94AAAAAB/4AAAAAD/4AAAAAD/wAAAAAH/AAAAAAH/gAAAAAP/gAAAAAf/wAAAAAf/wAAAAA//8D4AAA/////YAAf////8AAff///8AAHf////gAHf////AAHf///+AAHf///wAAHP///gAAGH///gAAAH///gAAAH///gAAAH///AAAAH///AAAAD///AAAAD///gAAAD8//gAAAD8A/gAAAD8AfgAAAD8AfgAAAD8AbgAAAD4AbgAAAH4AbgAAAH4A7gAAAH4A7gAAAH4A7AAAAP4B3AAAAP4A3AAAABwAHAAAABwAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","gorilla":"AAAAAAAAAAAAAAAAAAfAAAAAAAfgAAAAAA/wAAAAAA/wAAAAAB/4AAAAAB/8AAAAAB/+AAAAAB//AAAAAB//wAAAAB//4AAAAB//4AAAAB//4AAAAB//8AAAAB//8AAAAB//8AAAAA///AAAAAf//gAAAA///4AAAA///8AAAAf//8AAAAf//+AAAAf//+AAAAf//+AAAAf//+AAAAf///AAAAf///AAAAf///AAAAf///AAAAf///AAAAf/7/AAAAf/z/AAAAP/x/AAAAH/g/gAAAP/gfgAAAP/wfgAAAf/wfgAAAf/wfgAAAf/wfwAAA//4fwAAAf/w/gAAAf8B/AAAAOwB+AAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAA","hat":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/wAAAAA//wAAAAD//wAAAAP//4AAAAf//4AAAA///4AAAB///4AAAB///4AAAB///8AAAB///8AAAB////gAAB////8AAB/////AAB/////wAB/////4AD/////4AP/////8Af/////8A//////8B//////8B//////8D//////4D//////4H//////wH//////gP//////gP//////AP/////+AP/////4AP/////wAP/////gAP////+AAP////8AAH////wAAH////gAAD///8AAAB///gAAAAf/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","horse":"AAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAHAAAAAAAPAAAAAAAfwAAAAAAfwAAAAAA/4AAAAAA/8AAAAAB/8AAAAAD/+AAAAAH//AHgAAP//gP4AcP//g/+A8P//z//B4Pj////h4HD/////4AB/////4AB/////4AA/////wAA///9/wAAf//9/gAAf//+/gAAf//+fAAAP//+AAAAP///gAAAP///wAAAP/7/wAAAP/z/wAAAe/BwwAAAc8B4wAAA4cA44AAA4cA4YAABwcBweAABgeBgeAADgPDgeAAHgHnAOAAHADnAGAAPAD/AAAAOAB/AAAAfAB/AAAAeAA/AAAAAAA+AAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAA","hot_dog":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//8AAAAP////wAAf////8AA/////+AB//////AB//////AD//////gD//////gD//////gD//////gD//////gD//////gD//////gD//////gD//////gD//////gD//////gH//////gH//////gH//////gH//////gH//////gH//////gD//////gD//////gB//////AB//////AA//////AAf////+AAP////8AAD////wAAAf//+AAAAA/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","house":"AAAAAAAAAAAAAAAAAAAAAAOAAAAAAAOAAAAAAAOAAAAAAAOAAAAAAAOAAH////+AAH////+AAH////+AAP////+AAP////+AAP////+AAP////+AAf////+AAf////+AAf////+AAf/////AA//////AAf////+AAP////+AAP////+AAP////+AAP////+AAP////+AAP////+AAP////+AAP////+AAP////+AAP////+AAP////+AAP////+AAP////+AAf/////AA//////AB//////wB//////wD//////4D//////4D//////wB//////wA//////AAP//hzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","igloo":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfwAAAAAB/+AAAAAD//AAAAAH//wAAAAP//4AAAAf//8AAAA///+AAAA///+AAAB////AAAD////AAAD////gAAH////gAAH////wAAP////wAAP////wAAP////4AAf////4AAf////4AAf////4AA/////4AA/////4AA/////4AA/////8AA/////8AB/////8AB/////8AB/////8AB/////8AB/////8AB/////8AB/////8AB/////8AB/////8AAH////4AAH////gAAH////AAAH///gAAAH/n/AAAAH+H+AAAAH4H4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","iguana":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAH4AAAAAAH+AAAAAAH/AAAAAAH/AAAAAAH/gAAAAAD/gAAAAAD/wAAAAAB/wAAAAAA/4AAAAAA/8AAAAAAf+AAAAAAf/gAAAAAP/wAAAAAH/8AAAAAH/8jAAAAH//zgAAAH//7wAAA////wAAB////AAAA////AAAA/f//AAAAvf//AAAA7P/+AAAA/H//AAAB/D//wAAAfA//+AAA+Af//+AA0Af///gAkAPz//wAAAD4//4AAAP4AP4AAAf4AB8AAAfwAA8AAA9gAA8AAApgAA8AAAJgCA4AAAIADA4AAAIADB4AAAAAB/wAAAAAA/gAAAAAAfAAAAAAAAAAAAAAAAA","ink":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8AAAAAAf/AAAAAA//gAAAAB//gAAAAB//gAAAAB//gAAAAB//gAAAAB//gAAAAA//AAAAAA//AAAAAA//AAAAAAf/AAAAAA//AAAAAB//gAAAAD//4AAAAH//8AAAAP//8AAAAP//+AAAAP//+AAAAP//+AAAAP//+AAAAP//8AAAAP//8AAAAP//8AAAAP//8AgAAP//87wAAP////wAAP////wAAP////+AAP/////AAP////+AAH////+AAD////8AAB////8AAA//v/+AAAP+P/+AAAAAP/8AAAAAP/AAAAAAOPAAAAAAEPgAAAAAAHgAAAAAADAAAAAAAAAAAAAAAAAA","insect":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAA/AAAAAAB/gADgAAB/wAH4AAB/4AP4AAB/4AP8AAB/8A/8AAB/8D/8AAA//7/8AAA////8AAAf///8AAAP///4AAAH///4AAAB///4AAAB///4AAAH///4AAAH///4AAAP///4AAAf///4AAAf///wAAAf///gAAAf///AAAAf//DgAAAf//hgAAA///xgAAH//8dgAAP//+NgAAff/3NgAA8f/j9gAAw/+BswAA8/8DsYAA8f4DsIAAcZgBmAAAc4ABjAAAAwABzAAABgAA4AAADAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","jacket":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAP4AAAAAA/4AAAAAA/4AAAAAA//gAAAAA//8AAAAA///gAAAD///wAAAP///8AAA////+AAB/////AAD/////gAH/////wAP/////wAf/////4A//////8A//////8B////w/8D////wAYD////4AAH////4AAH/3//4AAH/j//4AAP+D//4AAP4D//4AAfgD//4AAOAB//4AAMAB//wAAAAA//wAAAAA//wAAAAAf/wAAAAAP/AAAAAAP4AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","jam":"AAAAAAAAAAAAAAAAAAAAAAAAAAAfwAAAAAD//AAAAAP//gAAAAP//gAAAAP//wAAAAP//wAAAAP//wAAAAP//wAAAAP//wAAAAP//gAAAAP//wAAAAP//wAAAAf//wAAAAf//4AAAAf//4AAAAf//4AAAA///4AAAA///4AAAA///4AAAA///4AAAA///4AAAA///4AAAA///4AAAA///4AAAA///4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//4AAAAf//wAAAAP//gAAAAD/+AAAAAA/4AAAAAAAAAAAAAAAAAAAAAAAAAAA","jet":"AAAAAAAAAAAAAABAAAAAAD/AAAAAAD/AAAAAAB/AAAAAAAfwAYAAAA/8AYAAAA/+AYAAAA+AAYAAAB+AAYAAAB+AAeAAA7+AAfAAD//AAPgAH//AAPwAH//gAH8Af//gAH+B///wAD/D///gAD/v//+AAD////8AAB////4AAB////wAAA///8gAAA///4AAAB///wAAAD///gAAAH///AAAAH//+AAAAP///AAAAP///gAAAf///wAAA////4AAA////8AAB//h/+AAD/+Af/AAD/4AH/gAH/gAD/wAD8AAA/4YAAAAAP+YAAAAAD/wAAAAAA/wAAAAAAPgAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","juice":"AAAAAAAAAAAAAAAAAAAAAHgAAAAAAHwAAAAAAP8AAAAAAc+AAAAAAYPgAAAAe4HgAB///wBAAD///gAAAD///wAAAB///4AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///8AAAB///4AAAB///4AAAB///4AAAB///4AAAB///4AAAB///4AAAA///4AAAA///4AAAA///4AAAAf//4AAAAP//wAAAAH/4AAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAA","kangaroo":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEDAAAAAAGHAAAAAAHHAAAAAAHPAAAAAAHuAAAAAAD+AAAAAAB8AAAAAAB+AAAAAAB+AAAAAAB+AAAAAAB+AAAAAAB//gAAAAB//4AAAAB//8AAAAB//8AAAAB//+AAAAA///AAAAA///AAAAAP//AAAAAP//gAAAAH//gAAAAH//gAAAAH//gAAAAH//wAAAAH//wAAAAH//wAAAAHf/wAAAAHf/wAAAAHv/4AAAADn/4AAAAAH/4AAAAAH98AAAAAD8+AQAAAP8/jwAAA/8f/gAAA/+P/AAAA5+D8AAAAH+AAAAAAH8AAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAA","key":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAP4AAAAAA/8AAAAAB/+AAAAAD/+AAAAAD//AAAAAH//AAAAAH//AAAAAP//AAAAAP//gAAAAP//gAAAAf//gAAAAf//gAAAAf//gAAAAf//gAAAAf//wAAAAf//4AAAAf//+AAAAf///gAAAf///wAAAP///8AAAP////AAAP////gAAH////wAAH/5//8AAD/x//+AAA/A///gAAAAf//wAAAAAf/4AAAAAf/4AAAAAD/wAAAAACfgAAAAAAfAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","king":"AAAAAAAAAAAAAAAAAAAH8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP4AAAAAAP4AAAAABP4AAAAABv4AAAAADv8AAAAADv8AAAAADv8AAAAADv8AAAAAB/+AAAAAB/+AAAAAD/8AAAAADv4AAAAAD/8AAAAAB/+AAAAAB/+AAAAAB/+AAAAAB//AAAAAB//AAAAAB//AAAAABv/AAAAABv/AAAAAB//gAAAAAf/gAAAAAf/gAAAAAf/gAAAAAf/gAAAAAf/gAAAAAf/gAAAAAf/AAAAAAf+AAAAAA/+AAAAAA//AAAAAA//AAAAAA//AAAAAA//AAAAAB//gAAAAB//AAAAAAeeAAAAAA4GAAAAAAAAAAAAAAAAAAAAAAAAAAA","kite":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABf5AAAAAB//AAAAAB//AAAAAB//gAAAAB//gAAAAA//gAAAAA//gAAAAA//wAAAAA//wAAAAA//wAAAAA//wAAAAA//4AAAAA//4AAAAAf/4AAAAAf/4AAAAAf/8AAAAAf/8AAAAAf/8AAAAAAf8YAAAAAA+bAAAAAACbAAAAAABzAAAAAAA/gAAAAAAzwAAAAAAyIAAAAAA2PAAAAAAA+AAAAAAA+AAAAAAA0AAAAAAAMAAAAAAAuAAAAAAB+AAAAAAB+AAAAAAAQAAAAAAAgAAAAAAAgAAAAAABgAAAAAABMAAAAAABEAAAAAABsAAAAAAA4AAAAAAAQAAAAAAAAAAAAAAAAAA","lamp":"AAAAAAAAAAAHwAAAAAA//AAAAAB//gAAAAB//gAAAAD//gAAAAD//wAAAAD//wAAAAD//wAAAAH//4AAAAH//4AAAAH//4AAAAP//8AAAAP//8AAAAP//8AAAAf//8AAAAf//+AAAAf//+AAAA///+AAAA////AAAA////AAAB////AAAB////gAAB////gAAD////gAAD////wAAD////wAAD////wAAH7///wAAHz///4AAHn//74AAHH//94AAEH//88AAAH//8MAAAH//8AAAAH//8AAAAH//8AAAAH//8AAAAH//8AAAAH//8AAAAH//4AAAAD//4AAAAD//wAAAAB//wAAAAA//gAAAAAf/AAAAAAP+AAAAAAAAAAA","leaf":"AAAAAAAAAAAAAAAAAAABAAAAAAADwAAAAAAHwAAAAAAH4AAAAAAP6AAAAABv+AAAAAB/+AAAAAA/+AQAAGA/+KwAACE/8PwAAD8/8fgAAD+/+fgAAD/f+/wAAD/f//wAAD////gAAD////gAAD////gAAD////wAAD////wAAH////gAAH////gAAD////AAAB////AAAA///+AAAAf///AAAA////+AAH////+AAP////4AAf////4AAP////wAAH////gAAD////gAAA////gAAA////wAAA///4AAAA///wAAAAj//wAAAAD8vwAAAAD9v4AAAAD9h4AAAAHBgAAAAAEBgAAAAAABgAAAAAABAAAAAAABAAAAAAAAAAAA","lemon":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAA/4AAAAAH//AAAAAP//wAAAA///4AAAB///8AAAD///+AAAD////AAAH////gAAH////gAAP////wAAP////wAAP////4AAP////4AAf////8AAf////+AAf////+AA//////AB//////AB//////AB//////AB/////+AB/////+AB/////8AA/////8AA/////4AAf////4AAP////wAAP////wAAP////gAAH////gAAH////AAAD///+AAAB///8AAAB///4AAAA///4AAAAf//wAAAAP//AAAAAD/+AAAAAAf4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","lion":"AAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAB/gAAAAAD/wAAAAAH/8AAAAAP/8AAIAAP/8AAYAAf/8AA4AAf/+AA4AAf/+AB4AA//+AB4AA//+AB4AA//+AB4AA//+B9wAA////+wAAf///+wAAf////wAAf////YAA/////YAAf////sAAf////mAAf////mAAP////jAAP////jAAP////zAAH////+AAH////+AAD////8AAA////gAAAf//vgAAAf//ngAAAPn3ngAAAPnnHgAAADnvHAAAAHn/HAAAAfn/PAAAAfn+fAAAAfve/AAAAffA+AAAAO/A+AAAAA/AMAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","milk":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/4AAAAAf/8AAAAAf/8AAAAAf/8AAAAAf/8AAAAAf/8AAAAA//8AAAAA//8AAAAB//+AAAAD//+AAAAD//+AAAAH///AAAAP///AAAAP///AAAAP///AAAAP///AAAAP///AAAAP///AAAAP///AAAAP//+AAAAP/88AAAAOP84AAAAAH44AAAAABAwAAAAAAAwAAAAA/gwAAAAA/4wAAAAA+4wAAAAA/4wAAAAAfowAAAAAPowAAAAAMYwAAAAAMQ/AAAAAAB/AAAAH///AAAAH///AAAAH///AAAAH///AAAAH///AAAAH///AAAAH///AAAAH///AAAAH//4AAAAAAAAAA","money":"AAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAD/gAAAAAH/wAAAAAH/wAAAAAH/wAAAAAH/wAAAAAH/4AAAAAH/wAAAAAH/wAAAAAH/4AAAAAH/4AAAAAH/4AAAAAH/4AAAAAH/4AAAAAP/4AAAAAP/4BgAAAP/wHwAAAP/g/wAAAP///4AAAP///4AAA////8AAB////8AAH////8AAP////+AAf////+AA//////AA//////AB//////gA//////gA//////gAf/////gAf/////AAf////+AAP/////AAH/////AAH/////AAD/4Af/gAD/AAf/gAB+AAf/AAB8AAP8AAA4AABwAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","monkey":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAD8AAAAAAH+AAAAAAH/AADwAAHngAH4AAHDgAP4AcHhwAP8B/DxwAf8D/jxwA/8H/hhwA/+P/wDwA/+//4DgA////8PgA//////gAf/////AAf////+AAP///38AAH///wAAAD///gAAAD///gAAAD///gAAAB///AAAAA///AAAAAf/eAAAAAf/eAAAAAfHeAAAAAeHeAAAAA+HeAAAAD+HOAAAAD+HPAAAAD+fHAAAAB9/HgAAAA9/DgAAAA4ODwAAAB4AHwAAABwAHwAAADgADwAAAfgADwAAA/AADgAAA/AAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","mouse":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAADwAAAAAPPwAAAAAfnwAAAAAfvgAAAAAfvgAAAAAf/gAAAAAf/wAAAAOf/4AAAAfv/gAAAA/v/wAAAA///QAAAA///gAAAA//+gAAAA//+gAAAA//8AAAAAf/8AAAAAfv4AAAAAHP/gAAAAAH/wAAAAAH/wAAAAAH/gAAAEAP/wAAAOAf/4AAAaAf+wAAAyAf+AAABgAf+AAABAA/+AAABAA/8AAABAAf8AAABAAf4AAABAAf+AAABAAf+AAABgA/+AAABgBz8AAAAwDD+AAAAcOB+AAAAP8AAAAAABgAAAAAAAAAAAAAAAAAAAAA","nest":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHjwAAAAD//z2AAAP///+AAA////+AAD/////AAP/////wAf/////gAf/////gA//////wB//////wB//////8D//////8D//////wD//////4H//////8H//////8P//////8P//////8P//////4P//////8P//////8H//////4H//////4D//////4D//////4D//////wB//////gB//////gA//////gA//////wA/////8AAP////sAAD////gAAD///+AAAB///+AAABD/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","net":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAD4AAAAAAPwAAAAAB/AAAAAAH8AAAAAAfwAAAD8B/AAAAf/n8AAAD///wAAAH//+AAAAP//4AAAAf//wAAAA///wAAAB///wAAAB///wAAAB///wAAAB///wAAAB///wAAAB///wAAAB///wAAAB///wAAAA///wAAAA///wAAAA///wAAAA///wAAAA///gAAAAf//gAAAAf//gAAAAf//gAAAAf//AAAAAP//AAAAAP//AAAAAH//AAAAAH/+AAAAAD/+AAAAAD/+AAAAAB/8AAAAAB/4AAAAAA/wAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","nose":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAD8D/8AAAP///+AAAf////AAA/////gAB/////gAB/////gAB/////wAB/////wAB/////wAB/////wAB/////wAB/////wAB/////gAB/////gAB/////gAB/////gAB/////gAA/////gAD/////gAD/////gAD/////gAD/////AAB/////AAB/////AAB/////AAB/////AAB/////AAB/////AAB/////gAB/////gAB/////gAB/////gAB/////AAB/////AAB////+AAA////+AAA////8AAAf///4AAAf8B/gAAAHgAAAAAAAAAAAAAAAAAAAAA","nut":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAB//gAAAAH//4AAAAP//8AAAAf//+AAAA////AAAB////gAAB////wAAD////wAAD////4AAH////4AAH////8AAP////8AAP////8AAf////8AAf////8AA/////8AB/////8AB/////8AB/////4AB/////8AA/////8AAf////8AAf////8AAP////8AAP////8AAP////8AAP////8AAH////8AAH////8AAD////4AAD////4AAB////4AAA////wAAAf///gAAAH///AAAAD//+AAAAA//4AAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","octopus":"AAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAGD4AAAAAAH8AAAAAAP+HgAAAAf+DwAABgf/AwAABg//A4AAAA//A4AAAM//A4AAAA//A4AAAA//A4AAAB/+A4AA/B/+B4AB/3/+B4AD/7/+B4AH/5/+D4AHh9/+HwAHA+/+PwAGCef+f+AEf/f///AEf/////gA//////gA////+DgB4f//4BwBwP//8AwBwD//8AwBwD93+AwBwH57+AwBwPw7+BgBwPg5/BAAwfA9/AAA4eA8/gAAYeA8/gAAYeA8//gAIeQ8f/AAIeY8d+AAAef8c4AAAef4cAAAAcP4cAAAAcHwYAAAD8Dg4AAAH4AAwAAAB4ABwAAAAAABgAAAAAAAAAA","olive":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAAAf/gAAAAB//wAAAAD//4AAAAH//8AAAAP//+AAAAP///AAAAf///AAAAf///AAAA////gAAA////gAAA////gAAB////gAAB////gAAB////gAAB////gAAA////AAAA////AAAA///+AAAA///+AAAAf//8AAAAP//8AAAAP//4AAAAH//wAAAAD//AAAAAA/+AAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","ostrich":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAHAAAAAAAHgAAAAAAHAAAAAAAHAAAAAAADAAAAAAADAAAAAAAGAAAAAAAGAAAAAAAGAAAAAAAEAAAAAAAMAAAAAAAMAAAAAAAMAAAAAAAMAAAAAAAOAAAAAAAGAAAAAAAHfgAAAAAH/4AAAAAH/5wAAAAD//4AAAAD//4AAAAD//4AAAAD//4AAAAD/8gAAAAD/8AAAAAD/8AAAAAB/4AAAAAA/8AAAAAA58AAAAABwcAAAAADgMAAAAAHAOAAAAAGAGAAAAD+ADAAAAH8ADAAAAOAABgAAAOAABwAAAIAAA4AAAAAAA+AAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAA","ox":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAGAAAAACAGAAAAACAGfgAAACAH/+AAADvX//j/AD//////gD//////wH//////4H//////4D//////4A//////4A//////4A//////4A//////4B//////4D//////4D//////4B//////wB+/////wAAf////wAAP////wAAP////wAAH////wAAH////wAAH////wAAH////wAAH///v4AAH/+Dv4AAH/gDn4AAD8ADn4AAD8ABj4AAH8ADj4AAHcADD4AAHYAHDwAAHYAHDgAAGYAGDgAAG4AODgAAO4AeDgAAcwAcDgAAIwAADgAABwAADAAABgAADAAAAAAAAAAAAAAAAA","panda":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAf/8AAAAB///AHAAD///nngAH/////gAP/////gAf/////gAf/////AA//////gB//////gB//////gD//////wD//////wD//////wH//////wH//////wH//////gH//////gH//////gH//////gH//////gH//////gD//////gD//////gB//////gB//////gB//f8//gB/4P8f/AB/4P4fgAB/8H4fgAB/8H4/gAB/8H4/wAD/4H4/wAB/AH8/4AA/AH8f4AAfAH+fwAAAAD+DgAAAAB8AAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAA","peach":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAPjgAAAAAf3AAAAAA//AAAAAB//AAAAAB//AAAAAD//AAAAAH//AAAAAH//AAAAAP//4AAAAP//+AAAAf///gAAAf///wAAA////4AAA////4AAAP3//8AAAAH//8AAAAP//+AAAAP//+AAAAP//+AAAAP//+AAAAP//+AAAAP//+AAAAP///AAAAP///AAAAP///AAAAP///AAAAP//+AAAAP//+AAAAP//+AAAAH//+AAAAH//8AAAAH//8AAAAD//4AAAAD//wAAAAB//gAAAAA//gAAAAAf/AAAAAAP+AAAAAAH4AAAAAADgAAAAAAAAAAAAAAAAAAA","pen":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAP8AAAAAA/8AAAAAH/+AAAAAf/+AAAAA//+AAAAD//+AAAAD//+AAAAA//8AAAAD//wAAAAH//AAAAAP/+AAAAA//4AAAAB//wAAAAD//AAAAAP/8AAAAAf/4AAAAA//gAAAAD//AAAAAH/8AAAAAP/wAAAAAf/gAAAAB/+AAAAAD/4AAAAAH/gAAAAAP+AAAAAAf4AAAAAA/wAAAAAB/AAAAAAD8AAAAAADgAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","pineapple":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAABgAAAAAABgAAAAAABgAAAAAABsAAAAAABsAAAAAAB8AAAAAAR8AAAAAA//AAAAAAf/AAAAAAP/QAAAAAH/4AAAAA//4AAAAB//4AAAAB//4AAAAAD/4AAAAAP/4gAAAAf/78AAAAef/+AAAAA///AAAAB///gAAAD///gAAAAP//wAAAAf//4AAAAA//8AAAAA//8AAAAA//+AAAAA//+AAAAA///AAAAAf//AAAAAf//AAAAAf//AAAAAP//AAAAAH//AAAAAH/+AAAAAD/+AAAAAB/8AAAAAA/8AAAAAA/4AAAAAAf4AAAAAAPwAAAAAADAAAAAAAAAAAAAAAAAAA","queen":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAfAAAAAAAfAAAAAAAfAAAAAAA/AAAAAAA/gAAAAAA/wAAAAAA/wAAAAAC/gAAAAAH/AAAAAAD/AAAAAAD/gAAAAAH/wAAAAAD/wAAAAAD/4AAAAAD/4AAAAAD/4AAAAAD/4AAAAAD/4AAAAAH/4AAAAAH/4AAAAAH/wAAAAAH/wAAAAAP/4AAAAAP/4AAAAAP/4AAAAAP/4AAAAAP/8AAAAAP/8AAAAAP/+AAAAAf/+AAAAAf//AAAAAf//wAAAAf//8AAAAf//8AAAAf//+AAAAf//8AAAAf//8AAAAP//8AAAAD/AAAAAAA/AAAAAAAMAAAAAAAAAAAA","question":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAfAAAAAAA/AAAAAAB/gAAAAAB/wAAAAAAj4AAAAAAHoAAAAAAHoAAAD4AfIAAAH8weMAAAP8wcIAAAf/gcYAAAf/sYIAAAf/EcYAAAf+GcwAAAf+D/gAAAP8B/AAAAP4AAAAAAH4AAAAAAH8AAAAAAP8AAAAAAP+AAAAAAf+AAAAAAP+AAAAAAP+AAAAAAP+AAAAAAP+AAAAAAP+AAAAAAH+AAAAAAH+AAAAAAH8AAAAAAH8AAAAAAH8AAAAAAH8AAAAAAH8AAAAAAH8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP+AAAAAAeeAAAAAAMAAAAAAAAAAAAAAAAAAAAA","quilt":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////gH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wH//////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","quiz":"AAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAOAAAAAAB4AAAAAAPDAAAAAB4BAAAAAPABAAAAB4ABAAAAPAANAAAAMBgdAAAAIPgNgAAAE8AMgAAAEgA4gAAAEAHwgAAAFg+AgAAACzwAQAAAC+A4QAAACGPwQAAAAG8AQAAABGAEQAAABDA9IAAABHHxoAAABD8BoAAAAjABoAAAAgAAMAAAAgAPEAAAAgB+EAAAAkPgEAAAAU8AEAAAAXgDiAAAAQQ/CAAAAQ74CAAAAQ6ACAAAAI4ABAAAAIID5AAAAIYfxAAAAIc4AgAAAMYAAwAAAEAAHgAAAEAA8AAAAEAPgAAAACH8AAAAAC+AAAAAADgAAAAAAAAAAAAAAAAAAAA","rabbit":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAD+AAAAAAP/wAAAAAf/4AAAAA//4AAAAB//wAAAAD//gAAAAf//AAAAA//8AAAAB//gAAAAB/wAAAAAD/4AAAAAD/4AAAAAD/4AAAAAH/8AAAAAH/4AAAAAH/4AAAAAH/4AAAAAH/8AAAAAH//wAAAAD//8AAAAAP/+AAAAAP//AAAAAP//gAAAAP//gAAAAP//wAAAAH//wAAAAH//wAAAAH//wAAAAH//4AAAAH//4AAAAP//4AAAAP//4AAAAP///AAAA////AAAA////AAAB////AAAA///+AAAAff/8AAAAff/gAAAAMGAAAAAAAAAAAAAAAAAAAAAAAAAAAA","rice":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAAAAf///AAAD////wAAP////8AAf////+AA//////AB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////AB//////AA//////AA//////AA//////AA//////AA/////+AAf////+AAf////+AAf////+AAf////8AAP////8AAP////8AAP////4AAH////4AAH////wAAD////wAAD////gAAB////gAAA////AAAAf//+AAAAP//8AAAAH//4AAAAB//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","robot":"AAAAAAAAAAAAAAAAAAAAwAAAAAAA8AAAAAAB+AAAAAAB/AAAAAAD/AAAAAAD/gAAAAAH/gAAAAAD/gAAAAAD/gAAAAAD/AAAAAAD/gAAAAAD/gAAABwD/gAAAB4H/gAAAB4P/wAAAAYP/wAAADd//4AAAD////AAAD////AAAAP///AAAAD///AAAABv//AAAAAP/+AAAAAP/8AAAAAP/4AAAAAP/4AAAAAP/4AAAAAP/4AAAAAf/4AAAAAf/wAAAAA+/wAAAAM8PwAAAAP8HwAAAAf4DwAAAAP4DwAAAAP4DwAAAAH8D4AAAAD8D8AAAAA8D+AAAAAYH+AAAAAAP+AAAAAAP+AAAAAAP4AAAAAAHwAAAAAADAAAAAAAAAAA","rose":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAMAAAAAAA/gAAAAAA/wAAAAAB/wAAAAAD/4AAAAAD/+AAAAAB/+AAAAAD//AAAAAD//gAAAAD//gAAAAH//AAAAAH//AAAAAH/+AAAAAH//gAAAAH//gAAAAP//gAAAAP//gAAMAD/8AAAMAD/8AAAeAH/4AAAeAH/gAAAfAG4AAAAfAMgAAAAfA8AAAAAfg4AAAAAfBwAAAAAfDgAAAAAPHAAAAAAGOAAAAAACcfAAAAAC//AAAAAHw/gAAAAPAfwAAAB+AfwAAAD4AP4AAAPwAHgAAB/AAAAAAB8AAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","seal":"AAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAP8AAAAAAP+AAAAAAf/AAAAAAf/AAAAAA//gAAAAA//wAAAAA//wAAAAB//4AAAAD//4AAAAD//4AAAAD//8AAAAH//8AAAAH//+AAAAC+//AAAAAN//gAAAAB//4AAAAB///AAAAB///4AAAB///8AAAB////AAAB////gAAB////wAAB////wAAB////4AAB////8AAB////8AAA////8AAA////+AAA////+AAA////+AAA////+AAB/////AAH/////AAf4//8fAA/4P/w/gA/4P4A/gAAgH+A9wAAAD+B9wAAAB8B5wAAAAAB54AAAAAAx4AAAAAAAgAAAAAAAAAAAAAAAA","six":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAHwAAAAAAPwAAAAAAfwAAAAAA/wAAAAAB/gAAAAAD/AAAAAAD+AAAAAAH8AAAAAAH8AAAAAAH4AAAAAAH4wAAAAAP78AAAAAP/+AAAAAP/+AAAAAP//AAAAAP//AAAAAP//AAAAAP//gAAAAP//gAAAAP//gAAAAP//gAAAAP//gAAAAP//gAAAAP//AAAAAH//AAAAAH//AAAAAH/+AAAAAD/+AAAAAD/8AAAAAB/4AAAAAAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","soap":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAB+AAAAAAH/gAAAAAf/wAAAAB//4AAAAH//8AAAAf//+AAAA////AAAB////8AAD////8AAH////+AAH////+AAH////8AAf////+AAf/////AAf/////gAP/////wA//////wA//////wA//////gA//////gD//////AH/////8AH/////4AD/////8AB/////8AB//////AD/////+AD/////8AD/////8AAf////gAAf////AAAf/Dn8AAAP+f/AAAAP+f/AAAAHwPwAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","socks":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAADwAAAAAAH4AAAAAAP4AAAAAAP8AAAAAAf+AAAAAAP+AAAAAAP/AAAAAAH/gAAAAHD/wAAAAHj/wAAAAPx/4AAAAf5/8AAAAf8/8AAAA/+f+AAAA//f/ABgAf/v/gPwAP///h/4AH///3/4AD/////4AB/////4AB/////4AA/////wAAf////wAAP////gAAH////AAAD///+AAAB///8AAAB///4AAAA///wAAAAf//gAAAAP//AAAAAH/+AAAAAD/8AAAAAB/4AAAAAB/wAAAAAA/gAAAAAAfAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAA","sun":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAf+AAAAAB//gAAAAH//gAAAAP//wAAAAf//4AAAAf//8AAAA///+AAAB////AAAB////gAAB////gAAD////gAAH////gAAH////gAAH////wAAP////wAAH////4AAH////4AAH////4AAH////4AAP////4AAP////4AAP////4AAP////wAAP////wAAP////wAAP////wAAP////wAAH////wAAD////wAAD////wAAB////gAAB////AAAB////AAAB///+AAAA///+AAAA///8AAAAf//8AAAAP//4AAAAH//wAAAAB//gAAAAA//AAAAAAf4AAAAAAAAAAA","teacher":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAP4D/8AAA///gOAABwD4ADAADwP8ABAADwP+ABAAHwP+GBgAHwf+2wgAHwf+2gAAHwf82gAAHwf/24AAHwf+WYAAHwf+AYAAHgf8A4AAHgP8A4AAHwP8B4gAHwP4B4AAHwH4B4AAHwH4D4AAHwP8DwAAHwP+HwAAHwf/HxAAHg///xAAHw///xAAHw///xAAHx///hAAH5//+hAAH//+5BgAH/////gAH/////gAH/////gAH/////gAH/////gAD/////gAD/////gAD/////AAB/////AAB////+AAA////+AAAf8B/4AAAHgAHgAAAAAAAAAAAAAAAAA","tent":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAA/8AAAAAB//AAAAAH//gAAAAP//wAAAAf//4AAAAf//8AAAA///+AAAB////AAAB////AAAD////gAAH////gAAH////wAAH////wAAP////4AAP////4AAP////8AAf////8AAf////8AAf////+AAf////+AA/////+AA//////AA//////AA//////AB//////gB//////gB//////gB//////gB//////gD/////+AD/////8ACH////4AAAP///gAAAAf//AAAAAA/+AAAAAAB8AAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","tiger":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAABgH+AH9gDwP/x//gHwf////gHgf////gGA/////AOB/////AOD/////APH/////AH//////AH/f////gD+f////gB8f////gAA/////wAA////+AAA////wAAB/5//4AAB/wD74AAB3wH74AAB3gHx4AABzgHx4AAB7wHg+AAB7wHAfAAA5gHAfAAAAAHAPAAAAAHgAAAAAAHgAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","turtle":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAD/4AAAAAP/8AAAAAf/+AAAAA///AfAAA///g/AAB///h/AAB///x/AAD///z/AAD///z/AAH///7+AAH///78AAH///74AAP////wAAP////wAAP////wAAP////gAAf////gADf////AAD/////AAD////+AAB////8AAA////8AAAP///+AAAP+AH/AAAP+AH/AAAP+AH/AAAH+AD4AAAHwAD4AAADgAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","umbrella":"AAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAD//BgAAA///7AAAA////gAAAH///AAAAD///gAAAB///gAAAA///wAAAA///4AAAA///4AAAAD//8AAAAB//8AAAAA//+AAAAAf/+AAAAAP/+AAAAAP//AAAAAP//AAAAAG//gAAAAGP/gAAAAEH/gAAAAMD/wAAAAMB/wAAAAYA/wAAAAYAf4AAAAwAf4AAAAwAT4AAABgAA4AAABgAAYAAABAAAMAAADAAAMAAACAAAMAAAGAAAAAAAOAAAAAAAOAAAAAAAcAAAAAAAcAAAAAAAcAAAAAAAcAAAAAAAcQAAAAAAe4AAAAAAf4AAAAAAPwAAAAAAHgAAAAAAAAAAAAAAAAAAAA","umpire":"AAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAPgAAAAAAfwAAAAAA/4AAAAAA/4AAAAAD/+AAAAAD//AAAAAH//gAAAAH//gAAAAP//gAAAAP//wAAAAP//wAAAAP//wAAAAP//wAAAAf//4AAAAf//wAAAAP//wAAAAP//gAAAAH//gAAAAH9/AAAAAH4fgAAAAHwPgAAAAPgPgAAAAPgHwAAAAPgHwAAAAPgHwAAAAfAHwAAAAfAHwAAAAfAD4AAAAfAD4AAAA+AB4AAAB8HB8AAAAwfwcAAAAB/8AAAAAB/8AAAAAB/+AAAAAB/+AAAAAB/+AAAAAD/+AAAAAB/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","uncle":"AAAAAAAAAAAAAAAAAAAAAAAAH/gAB/4AH/gAB/4AH/gAB/4AH/gAB/4AH/gAB/4AH/gAB/4AH/gAB/4AH/gAB/4AH/gAB/4AH/gAB/4AH/gAB/4AD/AAA/wAAQAAAGAAAf///+AAAf///8AAAD/wNH/AAD/z/3/AAD/z/3/AAD/z/3/AAD/z/3/AAD/z/3/AAD/z/3/AAD/z/3/AAD/z/3/AAP/z/3/AAP/z/3/AAH/z/3/AAPgB/geAAfgAH/wAA/gAH/wAA/gAAIAAB8AAH/gAD4AAH/gAD4AAH/gABwAAH/gABgAAH/gAAAAAH/gAAAAAH/gAAAAAH/gAAAAAH/gAAAAAH/gAAAAAH/gAAAAAH/AAAAAAAAAAAAAAAAAA","up":"AAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAADgAAAAAADgAAAAAAHgAAAAAAHwAAAAAAHwAAAAAAPwAAAAAAP4AAAAAAf4AAAAAAf8AAAAAAf8AAAAAA/8AAAAAA/+AAAAAA/+AAAAAB/+AAAAAB//AAAAAD//AAAAAD//AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAP4AAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAA","van":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAD//8AAAAH//+AAAAf///AAAB////AAAD////AAAH////gAAH////gAAP////gAAf////gAA/////gAA/////wAH/////wAH/////wAH/////wAH/////wAP/////wAf/////wA//////wB//////gB//////gD//////gD//////gD//////AD/////+AH/////+AH/////+AH/////+AH/////+AH////+8AD////4cAD////wAAB////AAAB///8AAAA///4AAAAP//4AAAAB//4AAAAAP/4AAAAAAPwAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","vest":"AAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAD/4AAAAAH/8AAAAAP/+AAAAAf//AAAAAf//gAAAA///gAAAA///gAAAA///gAAAA///gAAAA///gAAAA///gAAAB///gAAAB///gAAAB///gAAAB///wAAAD///wAAAD///wAAAD///wAAAD///wAAAD///wAAAD///wAAAD///wAAAD///wAAAD///4AAAD///4AAAD///4AAAD///4AAAD///4AAAD///4AAAD///4AAAD///4AAAD///4AAAB///wAAAA///gAAAAf//AAAAAH9+AAAAAD98AAAAAB54AAAAAAZwAAAAAAIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","vet":"AAAAAAAAAAAAAAAAAAADwAAAAAAHwAAAAAAH4AAAAAAP4AAAAAAP4AAAAAAH4AAAAAAH4AAAAAAH4AAAAAADwAAAAAADwAAAAAAD4AAAAAB/8AAAAAB/+AAAAAB//AAAAAB//AAAAAB/+AAAAAB/+AAAAAB/+AAAAAB/+AAAAAB/+AAAAAB/+AAAAAB/+AAAAAA/+AAAAAAP+AAAAAAP+AAAAAAH8AAAAAAH8AAAAAAD8AAAAAAD8AAAAAAD8AAAAAAD8AAAAAAD8AAAAAAD8AAAAAAD8AAAAAAD8AAAAAAB8AAAAAAB8AAAAAAB8AAAAAAB8AAAAAAB8AAAAAAD+AAAAAAH+AAAAAAH/AAAAAABHAAAAAAAGAAAAAAAAAAA","violin":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADnAAAAAAD/AAAAAAD+AAAAAAD/gAAAAAB/wHwAAAB/8P4AAAB/+/8AAABw//+AAAAAf/+AAAAAP//AAAAAH//gAAAAH//gAAAAH//hgAAAH//54AAAP////AAAP////gAAP////wAAP////4AAP////4AAH////8AAH////8AAH////8AAD////8AAB////8AAA////8AAAP///8AAAE///8AAAAf//8AAAAP//8AAAAP//4AAAAf//4AAAAf//4AAAAP//wAAAAP//wAAAAD//gAAAAD//gAAAAD//AAAAAB/+AAAAAA/+AAAAAA/8AAAAAAfwAAAAAAHgAAAAAAAAA","watch":"AAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAf+AAAAAB//AAAAAD//AAAAAH//4AAAAH//4AAAAP//8AAAAP//8AAAAf//+AAAAf//+AAAAf//+AAAA////AAAA////AAAA////gAAA////gAAB////gAAB////wAAB////wAAB////wAAB////wAAB////wAAB////wAAA////wAAA////wAAA////wAAA////wAAA////gAAA////gAAA////gAAA////gAAA////AAAAf///AAAAf//+AAAAf//8AAAAf//4AAAAP//4AAAAP//wAAAAP//gAAAAH/+AAAAAH/4AAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","water":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAYAAAAAAAYAAAAAAAcAAAAAAA8AAAAAAA8AAAAAAAcAAAAAAAAAIAAAAAAAMAAAAAAAcAAAAMAAcAAAAMAAcAAAAMAAcAAAAMAAcAAAAMAAcAAAYAAAAAAAYAAAAAAAYAIf+AAAYAZ//wAAD8///+AA//////gB//////wD//////wH//////4P//////4P//////4f//////4f//////4f//////wf//////wf//////gf/////+AP////8AAH////4AAD+Af/wAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAA","wax":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAD8AAAAAAD+gAAAAAD/wAAAAAD/wAAAAAD/4AAAAAD//gAAAAD//wAAAAD//wAAAAD//wAAAAD//wAAAAD//gAAAAA//gAAAAA//wAAAAD//4AAAAP//+MAAA////8AAB////+AAD////+AAH////8AAH////8AAP////8AAP////8AAP////8AAP////8AAP////8AAP////8AAH////8AAH////4AAD////4AAB////wAAA////gAAAf///AAAAH//8AAAAB//wAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","web":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAA+AD/8AAH////+AAf/////AA//////gA//////gB//////gB//////wD//////wD//////wD//////wB//////wB//////wB//////wB//////wB//////wB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////gB//////wB//////wB//////wB//////wB//////wA//////wA//////gA//////gAf/////AAP/////AAH/wH/8AAD+AAfwAAAAAAAAAAAAAAAAAAAAAAAAA","wolf":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwQAAAAAAw4AAAAAA44AAAAAA/4AAAAAA/4AAAAAA/4AAAAAA/4AAAAAP/4AAAD///4AAAP///8AAA////8AAB////8AAD////8AAH////4AAP////4AAP////wAAf////wAAf///+AAAff//8AAAff//8AAA/f//8AAA/f//4AAA+P//4AAA+P//4AAA+ff/4AAA+fc+8AAA8ece8AAA8ececAAAceOecAAAYOOOcAAAAOPOPAAAAOPPPgAAAOPnPgAAAPHHPgAAAPmH3AAAAHwHwAAAAHwHwAAAADgDwAAAADgDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","yacht":"AAAAAAAAAAAAAAAAAAAAYAAAAAAA/AAAAAAB/gAAAAAB/gAAAAAH/gAAAAAP/gAAAAAP/wAAAAAf/4AAAAA///8AAAB///8AAAD///8AAAP////gAAf////wAAf////wAf/////8A//////8D//////8H//////8P//////8P//////8P//////8H//////4H//////4H//////8P//////8P//////8f//////8f//////8f//////8P//////4P//////4P//////4H//////4D//////wB//////gA/////4AAf////wAAf////wAA////BwAA///8AAAA///AAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","yak":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAIAAAAAgAMAAAAGwAMAAAAP58MAAAA///MAAAB///cAAAD///4AD/////4AH/////wAH/////gAP/////gAf/////AAf////+AAf////+AAf////+AA/////+AA//////AB//////AB//////AD/////+AD/////+AD/////sAD/////AAD/////AAD/////AAB/////AAB/////AAB/////AAB/////AAB////+AAA////+AAA////+AAAD///+AAAD5//+AAAD4J/OAAAD4AXOAAAD4AHOAAAD4APOAAAD8APPAAAD4AHHAAABgAHAAAAAAAHAAAAAAAAAAAAAAAAAAA","yo-yo":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/gAAAAAP/4AAAAAf/+AAAAA///AAAAB///gAAAD///wAAAD///wAAAH///wAAAH///wAAAH///4AAAH///4AAAH///4AAAH///wAAAH///wAAAD///wAAAD///wAAAH///4AAAH///4AAAH///4AAAH///4AAAH///4AAAH///wAgAD///wA/gD///gD/4B///gOP8A///A4H8Af/8BwH8AH/wHAD8ADAAOAB8ABgA4AA4AAwDwAAAAAefAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","yogurt":"AAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAA/AAAAAAB/AAAAAAH/gAAAAAP/gAAAAD//gAAAAf//wAAAA///wAAAA///wAAAB///wAAAA///wAAAA///wAAAA///wAAAA///wAAAA///wAAAA///wAAAA///wAAAAf//wAAAAf//gAAAAf//gAAAAf//gAAAAf//gAAAAf//gAAAAf//gAAAAf//gAAAAf//gAAAAf//gAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAH/+AAAAAD/8AAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","zebra":"AAAAAAAAAAAAAAAAAABgAAAAADDgAAAAAD/AAAAAAD/AAAAAAB/AAAAAAD/AAAAAAD/gAAAAAH/gAAAAAH/wAAAAAH/wAAAAAP/4AAAAAf/8AAAAA//8AAAAA//8BwAAA////+AAAeP///AAAMP///gAAAP///wAAAH///wAAAH///4AAAH///4AAAD///8AAAD///sAAAB///kAAAB///mAAAA//7mAAAA///GAAAB/j7mAAAB7hxmAAABzh52AAABzhxwAAADjhwwAAADjhwwAAADDhggAAADDhggAAAHDjggAAAGBjggAAAHDjjgAAAGDjDgAAAADADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","zero":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAH+AAAAAAP/AAAAAAf/gAAAAA//wAAAAA//wAAAAA//wAAAAB//4AAAAB//4AAAAB//8AAAAD//8AAAAD//8AAAAD//8AAAAD//8AAAAD//8AAAAD//+AAAAD//+AAAAD//+AAAAD//+AAAAD//+AAAAD//+AAAAD//+AAAAD//+AAAAD//8AAAAD//8AAAAD//8AAAAD//8AAAAB//8AAAAB//4AAAAB//4AAAAA//4AAAAA//wAAAAAf/wAAAAAf/gAAAAAP/AAAAAAH/AAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","zipper":"AAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAPAAAAAAAHgAAAAAAHgAAAAAAHgAAAAAADwAAAAAHjwAAAAAH74AAAAAH/4AAAAAH/8AAAAAD/+AAAAAA/+AAAAAAP/AAAAAAH/AAAAAAD/gAAAAAB/wAAAAAB/4AAAAAA/4AAAAAAf8AAAAAAP+AAAAAAP+AAAAAAH/AAAAAAD/gAAAAAD/gAAAAAB/wAAAAAA/4AAAAAA/8AAAAAAf8AAAAAAP+AAAAAAP/AAAAAAH/AAAAAAD/gAAAAAB/wAAAAAB/wAAAAAA/4AAAAAAf8AAAAAAf8AAAAAAP+AAAAAAH8AAAAAAH8AAAAAAD4AAAAAABwAAAAAAAwAAAAAAAAAAAAAAAAA","zoo":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/AAAAHsf/gAAAP8f/gAAAH8f/gAAAH8f/gAAAP8f/gAAAf8f/gAAAf8f/8AAAP8f/8AAAP8P++AAAH+f++AAAD//+YAAAD//+YAAAH//+YAAAH//+YAAAP///4AAAP///wBwAf///2DwAf////fwAf/////wAf/////AAf////+AAf////8AAf////4AAf////wAAf////AAA////8AAB////+AAB/////AAB/////AAB/////AAB/////AAB/////AAB/////AAB/////AAB/////AAB/////AAA/////AAAf///+AAAD///wAAAAf/+AAAAAAAAAAAAAAAAAAAAAAAAAAA"})
+const cardRegionCache318=new Map()
+function cardTapIndex318(s,e){
+ const exact=[],near=[]
+ for(const btn of app.querySelectorAll('.read318 .piece319')){
+  const i=Number(btn.dataset.i),item=s.book.items[i],im=btn.querySelector('img')
+  if(!item||!im||!im.naturalWidth||!im.naturalHeight)continue
+  const r=im.getBoundingClientRect(),scale=Math.min(r.width/im.naturalWidth,r.height/im.naturalHeight)
+  if(!scale||!Number.isFinite(scale))continue
+  const w=im.naturalWidth*scale,h=im.naturalHeight*scale
+  const x=e.clientX-r.left-(r.width-w)/2,y=e.clientY-r.top-(r.height-h)/2
+  const slack=Math.max(3,Math.min(6,Math.min(w,h)*.025))
+  if(x< -slack||y< -slack||x>w+slack||y>h+slack)continue
+  const key=key319(item.word),mask=cardRegions318[key]
+  if(!mask){if(x>=0&&y>=0&&x<=w&&y<=h)exact.push(i);continue}
+  if(!cardRegionCache318.has(key))cardRegionCache318.set(key,atob(mask))
+  const bytes=cardRegionCache318.get(key),cellW=w/48,cellH=h/48
+  const cx=Math.floor(x/cellW),cy=Math.floor(y/cellH)
+  const occupied=(a,b)=>a>=0&&a<48&&b>=0&&b<48&&(bytes.charCodeAt(b*6+(a>>3))&(128>>(a&7)))
+  if(occupied(cx,cy)){exact.push(i);continue}
+  let best=Infinity
+  for(let b=Math.max(0,cy-Math.ceil(slack/cellH)-1);b<=Math.min(47,cy+Math.ceil(slack/cellH)+1);b++)
+   for(let a=Math.max(0,cx-Math.ceil(slack/cellW)-1);a<=Math.min(47,cx+Math.ceil(slack/cellW)+1);a++){
+    if(!occupied(a,b))continue
+    const dx=Math.max(0,a*cellW-x,x-(a+1)*cellW),dy=Math.max(0,b*cellH-y,y-(b+1)*cellH)
+    best=Math.min(best,Math.hypot(dx,dy))
+   }
+  if(best<=slack)near.push({i,best})
+ }
+ // The cards do not overlap in the 2×2 quiz layout; DOM paint order resolves ties.
+ if(exact.length)return exact[exact.length-1]
+ near.sort((a,b)=>a.best-b.best||b.i-a.i)
+ return near[0]?.i??null
+}
+function quizTapIndex318(s,fallback,e){
+ if(s.book.custom||!e||!(e.detail>0||e.pointerType==='touch'||e.pointerType==='pen'||e.sourceCapabilities?.firesTouchEvents)||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return fallback
+ if(s.book.letter)return cardTapIndex318(s,e)
+ const paint=app.querySelector('.read318 .paint318'),r=paint?.getBoundingClientRect()
+ if(!r||!r.width||!r.height)return fallback
+ const px=e.clientX-r.left,py=e.clientY-r.top
+ if(px<0||py<0||px>r.width||py>r.height)return null
+ const shapes=animalRegions318[s.topicId],front=foreground318[s.topicId]||[]
+ if(shapes){
+  const slack=s.topicId==='body'?Math.max(3,Math.min(5,r.width*.006)):Math.max(5,Math.min(10,r.width*.012)),exact=[],near=[]
+  s.book.items.forEach((o,i)=>{
+   const polygons=shapes[o.word]
+   if(polygons){
+    for(const poly of polygons){
+     const hit=polyHit318(poly,px,py,r.width/800,r.height/533)
+     const z=front.indexOf(o.word),dist=hit.edge
+     if(hit.inside)exact.push({i,z,dist,shape:true})
+     else if(dist<=slack)near.push({i,z,dist,shape:true})
+    }
+   }else{
+    // Defensive fallback for a future story item without verified geometry.
+    for(const [x,y] of [[o.x,o.y],...(o.extra?[o.extra]:[])]){
+     const dx=px-x*r.width/400,dy=py-y*r.height*.00375,w=o.w*r.width/400,h=o.h*r.height*.00375
+     const dist=Math.hypot(Math.max(0,Math.abs(dx)-w/2),Math.max(0,Math.abs(dy)-h/2))
+     if(dist===0)exact.push({i,z:-2,dist:Math.hypot(dx,dy),shape:false})
+     else if(dist<=slack)near.push({i,z:-2,dist,shape:false})
+    }
+   }
+  })
+  // The visible foreground silhouette wins where objects partially cover each other.
+  exact.sort((a,b)=>Number(b.shape)-Number(a.shape)||b.z-a.z||a.dist-b.dist)
+  near.sort((a,b)=>a.dist-b.dist||b.z-a.z)
+  return (exact[0]||near[0])?.i??null
+ }
+ // For non-animal stories, use centers to disambiguate small neighboring objects.
+ let best=null
+ s.book.items.forEach((o,i)=>{
+  for(const [x,y] of [[o.x,o.y],...(o.extra?[o.extra]:[])]){
+   const dx=px-x*r.width/400,dy=py-y*r.height*.00375
+   const w=o.w*r.width/400,h=o.h*r.height*.00375
+   if(Math.abs(dx)>Math.max(64,w)/2||Math.abs(dy)>Math.max(64,h)/2)continue
+   const inside=Math.abs(dx)<=w/2&&Math.abs(dy)<=h/2
+   const d=dx*dx+dy*dy
+   if(!best||(inside&&!best.inside)||(inside===best.inside&&d<best.d))best={i,inside,d}
+  }
+ })
+ return best?.i??null
+}
+function answerQuiz318(s,i){
+ const q=s.quiz318
+ if(i===null||!Number.isInteger(i)||!s.book.items[i]||s.paused||!q?.ready||q.speaking||q.retry||q.feedback!==null||q.step>=q.order.length||s.ended)return
+ q.ready=false
+ const target=q.order[q.step],stat=getWStat(s.book.items[target].v.id)
+ if(i!==target){
+  q.wrong=true;q.retry=true
+  stat.storyQuizWrong=(stat.storyQuizWrong||0)+1
+  persistStoryProfile318('wordStats');tell317(s);return
+ }
+ stat.storyQuizCorrect=(stat.storyQuizCorrect||0)+1
+ if(!q.wrong){s.firstTryCnt++;stat.storyQuizFirstTry=(stat.storyQuizFirstTry||0)+1}
+ q.wrong=false;q.feedback=i;q.step++;s.answered=q.step
+ if(!s.reward318.stars.includes(target))s.reward318.stars.push(target)
+ // Checkpoint before awarding; retries, reset and re-entry keep this run's receipt.
+ flushWordCastle318(s);persistStoryProfile318('wordStats')
+ playTing();lesson330();tell317(s)
+}
+function scenequiz318(d,t,e){
+ const s=S.sess
+ if(!reader318(s)||!s.quiz318||s.book.letter||s.book.custom)return
+ answerQuiz318(s,quizTapIndex318(s,null,e))
+}
+function touch318(d,t,e){
+ const s=S.sess
+ if(!reader318(s)||!s.book.items[+d.i])return
+ if(s.quiz318){answerQuiz318(s,quizTapIndex318(s,+d.i,e));return}
+ const i=+d.i
+ if(s.paused)return
  spark327(t||targets333(i)[0])
  if(s.touched.has(i))return
  s.touched.add(i)
  const stat=getWStat(s.book.items[i].v.id)
- stat.storyTaps=(stat.storyTaps||0)+1
+ stat.storyTaps=(stat.storyTaps||0)+1;persistStoryProfile318('wordStats');bookmark318(s)
 }
 function turn318(delta){
  const s=S.sess;if(!reader318(s))return
- if(delta===1&&s.ended&&s.heard.size===s.queue.length){
-  clearTimeout(s.turn317);stopGuide();s.idx=s.queue.length;s.answered=s.heard.size
-  awardStickerToTray(s.queue[0]);finishSession();return
+ if(delta===1&&quizComplete318(s)&&s.quiz318.feedback===null&&!s.ended){
+  if(busy313){clearTimeout(s.turn317);s.turn317=setTimeout(()=>{if(reader318(s)&&!s.paused)turn318(1)},120);return}
+  clearTimeout(s.turn317);stopGuide();s.ended=true;s.idx=s.queue.length
+  finishSession();return
  }
- if(delta<0&&!s.ended){s.paused=false;s.idx=Math.max(1,s.idx-1);tell317(s)}
+ if(delta<0&&!s.ended&&!s.quiz318){s.paused=false;s.idx=Math.max(1,s.idx-1);tell317(s)}
 }
 function reset333(){
  const s=S.sess;if(!reader318(s))return
  s.idx=1;s.ended=false;s.paused=false;s.wait333=false;s.intro333=true
- s.heard.clear();s.touched.clear();s.answered=0;lesson330();tell317(s)
+ delete s.quiz318;s.heard.clear();s.touched.clear();s.answered=0;s.firstTryCnt=0;lesson330();tell317(s)
 }
 function pause318(){
  const s=S.sess;if(!reader318(s))return
- if(s.ended){reset333();return}
+ if(s.ended)return
  s.paused=!s.paused
- if(s.paused){clearTimeout(s.turn317);s.wait333=false;stopGuide();app.querySelector('[data-act=pause318]').textContent='▶'}else tell317(s)
+ if(s.paused){clearTimeout(s.turn317);s.wait333=false;stopGuide();if(s.quiz318){s.quiz318.ready=false;s.quiz318.speaking=false;showQuiz318(s)}else app.querySelector('[data-act=pause318]').textContent='▶'}else tell317(s)
 }
 function step313(s,prep){
  if(busy313||S.view!=='play'||S.sess!==s||s.finished37)return
@@ -8436,15 +9852,19 @@ function spawnConfetti(){
 
 async function finishSession(timeUp=false){
   clear329()
-  if(busy313||!S.sess||S.sess.finished37||S.view!=='play')return;stopGuide();S.sess.finished37=true;if(S.sess.mode==='speak')stopSpeakResources();
+  if(busy313||!S.sess||S.sess.finished37||S.view!=='play')return;if(S.sess.book&&!quizComplete318(S.sess))return;if(S.sess.book&&timeUp)return;stopGuide();S.sess.finished37=true;if(S.sess.mode==='speak')stopSpeakResources();
   stopTimer();
   const s=S.sess,p=curProf();
   if(p&&s){
-    if(!timeUp&&s.queue.length>0&&s.answered===s.queue.length&&['learn','listen','speak','sequence'].includes(s.mode)&&(s.mode!=='learn'||s.idx>=s.queue.length)){s.new39=earn39();castleLessonT5(s)}
     if(!p.sessions)p.sessions=[];
+    const story=s.book?s.reward318:null
+    if(story){s.ended=true;s.idx=s.queue.length;completeStoryReward318(s)}
+    const recorded=!!(story&&(story.registered||p.sessions.some(x=>x.storyRunId===story.runId)))
+    if(!recorded&&!timeUp&&s.queue.length>0&&s.answered===s.queue.length&&['learn','listen','speak','sequence'].includes(s.mode)&&(s.mode!=='learn'||s.idx>=s.queue.length)){s.new39=earn39();if(!story)castleLessonT5(s)}
+
     const before327=lessons327()
-    p.sessions.unshift({
-      date:Date.now(),mode:s.mode,preset:s.presetKey,topicId:s.topicId,
+    if(!recorded)p.sessions.unshift({
+      ...(story?{storyRunId:story.runId}:{}),date:Date.now(),mode:s.mode,preset:s.presetKey,topicId:s.topicId,
       durationSec:s.mode==='sequence'?Math.round((Date.now()-s.started)/1000):s.totalSec?Math.round(s.totalSec-Math.max(0,s.remSec)):Math.round((Date.now()-s.started)/1000),
       planned:s.queue.length,answered:s.answered,firstTry:s.firstTryCnt,timeUp
     });
@@ -8455,6 +9875,7 @@ async function finishSession(timeUp=false){
     if(S.user&&S.cur){
       for(const k of ['wordStats','sessions','stickers'])savePart310(S.cur,k,clean(p[k]||{}))
     }
+    if(story){story.registered=story.registered||storySessionSaved318(story.runId);bookmark318(s)}
   }
   flight313('reward',()=>{S.view='summary';render();
   const rewardVoice=()=>{reward330();playGoldFanfare();spawnConfetti();
@@ -8833,6 +10254,7 @@ const TABS=[
   ['words','📚 Từ vựng'],
   ['import','📥 Nhập dữ liệu'],
   ['stickers','⭐ Quản lý My Stickers'],
+  ['castleAssets','🏰 Tài nguyên lâu đài'],
   ['ipad','⚙️ Offline & iPad'],
   ['acct','👤 Tài khoản']
 ];
@@ -9588,8 +11010,101 @@ function tImport(){
   <div class="row" style="margin-top:10px"><button data-act="sample">Tải CSV mẫu</button><button data-act="expo">Xuất dữ liệu hiện có (JSON)</button></div></div>${S.imp?impView(S.imp):''}`;
 }
 
+// T8: Parent UI uses the same Castle catalog engine, no manual JSON editing.
+const castleAssetUiT8={text:'',replace:false,rows:[],busy:false,note:'',error:false,scope:null,serial:0,exportUrl:null,exportRevision:0};
+function clearCastleExportT8(){const ui=castleAssetUiT8;if(ui.exportUrl){URL.revokeObjectURL(ui.exportUrl);ui.exportUrl=null;ui.exportRevision=0;}}
+window.addEventListener('castle-catalog-updated',()=>{if(!castleAssetUiT8.busy){clearCastleExportT8();if(S.view==='admin'&&S.tab==='castleAssets')mountCastleAssetsT8();}});
+function tCastleAssetsT8(){return '<section class="box ca8" id="castleAssetAdminT8"><h2>Tài nguyên lâu đài</h2><p>Đang tải catalog…</p></section>';}
+function mountCastleAssetsT8(){
+  const node=document.getElementById('castleAssetAdminT8');
+  if(!node||S.view!=='admin'||S.tab!=='castleAssets')return;
+  const scope=S.user?.uid||'';
+  if(castleAssetUiT8.scope!==scope){clearCastleExportT8();Object.assign(castleAssetUiT8,{text:'',replace:false,rows:[],busy:false,note:'',error:false,scope,serial:castleAssetUiT8.serial+1});}
+  if(!curProf()){node.innerHTML='<h2>Tài nguyên lâu đài</h2><p>Chọn hồ sơ bé rồi mở lại khu vực phụ huynh.</p>';return;}
+  const ui=castleAssetUiT8,api=window.CastleAssetsT8;
+  const html=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const current=()=>node.isConnected&&S.view==='admin'&&S.tab==='castleAssets'&&ui.scope===scope;
+  const btn=(text,fn,primary=false)=>{const b=html('button',primary?'p':'',text);b.type='button';b.addEventListener('click',fn);return b;};
+  const label=(title,input)=>{const l=html('label','ca8-field');l.append(html('span','',title),input);return l;};
+  const message=(text,error=false)=>{ui.note=text;ui.error=error;paint();};
+  const op=async task=>{
+    if(ui.busy||!current())return;clearCastleExportT8();ui.busy=true;ui.note='';ui.error=false;paint();const ticket=++ui.serial;
+    try{await task();}catch(e){if(ticket===ui.serial){ui.note=e?.message||String(e);ui.error=true;}}
+    finally{if(ticket===ui.serial){ui.busy=false;if(S.view==='admin'&&S.tab==='castleAssets'&&ui.scope===scope)mountCastleAssetsT8();}}
+  };
+  function paint(){
+    if(!current())return;
+    const s=api.status();node.replaceChildren();
+    node.append(html('h2','','Tài nguyên lâu đài'));
+    const metrics=html('div','ca8-metrics');
+    for(const [title,value] of [['Đang dùng',s.count+' món'],['Catalog phát hành','R'+s.revision+' · '+s.publishedCount+' món'],['Chưa phát hành',s.pending+' thay đổi']]){
+      const m=html('div','ca8-metric');m.append(html('small','',title),html('strong','',value));metrics.append(m);
+    }
+    node.append(metrics);
+    const status=html('p','ca8-note',s.checking?'Đang tải catalog ImageKit…':s.message||'Chưa kiểm tra catalog');
+    node.append(status);
+    if(s.conflicts.length)node.append(html('p','ca8-warn','Catalog trên ImageKit đã thay đổi cùng ID. Đã ưu tiên bản đã phát hành; kiểm tra lại: '+s.conflicts.join(', ')));
+    node.append(html('p','mut','Upload ảnh vào thư mục lâu đài trên ImageKit trước. Dán một hoặc nhiều tên file, mỗi tên một dòng hoặc cách nhau bằng dấu phẩy.'));
+    const area=html('textarea','ca8-names');area.rows=4;area.placeholder='dress_fairy_40.webp\nneck_fairy_05.webp\ndress_fairy_40_back.webp';area.value=ui.text;area.disabled=ui.busy;
+    area.autocapitalize='off';area.spellcheck=false;area.setAttribute('aria-label','Tên các file WebP');
+    area.addEventListener('input',()=>{if(ui.text!==area.value){ui.text=area.value;ui.rows=[];ui.note='';const r=node.querySelector('.ca8-results');if(r)r.remove();const b=node.querySelector('.ca8-apply');if(b)b.disabled=true;}});
+    node.append(area);
+    const replace=html('input');replace.type='checkbox';replace.checked=ui.replace;replace.disabled=ui.busy;replace.addEventListener('change',()=>{ui.replace=replace.checked;ui.rows=[];paint()});
+    const opt=html('label','ca8-check');opt.append(replace,html('span','','Tôi đã thay ảnh cũ cùng tên (cập nhật cache, không cấp thêm món).'));node.append(opt);
+    const actions=html('div','ca8-actions');
+    const inspect=btn(ui.busy?'Đang xử lý…':'Kiểm tra tên file',()=>op(async()=>{
+      ui.rows=[];ui.rows=await api.inspect(ui.text,ui.replace);
+      const valid=ui.rows.filter(r=>r.candidate).length,existing=ui.rows.filter(r=>r.action==='existing'&&!r.error).length,bad=ui.rows.filter(r=>r.error).length;
+      ui.note=valid+' món có thể cập nhật · '+existing+' đã có · '+bad+' lỗi.';ui.error=bad>0;
+    }),true);
+    const sync=btn('↻ Kiểm tra ImageKit',()=>op(async()=>{
+      ui.rows=[];const r=await window.CastleCatalogT7.refresh();ui.note=r.ok?'Đã kiểm tra ImageKit · '+api.status().count+' món đang dùng.':'Chưa tải được catalog: '+r.reason;ui.error=!r.ok;
+    }));
+    inspect.disabled=sync.disabled=ui.busy||!s.ready;actions.append(inspect,sync);node.append(actions);
+    if(ui.note){const p=html('p',ui.error?'ca8-warn':'ca8-ok',ui.note);p.setAttribute('role','status');node.append(p);}
+    if(ui.rows.length){
+      const results=html('div','ca8-results');
+      for(const row of ui.rows){
+        const card=html('div','ca8-result'),info=html('div','ca8-info');
+        const file=row.id?row.names.join(', '):row.name;
+        info.append(html('strong','ca8-filename',file));
+        if(row.error){info.append(html('span','ca8-warn',row.error));card.append(info);results.append(card);continue;}
+        if(row.action==='existing'){info.append(html('span','ca8-ok','Đã có · ảnh hợp lệ, không tạo trùng'));card.append(info);results.append(card);continue;}
+        const item=row.candidate,im=html('img','ca8-preview');im.alt=item.word;im.loading='lazy';im.src=row.preview;card.append(im);
+        info.append(html('span','ca8-ok',(row.action==='add'?'Mới':'Cập nhật')+' · '+row.info.w+' × '+row.info.h+' px'+(row.info.legacy?' · khung Gemini cũ':'')+' · '+(item.kind==='wear'?10:15)+' sao'));
+        const word=html('input');word.value=item.word;word.maxLength=160;word.disabled=ui.busy;word.addEventListener('input',()=>{item.word=word.value});info.append(label('Tên tiếng Anh',word));
+        if(item.kind==='furniture'||item.kind==='decor'){
+          const geo=html('div','ca8-geo'),zone=html('select');for(const [z,title] of [['floor','Trên sàn'],['wall','Trên tường'],['rug','Thảm']]){const o=html('option','',title);o.value=z;zone.append(o)}
+          zone.value=item.zone;zone.disabled=ui.busy;zone.addEventListener('change',()=>{item.zone=zone.value;item.y=zone.value==='wall'?500:zone.value==='rug'?1470:1350;paint()});geo.append(label('Vùng đặt',zone));
+          for(const [k,title,min,max] of [['w','Rộng',1,2048],['h','Cao',1,1536],['x','X',0,2048],['y','Y',item.zone==='wall'?0:1000,item.zone==='wall'?960:1500]]){
+            const inp=html('input');inp.type='number';inp.min=String(min);inp.max=String(max);inp.value=String(item[k]);inp.disabled=ui.busy;inp.addEventListener('input',()=>{item[k]=inp.value===''?NaN:Number(inp.value)});geo.append(label(title,inp));
+          }
+          info.append(geo,html('small','mut','Vị trí đề xuất cho vật phẩm mới; kiểm tra kích thước và vùng đặt trước khi lưu (khung phòng 2048 × 1536).'));
+        }
+        if(item.backFile)info.append(html('small','mut','Có lớp sau: '+item.backFile));card.append(info);results.append(card);
+      }
+      node.append(results);
+      const apply=btn('Thêm / cập nhật vào lâu đài',()=>op(async()=>{
+        const r=await api.apply(ui.rows.filter(x=>x.candidate&&!x.error));ui.rows=[];ui.text='';ui.note='Đã lưu '+r.added+' món mới, '+r.updated+' món cập nhật. Bé có thể sử dụng ngay trên thiết bị này.';
+      }),true);apply.classList.add('ca8-apply');apply.disabled=ui.busy||!ui.rows.some(r=>r.candidate&&!r.error);node.append(apply);
+    }
+    const publish=html('div','ca8-publish');
+    publish.append(html('h3','','Phát hành cho các thiết bị / người dùng khác'),html('p','','Thêm bằng tên file có hiệu lực ngay trên thiết bị này. Tải catalog đã tạo tự động rồi upload ghi đè lên ImageKit để mọi thiết bị nhận bản mới.'));
+    const download=btn('Tạo catalog để upload',()=>op(async()=>{
+      // Re-fetch before export to avoid publishing a stale revision or losing concurrent remote additions.
+      const r=await window.CastleCatalogT7.refresh();if(!r.ok)throw new Error('Chưa kiểm tra được bản ImageKit. Không xuất bản cũ: '+r.reason);
+      const snap=api.exportCatalog();ui.exportUrl=URL.createObjectURL(new Blob([JSON.stringify(snap,null,2)+'\n'],{type:'application/json'}));ui.exportRevision=snap.revision;
+      ui.note='Đã tạo catalog R'+snap.revision+' · '+snap.items.length+' món. Upload vào đúng thư mục ImageKit rồi bấm ↻ Kiểm tra ImageKit.';
+    }),true);download.disabled=ui.busy||!s.ready;publish.append(download);
+    if(ui.exportUrl){const link=html('a','ca8-download','Tải castle-catalog.json (R'+ui.exportRevision+')');link.href=ui.exportUrl;link.download='castle-catalog.json';publish.append(link);}
+    publish.append(html('p','ca8-path',castleAssetBaseT5+'castle-catalog.json'));
+    node.append(publish);
+  }
+  if(api.status().ready)paint();else void initCastleT5().then(ok=>{if(current()){if(ok)paint();else message('Không nạp được catalog. Kiểm tra hồ sơ hoặc mạng và thử lại.',true);}});
+}
+
 function vAdmin(){
-  const T={dash:tDash,kids:tKids,voice:tVoice,words:tWords,import:tImport,stickers:tStickers,ipad:tIpad,acct:tAcct};
+  const T={dash:tDash,kids:tKids,voice:tVoice,words:tWords,import:tImport,stickers:tStickers,castleAssets:tCastleAssetsT8,ipad:tIpad,acct:tAcct};
   return `<div class="wrap">
     <div class="row" style="justify-content:space-between">
       <div class="row">
@@ -9695,6 +11210,7 @@ function render(){
   const old331=S.view==='play'&&S.sess&&lanes330.get(S.sess)?.node
   const keep331=old331?.isConnected&&app.contains(old331)
   app.innerHTML=(V[S.view]||vHome)()
+  if(S.view==='admin'&&S.tab==='castleAssets')mountCastleAssetsT8();
   if(keep331)app.querySelector('.lane330')?.replaceWith(old331)
   if(S.view==="unit320")mount320();if(S.view==="home")checkMap163();
  if(S.view==='kingdom'&&!landing328&&!calm&&Element.prototype.animate){
@@ -9711,7 +11227,7 @@ function render(){
     if(w&&k===S.lastQKey)w.classList.add('still');else S.lastQKey=k;
   }
   stopCarousel();if(S.view==='play')startCarousel();
-  if(S.view==='play')lesson330()
+  if(S.view==='play'){if(S.sess?.quiz318)showQuiz318(S.sess);lesson330()}
   if(S.view==='summary')progress330(S.sess,'bubbles',S.sess.pops,34,true)
   theme313();bindLockLongPress();
 }
@@ -9925,7 +11441,7 @@ const act={open320,pet316:d=>pets316(d.who),setQuiet313,tour313,place313,enter31
   },
   v2page(d){S.v2TopicPage=(S.v2TopicPage||0)+Number(d.d);render()},
   v2topicvoice(){speak('Choose a topic!',.85)},
-  v2repeat(){const s=S.sess;if(!s||s.locked||s.miniLock||s.complete||S.view!=='play'||s.counting)return;if(s.book){s.paused=false;tell317(s);return}if(s.mode==='sequence'){hearSequence();return}if(s.mode==='speak'&&(s.listening||s.playingChildVoice||s.mouthTalking))return;const w=s.queue[s.idx];if(!w)return;if(s.mode==='learn'&&!s.miniCheck)tell317(s);else if(s.mode==='speak')prepSpeakQ();else invite(s,w)},
+  v2repeat(){const s=S.sess;if(!s||s.locked||s.miniLock||s.complete||S.view!=='play'||s.counting)return;if(s.book){repeat318(s);return}if(s.mode==='sequence'){hearSequence();return}if(s.mode==='speak'&&(s.listening||s.playingChildVoice||s.mouthTalking))return;const w=s.queue[s.idx];if(!w)return;if(s.mode==='learn'&&!s.miniCheck)tell317(s);else if(s.mode==='speak')prepSpeakQ();else invite(s,w)},
   pickmode(d){
     if(d.m==='learn')S.sounds318=false;S.v2TopicPage=0;S.playMode=d.m;playTing();
     const msg={learn:'Let’s read a story!',listen:'Listen and tap!',speak:'Look and say!'}[d.m]||'Let us play!';
@@ -9941,7 +11457,7 @@ const act={open320,pet316:d=>pets316(d.who),setQuiet313,tour313,place313,enter31
   
   seqtap(d,el,e){if(e?.detail===0)selectSequence(+d.i)},
   sayword(d){if(S.view==='play')act.v2repeat();else speak(d.w,.88)},
-  trace319,touch318,spark327(d,t){spark327(t)},pause318,prev318(){turn318(-1)},
+  trace319,touch318,scenequiz318,spark327(d,t){spark327(t)},pause318,prev318(){turn318(-1)},
   shelf318(d){S.sounds318=+d.i;S.v2TopicPage=0;render()},
   back318(){stopGuide();bookmark318(S.sess);go('topics')},
   reset318:reset333,
@@ -10017,7 +11533,7 @@ const act={open320,pet316:d=>pets316(d.who),setQuiet313,tour313,place313,enter31
     speak(`Yes! Great job! ${stkSpeakName(rare.name)}!`,.92);
   },
   saystk(d,el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');playTing();speak(stkSpeakName(d.n),.92)},
-  replaymode(){if(S.sess){if(S.sess.mode==='sequence')startSequence(S.sess.topicId,S.sess.size);else startSession(S.sess.mode,S.sess.topicId)}},
+  replaymode(){if(S.sess){if(S.sess.mode==='sequence')startSequence(S.sess.topicId,S.sess.size);else startSession(S.sess.mode,S.sess.topicId,null,{newStory318:!!S.sess.book})}},
   goalbum(){return openCastleT5('room')},
   albtab(d){S.albumTab=d.v;S.albSelected=null;S.albPage=0;S.albScroll=0;playTing();render()},
   albpage(d){S.albPage=Math.max(0,(S.albPage||0)+Number(d.n));S.albScroll=0;render()},
@@ -10547,7 +12063,8 @@ function progress330(owner,key,num,max,eat=false){
 function lesson330(){
  const s=S.sess
  if(S.view!=='play'||!s)return
- progress330(s,'lesson',s.book?s.heard.size:s.answered,s.queue.length)
+ if(s.book)progress330(s,'lesson',s.heard.size+(s.quiz318?.step||0),s.queue.length*2)
+ else progress330(s,'lesson',s.answered,s.queue.length)
 }
 function ox330(){
  const u=U320
