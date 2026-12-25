@@ -1818,6 +1818,38 @@ html.low313 #app .guide329:after{opacity:1!important}
 #castleV3.castle-room-dragging{overscroll-behavior:none;touch-action:none}
 #castleV3.castle-room-dragging .castle-room-stage .castle-doll-stack,#castleV3 .castle-room-stage.is-calm .castle-doll-stack{animation-play-state:paused}
 #castleV3 .castle-room-stage.is-calm .castle-room-dropping{animation:none}
+/* Ngày và đêm */
+#castleV3 .castle-night-sky{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(circle at 12% 12%,#fff7 0 2px,#0000 3px),radial-gradient(circle at 30% 7%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 55% 15%,#fff7 0 2px,#0000 3px),radial-gradient(circle at 74% 6%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 90% 20%,#fff7 0 2px,#0000 3px),linear-gradient(#1c1f5c99,#3a2a6b73)}
+#castleV3 .castle-room-stage.is-night .castle-night-sky{opacity:1}
+#castleV3 .castle-daynight{position:absolute;z-index:6;top:10px;right:10px;width:clamp(56px,11%,84px);aspect-ratio:1;padding:6px;border:3px solid #fff;border-radius:50%;background:#fff6d9;box-shadow:0 4px 10px #4e345855;cursor:pointer;touch-action:manipulation}
+#castleV3 .castle-daynight[data-mode=moon]{background:#cfd4ff}
+#castleV3 .castle-daynight-icon{display:grid;place-items:center;width:100%;height:100%;font-size:clamp(28px,5vw,44px);line-height:1}
+#castleV3 .castle-daynight-icon img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#castleV3 .castle-daynight-icon [hidden],#castleV3 .castle-daynight-icon img[hidden]{display:none}
+#castleV3 .castle-daynight[data-mode=moon] .castle-daynight-sun,#castleV3 .castle-daynight[data-mode=sun] .castle-daynight-moon{display:none}
+#castleV3 .is-walking .castle-room-pose{animation:castle-walk .46s ease-in-out infinite}
+@keyframes castle-walk{0%,100%{transform:translateY(0) rotate(-3deg)}25%,75%{transform:translateY(-18px) rotate(0)}50%{transform:translateY(0) rotate(3deg)}}
+#castleV3 .is-sleeping .castle-room-doll-rig{animation:castle-tuck .6s ease-out}
+@keyframes castle-tuck{from{opacity:0}to{opacity:1}}
+/* Tương tác đồ vật – đi ngủ */
+#castleV3 .castle-room-pose{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#castleV3 .castle-room-piece.is-drop-target .castle-room-object-art{filter:drop-shadow(0 0 18px #ffd24a) drop-shadow(0 0 34px #ffd24a)}
+#castleV3 .castle-sleep-eyes,#castleV3 .castle-sleep-fold,#castleV3 .castle-sleep-zzz{position:absolute;display:none;pointer-events:none}
+#castleV3 .castle-sleep-eyes svg{display:block;width:100%;height:100%}
+#castleV3 .castle-doll-stack:has([data-layer=body] img[hidden]) .castle-sleep-eyes{visibility:hidden}
+#castleV3 .is-sleeping .castle-sleep-eyes,#castleV3 .is-sleeping .castle-sleep-fold,#castleV3 .is-sleeping .castle-sleep-zzz{display:block}
+#castleV3 .is-sleeping .castle-room-doll-rig{clip-path:inset(-20% -40% 424px -40%)}
+#castleV3 .is-sleeping .castle-ground-shadow,#castleV3 .is-sleeping [data-layer=back],#castleV3 .is-sleeping [data-layer=back-back],#castleV3 .is-sleeping [data-layer=hand],#castleV3 .is-sleeping [data-layer=hand-back]{visibility:hidden}
+#castleV3 .is-sleeping .castle-doll-stack{animation-duration:6.5s}
+#castleV3 .castle-sleep-fold{left:-112px;top:-9px;width:224px;height:28px;border-radius:14px;background:linear-gradient(#e6dbf4,#c9b6e4);box-shadow:0 5px 6px #6a4a8a33;border-top:4px solid #f4eefc}
+#castleV3 .castle-sleep-zzz{left:0;top:0;width:0;height:0;font-weight:900;color:#8a62b5;text-shadow:0 0 8px #fff,0 0 4px #fff}
+#castleV3 .castle-sleep-zzz span{position:absolute;opacity:.95;animation:castle-zzz 3s ease-in-out infinite}
+#castleV3 .castle-sleep-zzz span:nth-child(1){left:0;top:40px;font-size:40px}
+#castleV3 .castle-sleep-zzz span:nth-child(2){left:36px;top:0;font-size:54px;animation-delay:.6s}
+#castleV3 .castle-sleep-zzz span:nth-child(3){left:82px;top:-50px;font-size:70px;animation-delay:1.2s}
+@keyframes castle-zzz{0%,100%{opacity:.25;transform:translate(0,8px)}50%{opacity:1;transform:translate(6px,-10px)}}
+#castleV3 .castle-room-stage.is-calm .castle-sleep-zzz span,html.low313 #castleV3 .castle-sleep-zzz span{animation:none}
+@media(prefers-reduced-motion:reduce){#castleV3 .castle-sleep-zzz span{animation:none!important}}
 #castleV3 .castle-room-tray{width:100%;display:grid;gap:6px}
 #castleV3 .castle-room-categories{display:flex;justify-content:center;gap:6px;overflow-x:auto;max-width:100%;padding:2px 1px}
 #castleV3 .castle-room-categories .castle-category-tab{min-width:72px;width:auto;flex:1;max-width:140px;padding:4px}
@@ -4516,14 +4548,20 @@ function error312(){
     node.setAttribute('aria-label',item?item.word:'Búp bê');node.setAttribute('role','button');node.tabIndex=0;
     const scaled=el('div','castle-room-scaled'),drop=el('div','castle-room-drop');
     const shadow=item&&item.zone!=='floor'?null:el('div','castle-room-contact');
-    let art=null,doll=null;
+    let art=null,doll=null,pose=null,fold=null,zzz=null;
     if(item){art=roomArt(item);if(shadow){shadow.style.width=Math.round(item.w*.82)+'px';shadow.style.height=Math.max(18,Math.min(75,item.w*.1))+'px';scaled.append(shadow);}drop.append(art);}
     else{
       // Doll rig reuses T3's layers and measured foot anchor. Its own oval shadow is inside the rig.
-      doll=createDollRig();doll.rig.classList.add('castle-room-doll-rig');doll.rig.style.width=ROOM_DOLL_W+'px';doll.rig.style.height=ROOM_DOLL_H+'px';setStyle(doll.rig,'--cv-paper-unit',ROOM_DOLL_W/DOLL_W+'px');drop.append(doll.rig);
+      doll=createDollRig();doll.rig.classList.add('castle-room-doll-rig');doll.rig.style.width=ROOM_DOLL_W+'px';doll.rig.style.height=ROOM_DOLL_H+'px';setStyle(doll.rig,'--cv-paper-unit',ROOM_DOLL_W/DOLL_W+'px');
+      pose=el('div','castle-room-pose');pose.append(doll.rig);drop.append(pose);
+      const eyes=el('div','castle-sleep-eyes');eyes.setAttribute('aria-hidden','true');eyes.innerHTML=SLEEP_EYES;
+      Object.assign(eyes.style,{left:100*pngFrame.left+'%',top:100*pngFrame.top+'%',width:100*pngFrame.w+'%',height:100*pngFrame.h+'%'});
+      doll.nodes.get('body').after(eyes);
+      fold=el('div','castle-sleep-fold');zzz=el('div','castle-sleep-zzz');zzz.append(el('span','','z'),el('span','','z'),el('span','','Z'));
+      drop.append(fold,zzz);
     }
     scaled.append(drop);node.append(scaled);const zone=item?item.zone:'floor',layer=ui.planes[zone==='wall'?'wallDecor':zone==='rug'?'rugs':'objects'];layer.append(node);
-    const part={node,scaled,drop,art,item,doll,zone,point:null};
+    const part={node,scaled,drop,art,item,doll,pose,fold,zzz,zone,point:null};
     node.addEventListener('pointerdown',e=>roomDown(ui,e,id));
     node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();roomTapPlaced(ui,id);}});
     return part;
@@ -4537,15 +4575,115 @@ function error312(){
   function sortRoom(ui){
     for(const zone of ['wall','rug','floor']){
       const pieces=[...ui.parts.values()].filter(part=>part.zone===zone).sort((a,b)=>a.point.y-b.point.y||a.node.dataset.piece.localeCompare(b.node.dataset.piece));
+      if(zone==='floor'&&ui.sleeping){
+        const doll=ui.parts.get('doll'),bed=ui.parts.get(ui.sleeping);
+        if(doll&&bed){pieces.splice(pieces.indexOf(doll),1);pieces.splice(pieces.indexOf(bed)+1,0,doll);}
+      }
       pieces.forEach((part,i)=>part.node.style.zIndex=String(i+1));
     }
   }
-  function roomTapPlaced(ui,id){roomAction(ui,state=>{if(id==='doll'){ui.selected=null;speak('doll');}else{const item=byId.get(id);if(!item||!state.room.placed.some(p=>p.id===id))return;ui.selected=id;speak(item.word);}refreshRoom(ui,state);});}
+  // ===== Tương tác đồ vật – Đợt 1: đi ngủ. Không lưu thêm gì vào castleV1. =====
+  // u: tâm chỗ nằm theo chiều ngang khung đồ vật; v: mép chăn theo chiều dọc (0 = đỉnh, 1 = đáy).
+  const ROOM_INTERACTIONS={
+    furn_fairy_01:{action:'sleep',u:.5,v:.65,scale:.84,say:'Good night! Sweet dreams!',wake:'Good morning!'}
+  };
+  // Đơn vị khung búp bê 320×640: bàn chân ở y=621.9; cắt ngang ngực ở y=216.
+  const SLEEP_CUT=216,DOLL_FOOT=640*1990/2048;
+  // Nhắm mắt: vẽ trên đúng hệ tọa độ ảnh doll_base 756×1344.
+  const SLEEP_EYES='<svg viewBox="0 0 756 1344" preserveAspectRatio="none">'
+    +'<defs><radialGradient id="castleLid"><stop offset=".8" stop-color="#f0c7a8"/><stop offset="1" stop-color="#f0c7a8" stop-opacity="0"/></radialGradient></defs>'
+    +'<ellipse cx="315" cy="280" rx="37" ry="27" fill="url(#castleLid)"/><ellipse cx="441" cy="280" rx="37" ry="27" fill="url(#castleLid)"/>'
+    +'<g fill="none" stroke="#4a2b2c" stroke-linecap="round"><path stroke-width="5.5" d="M293 280Q317 299 342 281M414 281Q439 299 463 280"/>'
+    +'<path stroke-width="3.5" d="M294 281l-8 5M300 287l-5 7M462 281l8 5M456 287l5 7"/></g></svg>';
+  function sleepSpot(room){
+    const d=room.doll;
+    return room.placed.find(p=>ROOM_INTERACTIONS[p.id]&&byId.has(p.id)&&Math.abs(d.x-p.x)<3&&Math.abs(d.y-p.y)<3)||null;
+  }
+  // Búp bê (tính ở giữa người) đang nằm trên món nào?
+  function dropTarget(room,point){
+    const cy=point.y-300*depth(point.y);
+    return room.placed.filter(p=>{const it=byId.get(p.id);if(!it||!ROOM_INTERACTIONS[p.id])return false;const k=depth(p.y);
+      return Math.abs(point.x-p.x)<it.w*k*.38&&cy<=p.y&&cy>=p.y-it.h*k*.7;}).sort((a,b)=>b.y-a.y)[0]||null;
+  }
+  function highlightTarget(ui,id){for(const [key,part] of ui.parts)part.node.classList.toggle('is-drop-target',key===id);}
+  function clearSleep(ui){
+    ui.sleeping=null;const part=ui.parts.get('doll');if(!part)return;
+    part.node.classList.remove('is-sleeping');part.pose.style.transform='';
+  }
+  function applySleep(ui,room){
+    const spot=ui.walk?null:sleepSpot(room),part=ui.parts.get('doll');
+    if(!part)return;if(!spot){clearSleep(ui);return;}
+    const cfg=ROOM_INTERACTIONS[spot.id],item=byId.get(spot.id);
+    const x=(cfg.u-.5)*item.w*(spot.flip?-1:1),y=-(1-cfg.v)*item.h;
+    ui.sleeping=spot.id;part.node.classList.add('is-sleeping');
+    part.pose.style.transform='translate('+x+'px,'+y+'px) scale('+cfg.scale+') translate(0px,'+(DOLL_FOOT-SLEEP_CUT)+'px)';
+    part.fold.style.transform='translate('+x+'px,'+y+'px)';
+    part.zzz.style.transform='translate('+(x+70)+'px,'+(y-150)+'px)';
+  }
+  // ===== Ngày / đêm. Lưu ở khóa riêng, không đổi schema castleV1. =====
+  const nightKey=profile=>'castleNight:'+profile;
+  function isNight(profile){try{return global.localStorage.getItem(nightKey(profile))==='1';}catch(e){return false;}}
+  function saveNight(profile,on){try{global.localStorage.setItem(nightKey(profile),on?'1':'0');}catch(e){}}
+  function paintNight(ui){
+    const on=isNight(ui.profile);ui.stage.classList.toggle('is-night',on);
+    ui.dayNight.dataset.mode=on?'sun':'moon';ui.dayNight.setAttribute('aria-label',on?'Trời sáng':'Trời tối');
+  }
+  function dayNightIcon(kind,emoji){
+    const box=el('span','castle-daynight-icon castle-daynight-'+kind),img=el('img'),fallback=el('span','',emoji);
+    img.alt='';img.draggable=false;img.hidden=true;
+    img.addEventListener('load',()=>{img.hidden=false;fallback.hidden=true;});
+    img.addEventListener('error',()=>{img.hidden=true;fallback.hidden=false;});
+    box.append(img,fallback);try{sourceImage(img,assetURL('icon_'+kind+'.webp'));}catch(e){}
+    return box;
+  }
+  function stopWalk(ui){
+    if(!ui.walk)return;const walk=ui.walk;ui.walk=null;global.clearTimeout(walk.timer);
+    const part=ui.parts.get('doll');
+    if(part){part.node.classList.remove('is-walking');part.node.style.transition=part.scaled.style.transition='';}
+  }
+  // Vị trí mới đã được lưu; hàm này chỉ diễn cảnh đi từ chỗ cũ đến chỗ mới.
+  function walkDoll(ui,state,next,done){
+    const from={...state.room.doll},to=next.doll,dist=Math.hypot(to.x-from.x,to.y-from.y);
+    const still=roomReduced(ui)||dist<5;
+    if(!still)ui.walk={timer:0};
+    roomCommit(ui,state,next);
+    if(still){done();return;}
+    const part=ui.parts.get('doll'),ms=Math.round(clamp(dist*2.4,900,2600));
+    placePiece(ui,part,from);void part.node.offsetWidth;
+    part.node.classList.add('is-walking');part.node.style.zIndex='99';
+    part.node.style.transition=part.scaled.style.transition='transform '+ms+'ms linear';
+    placePiece(ui,part,to);
+    ui.walk.timer=global.setTimeout(()=>{
+      if(roomDOM!==ui)return;stopWalk(ui);
+      if(activeRoom(ui))refreshRoom(ui,readState(ui.profile));
+      done();
+    },ms+60);
+  }
+  function toggleDayNight(ui){roomAction(ui,state=>{
+    stopWalk(ui);const night=!isNight(ui.profile);saveNight(ui.profile,night);paintNight(ui);ui.selected=null;
+    const next=roomCopy(state.room),spot=sleepSpot(state.room);
+    if(night){
+      if(spot){refreshRoom(ui,state);speak(ROOM_INTERACTIONS[spot.id].say);return;}
+      const d=next.doll,beds=next.placed.filter(p=>ROOM_INTERACTIONS[p.id]&&byId.has(p.id))
+        .sort((a,b)=>Math.hypot(a.x-d.x,a.y-d.y)-Math.hypot(b.x-d.x,b.y-d.y));
+      if(!beds.length){refreshRoom(ui,state);speak('Where is my bed?');return;}
+      next.doll={x:beds[0].x,y:beds[0].y};speak('Time for bed!');
+      walkDoll(ui,state,next,()=>{if(roomDOM===ui&&isNight(ui.profile))speak(ROOM_INTERACTIONS[beds[0].id].say);});
+    }else{
+      if(!spot){refreshRoom(ui,state);speak('Good morning!');return;}
+      // Bước ra đứng cạnh giường, về phía giữa phòng.
+      const item=byId.get(spot.id),side=spot.x<1024?1:-1;
+      next.doll=roomPoint(null,spot.x+side*(item.w*depth(spot.y)*.5+150),spot.y+120);
+      speak(ROOM_INTERACTIONS[spot.id].wake);walkDoll(ui,state,next,()=>{});
+    }
+  });}
+  function roomTapPlaced(ui,id){roomAction(ui,state=>{if(id==='doll'){ui.selected=null;const spot=sleepSpot(state.room);speak(spot?ROOM_INTERACTIONS[spot.id].say:'doll');}else{const item=byId.get(id);if(!item||!state.room.placed.some(p=>p.id===id))return;ui.selected=id;speak(item.word);}refreshRoom(ui,state);});}
   function roomDown(ui,event,id){
     if(!activeRoom(ui)||ui.drag||ui.parentPanel||event.button!==0||event.isPrimary===false)return;
+    if(ui.walk){stopWalk(ui);refreshRoom(ui,readState(ui.profile));}
     const part=id?ui.parts.get(id):null;if(id&&!part)return;if(part)part.drop.classList.remove('castle-room-dropping');
     event.preventDefault();event.stopPropagation();
-    const drag={pointer:event.pointerId,id,part,startX:event.clientX,startY:event.clientY,origin:part?{...part.point}:null,look:ui.look,scale:ui.scale||1,moved:false,preview:null};
+    const drag={lift:id==='doll'&&ui.sleeping?260*depth(part.point.y):0,pointer:event.pointerId,id,part,startX:event.clientX,startY:event.clientY,origin:part?{...part.point}:null,look:ui.look,scale:ui.scale||1,moved:false,preview:null};
     ui.drag=drag;
     root.classList.add('castle-room-dragging');
     try{ui.stage.setPointerCapture(event.pointerId);}catch(e){}
@@ -4555,24 +4693,37 @@ function error312(){
     event.preventDefault();if(!activeRoom(ui)){roomEnd(ui,event,true);return;}
     const dx=event.clientX-d.startX,dy=event.clientY-d.startY;
     if(!d.moved&&Math.hypot(dx,dy)<5)return;
+    if(!d.moved){
+      // Nhấc búp bê dậy, hoặc kéo giường đi: bỏ tư thế ngủ ngay.
+      if(d.id&&(d.id==='doll'||d.id===ui.sleeping))clearSleep(ui);
+    }
     d.moved=true;
     if(!d.part){if(!roomReduced(ui))paintParallax(ui,d.look+dx/Math.max(90,ui.stage.clientWidth*.26));return;}
-    d.preview={...d.origin,...roomPoint(d.part.item,d.origin.x+dx/d.scale,d.origin.y+dy/d.scale)};
+    d.preview={...d.origin,...roomPoint(d.part.item,d.origin.x+dx/d.scale,d.origin.y+d.lift+dy/d.scale)};
     placePiece(ui,d.part,d.preview);sortRoom(ui);
+    if(d.id==='doll'){const t=dropTarget(readState(ui.profile).room,d.preview);highlightTarget(ui,t&&t.id);}
   }
   function roomEnd(ui,event,cancel=false){
     const d=ui.drag;if(!d||d.pointer!==event.pointerId)return;
     event.preventDefault();ui.drag=null;root.classList.remove('castle-room-dragging');
     try{if(ui.stage.hasPointerCapture(d.pointer))ui.stage.releasePointerCapture(d.pointer);}catch(e){}
+    highlightTarget(ui,null);
     if(!activeRoom(ui))return;
-    if(cancel){if(d.part){placePiece(ui,d.part,d.origin);sortRoom(ui);}else paintParallax(ui,d.look);return;}
+    if(cancel){if(d.part){placePiece(ui,d.part,d.origin);if(d.moved)refreshRoom(ui,readState(ui.profile));else sortRoom(ui);}else paintParallax(ui,d.look);return;}
     if(!d.part){ui.aim=ui.look;ui.manualUntil=performance.now()+5000;ui.selected=null;refreshRoom(ui,readState(ui.profile));return;}
     if(!d.moved){roomTapPlaced(ui,d.id);return;}
     roomAction(ui,state=>{
       const next=roomCopy(state.room),current=d.id==='doll'?next.doll:next.placed.find(p=>p.id===d.id);
       // Stop a stale gesture if another tab edited the same piece while it was held.
       if(!current||current.x!==d.origin.x||current.y!==d.origin.y||current.flip!==d.origin.flip){refreshRoom(ui,state);return;}
-      if(d.preview){current.x=d.preview.x;current.y=d.preview.y;ui.selected=null;roomCommit(ui,state,next);}
+      if(d.preview){
+        current.x=d.preview.x;current.y=d.preview.y;ui.selected=null;
+        const target=d.id==='doll'?dropTarget(next,d.preview):null,before=sleepSpot(state.room);
+        if(target){current.x=target.x;current.y=target.y;}
+        roomCommit(ui,state,next);
+        if(target)speak(ROOM_INTERACTIONS[target.id].say);
+        else if(d.id==='doll'&&before&&!isNight(ui.profile))speak(ROOM_INTERACTIONS[before.id].wake);
+      }
     });
   }
   function updateRoomControls(ui,state){
@@ -4593,6 +4744,7 @@ function error312(){
       placePiece(ui,part,p);part.node.classList.toggle('is-selected',ui.selected===p.id);if(part.doll)syncDoll(part.doll,state);
       if(dropId===p.id&&!roomReduced(ui)){part.drop.classList.remove('castle-room-dropping');void part.drop.offsetWidth;part.drop.classList.add('castle-room-dropping');}
     }
+    applySleep(ui,{doll:state.room.doll,placed:valid});
     sortRoom(ui);updateRoomControls(ui,state);
     const owned=new Set(state.owned),items=catalogByOwned(catalog.items.filter(it=>it.kind!=='wear'),state);
     const available=ROOM_TABS.filter(([category])=>category==='all'||items.some(it=>it.kind===category||it.slot===category));
@@ -4635,11 +4787,16 @@ function error312(){
     const planes={};for(const name of ['wall','floor','wallDecor','rugs','objects','front']){planes[name]=roomLayer(name);scene.append(planes[name]);}
     stage.append(scene);content.append(stage);
     const tray=el('section','castle-room-tray'),tools=el('div','castle-room-tools');
-    const ui={profile,content,stage,scene,planes,surfaces:{},parts:new Map(),scale:1,look:0,aim:0,manualUntil:0,drag:null,selected:null,raf:0,observer:null,parentPanel:null,cardKey:null,tabKey:null,media:typeof global.matchMedia==='function'?global.matchMedia('(prefers-reduced-motion: reduce)'):null};
+    const ui={profile,content,stage,scene,planes,surfaces:{},parts:new Map(),scale:1,look:0,aim:0,manualUntil:0,drag:null,walk:null,sleeping:null,selected:null,raf:0,observer:null,parentPanel:null,cardKey:null,tabKey:null,media:typeof global.matchMedia==='function'?global.matchMedia('(prefers-reduced-motion: reduce)'):null};
     const action=(icon,label,fn)=>button('castle-room-action',icon,label,fn);
     ui.undo=action('↶','Hoàn tác',()=>roomUndoClick(ui));ui.flip=action('⇄','Lật món đã chọn',()=>editPlaced(ui,'flip'));ui.stow=action('📦','Cất món đã chọn',()=>editPlaced(ui,'stow'));
-    ui.calm=action('🌙','Chế độ êm',()=>roomAction(ui,s=>{const prefs=roomMotion(profile);prefs.calm=!prefs.calm;ui.stage.classList.toggle('is-calm',roomReduced(ui));refreshRoom(ui,s);}));
+    ui.calm=action('🤫','Chế độ êm',()=>roomAction(ui,s=>{const prefs=roomMotion(profile);prefs.calm=!prefs.calm;ui.stage.classList.toggle('is-calm',roomReduced(ui));refreshRoom(ui,s);}));
     ui.parent=action('🔒','Cài đặt phụ huynh',()=>parentRoom(ui));
+    const sky=el('div','castle-night-sky');sky.setAttribute('aria-hidden','true');
+    ui.dayNight=button('castle-daynight',undefined,'Trời tối',()=>toggleDayNight(ui));
+    ui.dayNight.append(dayNightIcon('moon','🌙'),dayNightIcon('sun','☀️'));
+    ui.dayNight.addEventListener('pointerdown',e=>e.stopPropagation());
+    stage.append(sky,ui.dayNight);
     tools.append(ui.undo,ui.flip,ui.stow,ui.calm,ui.parent);
     ui.tabs=el('nav','castle-room-categories');ui.grid=el('div','castle-items castle-room-grid');
     const lower=el('div','castle-room-lower'),pager=el('div','castle-room-pager');
@@ -4649,7 +4806,7 @@ function error312(){
     stage.addEventListener('pointerdown',e=>roomDown(ui,e,null));stage.addEventListener('pointermove',e=>roomMove(ui,e),{passive:false});
     stage.addEventListener('pointerup',e=>roomEnd(ui,e));stage.addEventListener('pointercancel',e=>roomEnd(ui,e,true));stage.addEventListener('lostpointercapture',e=>roomEnd(ui,e,true));
     stage.addEventListener('contextmenu',e=>e.preventDefault());
-    roomDOM=ui;paintParallax(ui,0);refreshRoom(ui,state);return content;
+    roomDOM=ui;paintNight(ui);paintParallax(ui,0);refreshRoom(ui,state);return content;
   }
   function bindRoom(){
     const ui=roomDOM;if(!ui)return;roomFrame(ui);
@@ -4667,7 +4824,7 @@ function error312(){
     ui.raf=global.requestAnimationFrame(tick);
   }
   function disposeRoom(){
-    const ui=roomDOM;if(!ui)return;roomDOM=null;
+    const ui=roomDOM;if(!ui)return;stopWalk(ui);roomDOM=null;
     if(ui.observer)ui.observer.disconnect();if(ui.raf)global.cancelAnimationFrame(ui.raf);if(ui.orientation)global.removeEventListener('deviceorientation',ui.orientation);
     if(root)root.classList.remove('castle-room-dragging');
   }
