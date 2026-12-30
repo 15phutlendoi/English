@@ -1923,9 +1923,13 @@ html.low313 #castleV3 .castle-doll-stack{animation:none!important}
 <div id="app"><div style="padding:20vh 1em;text-align:center"><h2>🏰 English Adventure</h2><p id="loading312">Đang mở vương quốc…</p><noscript>Hãy mở index.html bằng trình duyệt có JavaScript.</noscript></div></div>
 <script>
 let boot312=setTimeout(()=>{if(document.querySelector('#loading312'))error312()},45000)
-function error312(){
+function error312(err){
+ const why=location.protocol==='file:'?'Bạn đang mở tệp trực tiếp. Chế độ Firebase cần chạy qua địa chỉ https.'
+  :err?.message==='NO_API_KEY'?'Chưa dán apiKey vào tệp firebase-client.js.'
+  :/firebase-client/.test(err?.message||'')?'Không tải được tệp firebase-client.js. Hãy đặt tệp này cùng thư mục với index.html.'
+  :'Kiểm tra kết nối, tệp firebase-client.js (cùng thư mục với index.html) và quyền tải Firebase.'
  const el=document.getElementById('app')
- el.innerHTML='<div style="text-align:center;margin:20vh auto;max-width:520px"><h2>🏰 English Adventure</h2><p>Chưa mở được trò chơi. Kiểm tra kết nối, tệp firebase-client.js và quyền tải Firebase.</p><button onclick="location.reload()">Thử lại</button> <button onclick="location.search=&quot;local=1&quot;">Chơi trên máy</button></div>'
+ el.innerHTML='<div style="text-align:center;margin:20vh auto;max-width:520px"><h2>🏰 English Adventure</h2><p>Chưa mở được trò chơi. '+why+'</p><button onclick="location.reload()">Thử lại</button> <button onclick="location.search=&quot;local=1&quot;">Chơi trên máy</button></div>'
 }
 </script>
 <div id="fxLayer" style="position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden"></div>
@@ -4982,6 +4986,9 @@ function error312(){
 
 </script>
 <style id="castle2-style">
+#castleV3.c2 button.c2-group{min-height:52px;flex:none;white-space:nowrap;font-size:17px;font-weight:700}
+.c2-groups{border-top:0;border-bottom:2px solid var(--line);padding-top:6px;padding-bottom:8px}
+.c2-warn{margin:8px 12px;padding:10px 14px;border-radius:14px;background:#fff0c9;color:#7a4d0c;overflow-wrap:anywhere}
 #castleV3.c2{--ink:#513f61;--line:#e6d6ec;--pri:#8a62b5;overflow:hidden;display:flex;flex-direction:column;background:#f6eefa;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #castleV3.c2 button{min-height:64px;min-width:64px;padding:6px 14px;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 3px 0 #e2d2ea;font-size:18px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #castleV3.c2 button.pri{background:var(--pri);color:#fff;border-color:#7650a0;box-shadow:0 3px 0 #644389}
@@ -5036,6 +5043,7 @@ function error312(){
 .c2-spot.bad{background:#e8606066;border-color:#cf3f3f}
 .c2-grid{position:absolute;pointer-events:none;z-index:930;background-image:linear-gradient(#7a5a9a2e 1px,#0000 1px),linear-gradient(90deg,#7a5a9a2e 1px,#0000 1px)}
 .c2-doll{position:absolute;width:0;height:0;pointer-events:none}
+.c2-doll *{pointer-events:none!important}
 .c2-doll .castle-doll-rig{position:absolute!important;max-width:none!important;max-height:none!important;height:auto;aspect-ratio:auto!important;transform:translate(calc(-1*var(--cv-foot-x)),calc(-1*var(--cv-foot-y)))}
 .c2-pose{position:absolute;left:0;top:0;transform-origin:0 0}
 .c2-doll.walk .c2-pose{animation:c2-walk .46s ease-in-out infinite}
@@ -5175,7 +5183,7 @@ function error312(){
 {"id":"bath_08","file":"bath_08.webp","type":"floor_item","ratio":"4:3","multi":true,"word":"two-step kids stool","price":8,"batch":12,"action":null,"vi":"Ghế đôn hai bậc gỗ màu kem và hồng phấn khoét hình ngôi sao","w":6,"h":4,"d":2},
 {"id":"bath_09","file":"bath_09.webp","type":"floor_item","ratio":"3:4","multi":true,"word":"spa candle stand","price":15,"batch":12,"action":null,"vi":"Kệ spa ba tầng màu kem đựng khăn cuộn tím & lọ muối tắm hồng","w":6,"h":9,"d":2},
 {"id":"bath_10","file":"bath_10.webp","type":"wall_item","ratio":"1:1","multi":true,"word":"pearl seashell mirror","price":20,"batch":12,"action":"mirror","vi":"Gương treo tường hình vỏ sò ngọc trai có hai đèn tròn hai bên","w":7,"h":7,"d":0},
-{"id":"music_02","file":"music_02.webp","type":"floor_item","ratio":"3:4","multi":true,"word":"princess golden harp","price":30,"batch":12,"action":"music","vi":"Đàn hạc công chúa gỗ kem & vàng đồng chạm hình thiên nga và hoa hồng","w":8,"h":13,"d":3,"hold":true},
+{"id":"music_02","file":"music_02.webp","type":"floor_item","ratio":"3:4","multi":true,"word":"princess golden harp","price":30,"batch":12,"action":"music","vi":"Đàn hạc công chúa gỗ kem & vàng đồng chạm hình thiên nga và hoa hồng","w":8,"h":13,"d":3},
 {"id":"decor_11","file":"decor_11.webp","type":"floor_item","ratio":"4:3","multi":true,"word":"royal crown chest","price":20,"batch":13,"action":"open","vi":"Rương báu công chúa hồng phấn viền vàng có vương miện & ngăn kéo","w":9,"h":6,"d":2},
 {"id":"decor_12","file":"decor_12.webp","type":"floor_item","ratio":"3:4","multi":true,"word":"plush bunny toy","price":15,"batch":13,"action":"hug","vi":"Thỏ bông màu kem đeo nơ tím oải hương","w":5,"h":7,"d":1},
 {"id":"lamp_11","file":"lamp_11.webp","type":"floor_item","ratio":"3:4","multi":true,"word":"crown table lamp","price":8,"batch":13,"action":"light","vi":"Đèn bàn chao hồng viền ren kem in vương miện vàng","w":4,"h":6,"d":1},
@@ -5354,6 +5362,21 @@ function error312(){
   'use strict';
   const CASTLE2_BASE='https://ik.imagekit.io/dreamteams/english_adventure/';
   const data=JSON.parse(document.getElementById('castle2Catalog').textContent);
+  // Ảnh mới có thể nằm ở gốc hoặc thư mục con: dò lần lượt, hoặc phụ huynh dán link một ảnh.
+  const BASES=[CASTLE2_BASE,CASTLE2_BASE+'assets/',CASTLE2_BASE+'assets/lau_dai_bup_be_v4_assets/'];
+  let base=CASTLE2_BASE;try{base=localStorage.getItem('castle2Base')||CASTLE2_BASE;}catch{}
+  const useBase=b=>{const changed=b!==base;base=b;try{localStorage.setItem('castle2Base',b);if(changed)localStorage.removeItem('castle2Waiting');}catch{}return changed;};
+  const has=src=>new Promise(res=>{const im=new Image(),t=setTimeout(()=>res(false),8000);im.crossOrigin='anonymous';im.onload=()=>{clearTimeout(t);res(true);};im.onerror=()=>{clearTimeout(t);res(false);};im.src=src;});
+  async function findBase(){
+    for(const b of [...new Set([base,...BASES])])for(const f of ['wall_01.webp','chair_02.webp','hub_sky_01.webp'])
+      if(await has(b+f+'?tr=w-200'))return {found:true,changed:useBase(b)};
+    return {found:false,changed:false};
+  }
+  function setBase(link){
+    let u;try{u=new URL(String(link).trim());}catch{return false;}
+    if(u.protocol!=='https:'||u.hostname!=='ik.imagekit.io')return false;
+    useBase(u.origin+u.pathname.replace(/[^/]*$/,''));return true;
+  }
   const CASTLE2_CATALOG=Object.freeze(data.items.map(it=>Object.freeze({...it,source:'new'})));
   const ids=new Set(CASTLE2_CATALOG.map(it=>it.id));
   // Búp bê đứng ở đâu khi chơi với món đồ, khai báo theo action chứ không theo tên món.
@@ -5389,7 +5412,7 @@ function error312(){
     });
     cacheFrom=live;return cache=Object.freeze([...CASTLE2_CATALOG,...old].map(it=>Object.freeze(wire(it))));
   }
-  const url=it=>it.source==='new'?CASTLE2_BASE+it.file:global.CastleCatalogT7.assetURL(it.file);
+  const url=it=>it.source==='new'?base+it.file:global.CastleCatalogT7.assetURL(it.file);
 
   // ---- Kiểm tra ảnh ----
   const SCAN=256,ALPHA=40;
@@ -5528,7 +5551,7 @@ function error312(){
     node.append(grid);
   }
   function mountCheck(target){node=target;paint();}
-  global.Castle2Catalog=Object.freeze({base:CASTLE2_BASE,catalog:CASTLE2_CATALOG,all,url,mountCheck});
+  global.Castle2Catalog=Object.freeze({findBase,setBase,get base(){return base;},catalog:CASTLE2_CATALOG,all,url,mountCheck});
 })(window);
 </script>
 <script id="castle2-core">
@@ -5741,7 +5764,7 @@ function error312(){
   const ACT_ICON={sit:'🪑',lie:'🛏️',table:'🍽️',study:'✏️',read:'📚',mirror:'🪞',wardrobe:'👗',light:'💡',shower:'🚿',toilet:'🚽',towel:'🧺',music:'🎵',hug:'🧸',jump:'🤸',climb:'🧗',ride:'🚲',play:'🧩',open:'🎁',cook:'🍳',look:'✨'};
   const CARE=[['fed','🍎','table'],['slept','🛏️','lie'],['bathed','🛁','shower'],['studied','✏️','study']];
   const LEARN_GOAL=5;
-  let host=null,root=null,screen=null,roomId=null,deco=false,sel=null,token=0,byId=new Map(),byIdFrom=null,offStore=null,shopTab='all',wearTab='all',undo=[],dead=new Set(),toastTimer=0,lastDay='';
+  let host=null,root=null,screen=null,roomId=null,deco=false,sel=null,token=0,byId=new Map(),byIdFrom=null,offStore=null,shopTab='all',shopSub='all',trayTab='all',wearTab='all',undo=[],dead=new Set(),toastTimer=0,lastDay='';
   const lit=new Set();
   const map=()=>{const list=Cat.all();if(byIdFrom!==list){byIdFrom=list;byId=new Map(list.map(it=>[it.id,it]));}return byId;};
   const say=t=>{try{host.speak(t);}catch{}};
@@ -5873,7 +5896,7 @@ function error312(){
     const learned=C.starsOn(v,today())>=LEARN_GOAL,learn=btn('ico'+(learned?' on':''),learned?'✅':'📖','Học bài: '+C.starsOn(v,today())+'/'+LEARN_GOAL,()=>{say('Let’s learn!');close();});bar.append(learn);
     for(const t of tasks()){const b=btn('ico'+(t.done?' on':''),t.done?'✅':t.icon,t.kind,()=>goCare(t));b.dataset.care=t.kind;bar.append(b);}
     const g=btn('ico'+(gift?' pulse':''),'🎁','Hộp quà',()=>openGift());g.dataset.act2='gift';g.disabled=!gift;bar.append(g);
-    bar.append(btn('ico','🔤','Ôn từ trong lâu đài',()=>vocab()),btn('ico','👗','Thử đồ',()=>go('wardrobe')),btn('ico','🛒','Cửa hàng',()=>shop()));
+    bar.append(btn('c2-group','🧳 Kho đồ','Kho đồ',()=>bag()),btn('ico','🔤','Ôn từ trong lâu đài',()=>vocab()),btn('ico','👗','Thử đồ',()=>go('wardrobe')),btn('ico','🛒','Cửa hàng',()=>shop()));
   }
   function unlockRoom(r){
     const v=V(),price=C.roomPrice(v,r),bal=C.balance(v);say(r.en);
@@ -5914,7 +5937,7 @@ function error312(){
   let room=null;const doll={room:null,x:0,row:0,busy:false,sleeping:false};
   function drawRoom(){
     const r=C.roomOf(roomId),v=V();
-    root.append(top(r.icon+' '+r.vi,()=>{if(deco){deco=false;sel=null;paint();}else go('hub');},btn('ico'+(deco?' on':''),deco?'✓':'🎨',deco?'Xong':'Trang trí phòng',()=>{deco=!deco;sel=null;stopAct();paint();}),btn('ico','🛒','Cửa hàng',()=>shop())));
+    root.append(top(r.icon+' '+r.vi,()=>{if(deco){deco=false;sel=null;paint();}else go('hub');},btn('c2-group'+(deco?' on':''),deco?'✓ Xong':'🎨 Trang trí',deco?'Xong':'Trang trí phòng',()=>{deco=!deco;sel=null;stopAct();paint();}),btn('ico','🛒','Cửa hàng',()=>shop())));
     const main=el('main','c2-main'),scroll=el('div','c2-scroll');main.append(scroll);root.append(main);
     if(deco)root.append(tray());
     const vw=main.clientWidth,vh=main.clientHeight,c=Math.max(8,Math.min(vh/(WALL_H+FLOOR_H),vw/Math.min(20,r.w)));
@@ -6043,6 +6066,59 @@ function error312(){
   });}
   async function vocab(){say('My castle words!');const ok=await quiz(8);if(ok){sound('buy');say('Wonderful!');if(screen==='hub')paint();}}
 
+  // ---- Phân nhóm: nhóm lớn > loại ----
+  const GROUPS=[
+    ['nen','🎨','Nền phòng',[['wall','Tường'],['floor','Sàn'],['front','Rèm']]],
+    ['noithat','🛋️','Nội thất',[['giuong','Giường'],['ghe','Ghế'],['ban','Bàn'],['tu','Tủ và kệ']]],
+    ['tambep','🛁','Tắm và bếp',[['tam','Phòng tắm'],['bep','Bếp']]],
+    ['choi','🧸','Vui chơi',[['gau','Thú bông và gối'],['dochoi','Đồ chơi'],['vandong','Vận động'],['nhac','Âm nhạc']]],
+    ['trangtri','🌸','Trang trí',[['cuaso','Cửa sổ'],['den','Đèn'],['tham','Thảm'],['treo','Treo tường'],['phukien','Cây và phụ kiện']]],
+    ['tudo','👗','Tủ đồ',[['toc','Tóc'],['vay','Váy và bộ'],['aoquan','Áo quần'],['giay','Giày'],['phu','Phụ kiện']]]];
+  const BY_PREFIX={chair:'ghe',table:'ban',shelf:'tu',lamp:'den',bath:'tam',music:'nhac',play:'vandong',window:'cuaso',rug:'tham'};
+  function subOf(it){
+    if(['wall','floor','front'].includes(it.type))return it.type;
+    if(it.type==='wear')return ({hair:'toc',dress:'vay',top:'aoquan',bottom:'aoquan',shoes:'giay'})[it.slot]||'phu';
+    if(it.type==='rug')return 'tham';
+    const w=(it.word||'').toLowerCase(),prefix=it.id.split('_')[0];
+    if(it.id==='table_07')return 'tu';
+    if(it.action==='light')return 'den';
+    if(/plush|teddy|bunny|cushion|pillow/.test(w))return 'gau';
+    if(BY_PREFIX[prefix])return BY_PREFIX[prefix];
+    if(/window/.test(w))return 'cuaso';
+    if(/\bbed\b/.test(w)&&!/lamp/.test(w))return 'giuong';
+    if(/kitchen/.test(w))return 'bep';
+    if(/chair|sofa|bean ?bag|stool|bench/.test(w))return 'ghe';
+    if(/table|tray/.test(w))return 'ban';
+    if(/wardrobe|shelf|chest|box/.test(w))return 'tu';
+    return it.type==='wall_item'?'treo':'phukien';
+  }
+  const groupOf=it=>GROUPS.find(g=>g[3].some(x=>x[0]===subOf(it)))[0];
+  function chips(list,cur,pick){
+    const bar=css(el('nav','c2-bar c2-groups'),{justifyContent:'flex-start'});
+    for(const [id,label] of list){const b=btn('c2-group'+(id===cur?' on':''),label,null,()=>pick(id));b.dataset.tab=id;bar.append(b);}
+    return bar;
+  }
+
+  // Đổi xong hoặc lấy từ kho: chọn phòng rồi đặt ngay.
+  function goPlace(it,roomTo){
+    dropOverlays();screen='room';roomId=roomTo;deco=true;sel=null;doll.room=null;paint();bring(it);
+  }
+  function placeAsk(it){
+    if(screen==='room'){goPlace(it,roomId);return;}
+    const rooms=ROOMS.filter(r=>C.unlocked(V(),r.id));
+    if(rooms.length===1){goPlace(it,rooms[0].id);return;}
+    const {box,close}=ask(),acts=el('div','c2-acts');box.append(thumb(it,160,130),el('h2','','Đặt vào phòng nào?'));
+    for(const r of rooms){const b=btn('',r.icon+' '+r.vi,null,()=>{close();goPlace(it,r.id);});b.dataset.place=r.id;acts.append(b);}
+    acts.append(btn('','📦 Để trong kho',null,()=>{close();paint();}));box.append(acts);
+  }
+  function bag(){
+    dropOverlays();const sheet=el('section','c2-sheet'),list=stock();sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Kho đồ');
+    sheet.append(top('🧳 Kho đồ của con',()=>{sheet.remove();paint();}));
+    if(!list.length)sheet.append(btn('pri','🛒 Kho đang trống, mở cửa hàng',null,()=>shop()));
+    else sheet.append(lazyCards(list.map(x=>x.it),it=>card(it,x=>placeAsk(x))));
+    root.append(sheet);refreshStars();
+  }
+
   // ---- Trang trí ----
   function stock(){const v=V(),{used}=C.layout(v,map()),out=[];
     for(const it of Cat.all()){if(!['floor_item','wall_item','rug','wall','floor','front'].includes(it.type))continue;const n=C.copies(v,it.id);if(!n)continue;
@@ -6054,11 +6130,14 @@ function error312(){
     const flip=btn('ico','⇄','Lật',()=>{const p=room.parts.get(sel);if(p)save(p,p.col,p.row,!p.flip);}),store=btn('ico','📦','Cất vào kho',()=>{const p=room.parts.get(sel);if(p){act({t:'stow',room:roomId,uid:p.uid,at:now()});sound('drop');sel=null;repaint();}});
     flip.dataset.tool=store.dataset.tool='1';flip.disabled=store.disabled=!sel;tools.append(flip,store,css(el('div'),{flex:'1'}));
     for(const [slot,icon] of [['wall','🖼️'],['floor','🟫'],['front','🎀']])if(r[slot]){const b=btn('ico',icon,'Gỡ '+slot,()=>{act({t:'surface',room:roomId,slot,id:null,at:now()});repaint();});b.append(css(el('span','','✕'),{fontSize:'16px'}));tools.append(b);}
-    for(const {it,left} of stock()){
+    const have=stock(),groups=GROUPS.filter(g=>have.some(x=>groupOf(x.it)===g[0]));
+    if(trayTab!=='all'&&!groups.some(g=>g[0]===trayTab))trayTab='all';
+    for(const {it,left} of have.filter(x=>trayTab==='all'||groupOf(x.it)===trayTab)){
       const on=left===null&&r[it.type]===it.id,b=btn('c2-chip'+(on?' on':''),undefined,wordOf(it),()=>{if(b.dataset.dragged){delete b.dataset.dragged;return;}bring(it);});
       b.dataset.item=it.id;b.append(thumb(it,76,72));if(left>1)b.append(el('em','','×'+left));if(left!==null)dragOut(b,it);row.append(b);
     }
     if(!row.children.length)row.append(btn('pri','🛒','Kho trống, mở cửa hàng',()=>shop()));
+    if(groups.length>1)t.append(chips([['all','Tất cả'],...groups.map(g=>[g[0],g[1]+' '+g[2]])],trayTab,id=>{trayTab=id;repaint();}));
     t.append(tools,row);return t;
   }
   function repaint(){const l=room?.scroll?.scrollLeft,r=root.querySelector('.c2-tray .c2-row:last-child')?.scrollLeft;paint();if(room&&l!=null)room.scroll.scrollLeft=l;const n=root.querySelector('.c2-tray .c2-row:last-child');if(n&&r)n.scrollLeft=r;}
@@ -6111,7 +6190,6 @@ function error312(){
   });}
 
   // ---- Cửa hàng ----
-  const TABS=[['all','🧺','Tất cả',()=>true],['floor_item','🪑','Đồ đạc',it=>it.type==='floor_item'&&it.action!=='light'],['light','💡','Đèn',it=>it.action==='light'],['wall_item','🪟','Treo tường',it=>it.type==='wall_item'&&it.action!=='light'],['rug','🟣','Thảm',it=>it.type==='rug'],['wall','🖼️','Tường',it=>it.type==='wall'],['floor','🟫','Sàn',it=>it.type==='floor'],['front','🎀','Rèm',it=>it.type==='front'],['wear','👗','Đồ mặc',it=>it.type==='wear']];
   function lazyCards(list,make){
     const grid=el('div','c2-cards'),spy=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){spy.unobserve(e.target);e.target.fill();}},{root:grid,rootMargin:'300px'}):null;
     for(const it of list){const card=make(it);grid.append(card);spy?spy.observe(card):card.fill();}return grid;
@@ -6124,16 +6202,21 @@ function error312(){
   }
   function shop(filter=null){
     dropOverlays();const sheet=el('section','c2-sheet'),v=V();sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Cửa hàng');
-    const tabs=css(el('nav','c2-bar'),{justifyContent:'flex-start'}),shut=()=>{sheet.remove();if(screen==='room')repaint();else paint();};
-    const def=TABS.find(t=>t[0]===shopTab)||TABS[0],use=filter||def[3];
-    for(const [id,icon,label] of TABS){const b=btn('ico'+(!filter&&id===shopTab?' on':''),icon,label,()=>{shopTab=id;shop();});b.dataset.tab=id;tabs.append(b);}
+    const shut=()=>{sheet.remove();if(screen==='room')repaint();else paint();};
+    const tabs=chips([['all','🧺 Tất cả'],...GROUPS.map(g=>[g[0],g[1]+' '+g[2]])],filter?null:shopTab,id=>{shopTab=id;shopSub='all';shop();});
+    const group=GROUPS.find(g=>g[0]===shopTab);
+    const subs=!filter&&group?chips([['all','Tất cả'],...group[3]],shopSub,id=>{shopSub=id;shop();}):null;
+    const use=filter||(it=>(!group||groupOf(it)===group[0])&&(!group||shopSub==='all'||subOf(it)===shopSub));
     const list=Cat.all().filter(it=>it.type!=='hub'&&!it.starter&&use(it)),bal=C.balance(v),rank=it=>waiting(it)?2:C.priceOf(v,it)<=bal?0:1;
-    const sorted=list.map((it,i)=>[rank(it),i,it]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
-    sheet.append(top('🛒 Cửa hàng',shut),tabs,lazyCards(sorted,it=>card(it,x=>offer(x,()=>shop(filter)))));root.append(sheet);refreshStars();
+    const sorted=list.map(it=>[rank(it),C.priceOf(v,it),it]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2].id.localeCompare(b[2].id)).map(x=>x[2]);
+    sheet.append(top('🛒 Cửa hàng',shut),tabs,...(subs?[subs]:[]));
+    if(Cat.all().filter(it=>it.source==='new'&&it.type!=='hub').every(waiting))sheet.append(el('p','c2-warn','Chưa tải được ảnh mới. Đang tìm ở: '+Cat.base+' (phụ huynh chỉnh trong mục Lâu đài của con).'));
+    sheet.append(lazyCards(sorted,it=>card(it,x=>offer(x,()=>shop(filter)))));root.append(sheet);refreshStars();
   }
   async function offer(it,after){
     say(wordOf(it));const v=V(),n=C.copies(v,it.id),{wrap,box,close}=ask(),acts=el('div','c2-acts'),price=C.priceOf(v,it),bal=C.balance(v);
     box.append(thumb(it,230,200),el('h2','',wordOf(it)||it.vi||''));acts.append(btn('','✕','Để sau',close));
+    if(n&&it.type!=='wear'&&stock().some(x=>x.it.id===it.id)){const put=btn('pri','🏠 Đặt vào phòng',null,()=>{close();placeAsk(it);});put.dataset.put='1';acts.append(put);}
     if(n&&!it.multi){box.append(el('div','big','✓'),acts);return;}
     if(it.hold||(dead.has(it.id)&&!await probe(it))){box.append(el('div','big','⏳ Sắp có'),acts);return;}
     if(!wrap.isConnected)return;
@@ -6145,7 +6228,7 @@ function error312(){
       if(!act({t:'buy',key:C.nextKey(w,it.id),price:p,at:now()}))return close();
       sound('buy');say('Wow! '+(wordOf(it)||'')+'!');close();
       if(it.type==='wear'){wearItem(it,true);after?.();return;}
-      if(screen==='room'){root.querySelector('.c2-sheet')?.remove();deco=true;sel=null;paint();bring(it);}else{after?.();toast('📦 Đã cất vào kho');}});ok.dataset.ok='1';acts.append(ok);}
+      placeAsk(it);});ok.dataset.ok='1';acts.append(ok);}
     box.append(acts);
   }
 
@@ -6177,7 +6260,8 @@ function error312(){
     if(!DB.scope())return false;
     if(!root){root=el('section','castle-v3 c2');root.id='castleV3';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Lâu đài của con');doc.body.append(root);
       let w=0,h=0,t=0;global.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(!root.hidden&&(w!==innerWidth||Math.abs(h-innerHeight)>90)&&!root.querySelector('.c2-ask')){w=innerWidth;h=innerHeight;paint();}},200);});}
-    root.hidden=false;screen=which==='wardrobe'?'wardrobe':'hub';roomId=null;doll.room=null;deco=false;sel=null;undo=[];lit.clear();lastDay=today();paint();void scout();return true;
+    root.hidden=false;screen=which==='wardrobe'?'wardrobe':'hub';roomId=null;doll.room=null;deco=false;sel=null;undo=[];lit.clear();lastDay=today();paint();
+    void Cat.findBase().then(r=>{if(r.changed){dead.clear();scouted=false;wmFrom=null;if(!root.hidden&&!root.querySelector('.c2-ask,.c2-sheet'))paint();}void scout();});return true;
   }
   function close(){if(!root||root.hidden)return;++token;root.hidden=true;root.replaceChildren();room=null;host.exit();}
   // Dữ liệu từ máy khác tới: vẽ lại khi bé không đang làm dở.
@@ -6206,6 +6290,10 @@ function error312(){
       line('Âm thanh lâu đài',...pick([true,false],soundOn(),x=>x?'🔔 Bật':'🔕 Tắt',x=>{try{global.localStorage.setItem('castle2Sound',x?'1':'0');}catch{}}));
       const st={local:'Chỉ lưu trên máy này (bản xem thử, chưa bật Firebase).',loading:'Đang tải dữ liệu…',saving:'Đang lưu…',ok:'Đã đồng bộ với tài khoản.',error:'Chưa đồng bộ được. Dữ liệu vẫn ở trên máy và sẽ tự gửi lại.',denied:'Firebase chưa cho phép lưu castleV2. Cần thêm đoạn Rules mới; dữ liệu vẫn ở trên máy.'}[i.status];
       line('Đồng bộ',el('span',['denied','error'].includes(i.status)?'ca8-warn':'mut',st+(i.pending?' Còn '+i.pending+' thao tác chờ gửi.':'')),...(i.cloud?[btn('','↻ Thử lại','',()=>{DB.retry();draw();})]:[]));
+      line('Thư mục ảnh mới',el('span','mut',Cat.base),btn('','Dán link 1 ảnh',null,()=>{
+        const link=global.prompt('Trong ImageKit, chép URL của một ảnh mới (ví dụ chair_02) rồi dán vào đây:');if(!link)return;
+        if(!Cat.setBase(link)){global.alert('Link phải bắt đầu bằng https://ik.imagekit.io/');return;}
+        dead.clear();scouted=false;wmFrom=null;draw();}));
       const tb=el('table'),hd=el('tr');for(const h of ['Ngày','Sao','Ăn','Tắm','Ngủ','Học','Quà'])hd.append(el('th','',h));tb.append(hd);
       for(let k=0;k<7;k++){const d=C.dayOf(now()-k*864e5),c=v.care?.[d]||{},tr=el('tr');for(const x of [d.slice(8)+'/'+d.slice(5,7),C.starsOn(v,d),...C.CARE.map(y=>c[y]?'✓':''),C.has(v.gift,d)?'🎁':''])tr.append(el('td','',String(x)));tb.append(tr);}
       p.append(tb);
@@ -6226,7 +6314,7 @@ function error312(){
 })(window);
 </script>
 <script type="module">
-const cloud310=true
+const cloud310=!new URLSearchParams(location.search).has('local')
 function localDB312(){
 const fb={},auth={},db={},demoId='preview313'
 const cache37='ea313_map_preview'
@@ -6250,10 +6338,11 @@ async function live312(){
  import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
  import('https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js'),
  import('./firebase-client.js')])
+ if(!settings.cfg?.apiKey||settings.cfg.apiKey.startsWith('DAN_'))throw new Error('NO_API_KEY')
  const fb=app.initializeApp(settings.cfg)
  return {...authSDK,...dbSDK,fb,auth:authSDK.getAuth(fb),db:dbSDK.getDatabase(fb)}
 }
-const {fb,auth,db,ref,get,set,push,remove,update,onAuthStateChanged,signOut,signInWithEmailAndPassword,onValue,runTransaction}=cloud310?await live312().catch(err=>{clearTimeout(boot312);error312();throw err}):localDB312()
+const {fb,auth,db,ref,get,set,push,remove,update,onAuthStateChanged,signOut,signInWithEmailAndPassword,onValue,runTransaction}=cloud310?await live312().catch(err=>{clearTimeout(boot312);error312(err);throw err}):localDB312()
 if(cloud310){
  const m=document.createElement('link');m.rel='manifest';m.href='manifest.json';document.head.append(m)
 }
