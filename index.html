@@ -1562,7 +1562,7 @@ html.low313 #app .guide329:after{opacity:1!important}
 }
 </style>
 <style id="castle-style-v4">
-/* Lâu đài của bé · v4. Scoped so it does not style the existing Búp app. */
+/* My little Castle · v4. Scoped so it does not style the existing Búp app. */
 #castleV3[hidden],#castleV3 [hidden]{display:none!important}
 #castleV3{--cv-ink:#513f61;--cv-muted:#8b7998;--cv-purple:#805ca6;--cv-pink:#e8b8ce;--cv-cream:#fff7f2;--cv-line:#ead9e8;position:fixed;inset:0;z-index:10000;overflow:auto;overscroll-behavior:contain;background:#f6eefa;color:var(--cv-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;isolation:isolate;line-height:1.4}
 #castleV3 *,#castleV3 *::before,#castleV3 *::after{box-sizing:border-box}
@@ -3601,7 +3601,7 @@ function error312(err){
 }
 </script>
 <script id="castle-module-v4">
-/* Lâu đài của bé · T4 · Shared v4 contract. Vanilla JS, no app-private globals.
+/* My little Castle · T4 · Shared v4 contract. Vanilla JS, no app-private globals.
    Public API: Castle.init(host), Castle.open(room), Castle.addStar(eventId),
    Castle.addBox(eventId), Castle.count(). T2 data core preserved; T3 wardrobe and T4 room implemented; T5 not implemented. */
 (function (global) {
@@ -4834,7 +4834,7 @@ function error312(err){
   }
   function kindName(item){return item.kind==='wear'?'Đồ mặc':item.kind==='furniture'?'Đồ đạc':item.kind==='surface'?'Tường / sàn / tiền cảnh':'Trang trí';}
   function ensureRoot(){
-    if(root)return root;root=el('section','castle-v3');root.id='castleV3';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Lâu đài của bé');root.setAttribute('aria-modal','true');document.body.append(root);return root;
+    if(root)return root;root=el('section','castle-v3');root.id='castleV3';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','My little Castle');root.setAttribute('aria-modal','true');document.body.append(root);return root;
   }
   function renderError(text){
     if(!root)return;disposeWardrobe();disposeRoom();root.replaceChildren();const panel=el('div','castle-error-panel');panel.append(el('h2','', 'Không thể mở lâu đài'),el('p','',text),button('castle-button','↩ Quay lại','Quay lại',closeScreen));root.append(panel);
@@ -4846,7 +4846,7 @@ function error312(err){
     failure='';disposeWardrobe();disposeRoom();
     const shell=el('div','castle-shell'+(view==='wardrobe'?' castle-shell--wardrobe':''));const header=el('header','castle-header');
     header.append(button('castle-back','‹','Quay lại',closeScreen));
-    const heading=el('div','castle-heading');heading.append(el('h1','','Lâu đài của bé'));const sub=el('p','castle-catalog-subtitle',view==='wardrobe'?'Phòng thay đồ · ':'Phòng của bé · ');sub.append(el('span','castle-catalog-count',catalog.items.length+' món'));heading.append(sub);header.append(heading);
+    const heading=el('div','castle-heading');heading.append(el('h1','','My little Castle'));const sub=el('p','castle-catalog-subtitle',view==='wardrobe'?'Phòng thay đồ · ':'Phòng của bé · ');sub.append(el('span','castle-catalog-count',catalog.items.length+' món'));heading.append(sub);header.append(heading);
     const stat=el('div','castle-stats');const star=el('div','castle-stat','');star.append(el('strong','castle-star-balance','⭐ '+starBalance(s)),el('small','castle-star-caption','Đã kiếm '+s.stars+' sao'));star.setAttribute('aria-label',starBalance(s)+' sao có thể đổi, tổng '+s.stars+' sao');const gift=button('castle-gift-button','🎁 '+s.boxes,'Mở hộp quà',startGift);gift.disabled=s.boxes===0||remaining(s).length===0;const sync=button('castle-sync-button','↻','Cập nhật vật phẩm',()=>{void refreshCatalog(true,true);});sync.title=catalogSyncText;sync.disabled=catalogSyncBusy;sync.setAttribute('aria-busy',String(catalogSyncBusy));sync.dataset.status=catalogSyncBusy?'checking':'idle';stat.append(star,gift,sync);header.append(stat);shell.append(header);
     const tabs=el('nav','castle-tabs');for(const [v,label] of [['room','🛏 Phòng của bé'],['wardrobe','👗 Phòng thay đồ']]){let b=button('castle-tab'+(view===v?' is-active':''),label,label,()=>{view=v;page=0;wardrobeCategory='all';roomCategory='all';modal=null;message='';renderSafe();});b.setAttribute('aria-pressed',String(view===v));tabs.append(b);}shell.append(tabs);
     if(view==='wardrobe'){
@@ -5111,6 +5111,13 @@ function error312(err){
 .c2k-fit{position:relative;height:100%;aspect-ratio:1/2}.c2k-fit img{position:absolute}
 .c2k-card strong{overflow-wrap:anywhere}.c2k-card p{margin:0}.c2k-bad{color:#a0302a}.c2k-look{color:#8a5200}.c2k-good{color:#226342}
 .c2k-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.c2k-tabs button[aria-pressed=true]{background:#7154a4;color:#fff}
+/* Một hàng chọn danh mục + thung lũng */
+.c2-filters{display:flex;gap:8px;padding:8px;flex:none;align-items:center}
+.c2-filters>.c2-select{flex:1;min-width:0;height:56px;padding:0 10px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:700 16px system-ui;box-shadow:0 3px 0 #e2d2ea}
+#castleV3.c2 .c2-filters button.ico{width:56px;min-width:56px;min-height:56px}
+.c2-valley{background:#cfe8db url("https://ik.imagekit.io/dreamteams/english_adventure/assets/theme/valley.webp") 51% 30%/cover no-repeat}
+#castleV3.c2 .c2-gate{position:absolute;display:block;min-width:0;min-height:0;padding:0;border:0;border-radius:24%;background:none;box-shadow:none}
+.c2-gate span{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;padding:10px 20px;border:3px solid #ffd76a;border-radius:40px;background:#fffdf2;font-weight:800;font-size:clamp(18px,3vmin,30px);white-space:nowrap;animation:c2-pulse 1.6s ease-in-out infinite}
 /* Thỏ chạy quanh bản đồ */
 #app .world313 button.roam{position:absolute;z-index:6;left:8%;top:68%;width:clamp(96px,17vmin,150px);aspect-ratio:1;padding:0;border:0;background:none;box-shadow:none;animation:roam 36s ease-in-out infinite}
 .roam i{display:grid;place-items:center;width:100%;height:100%;font-style:normal;font-size:clamp(56px,11vmin,96px);filter:drop-shadow(0 6px 4px #49306040)}
@@ -5155,6 +5162,8 @@ function error312(err){
 .c2-drawer{grid-column:2;grid-row:2/4;width:min(400px,40vw);min-height:0;display:flex;flex-direction:column;background:#fff9fc;border-left:3px solid var(--line)}
 .c2-drawer>.c2-row{padding:8px;flex:none}
 .c2-drawer .c2-cards{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;padding:8px}
+.c2-drawer:not(.shut){width:min(430px,44vw)}
+@media(orientation:portrait),(max-width:760px){.c2-drawer:not(.shut){width:auto}}
 .c2-drawer.shut{width:84px;justify-content:center;padding:6px}
 #castleV3.c2 .c2-drawer.shut button{flex-direction:column;height:140px;padding:4px;font-size:30px}.c2-drawer.shut small{font-size:14px}
 .c2-confirm{grid-column:1;grid-row:3;justify-content:center;flex-wrap:wrap}
@@ -5900,7 +5909,7 @@ function error312(err){
   function paint(){
     if(!root||root.hidden)return;++token;map();dropOverlays();
     root.className='castle-v3 c2 '+screen+(screen==='room'&&deco?' deco':'')+(screen==='room'&&shopping?' shopping':'');root.replaceChildren();
-    if(screen==='room')drawRoom();else if(screen==='wardrobe')drawWardrobe();else drawHub();
+    if(screen==='room')drawRoom();else if(screen==='wardrobe')drawWardrobe();else if(screen==='valley')drawValley();else drawHub();
     refreshStars();
   }
   function dropOverlays(){root.querySelectorAll('.c2-ask,.c2-sheet').forEach(n=>n.remove());}
@@ -5937,13 +5946,21 @@ function error312(err){
   const HIT={study:[925,405,410,300],bath:[1340,405,425,300],bed:[700,730,415,320],kitchen:[1150,730,390,320],music:[1570,730,420,320],living:[700,1080,605,335],play:[1385,1080,605,335]};
   const VIEW=[510,50,1670,1400];
   const hubItem=id=>map().get(id);
+  function drawValley(){
+    root.append(top('My little Castle',close));
+    const main=el('main','c2-main c2-valley'),hit=btn('c2-gate',undefined,'Vào lâu đài',()=>{say('Welcome to my little castle!');go('hub');});
+    hit.append(el('span','','🏰 My little Castle'));main.append(hit);root.append(main);
+    // Lâu đài đo trên valley.webp (khung 2352×1568): x 895–1466, y 100–722. Tính theo kiểu phủ kín 51% 30% của nền.
+    const k=Math.max(main.clientWidth/2352,main.clientHeight/1568),ox=(main.clientWidth-2352*k)*.51,oy=(main.clientHeight-1568*k)*.3;
+    css(hit,{left:ox+895*k+'px',top:oy+100*k+'px',width:571*k+'px',height:622*k+'px'});
+  }
   function drawHub(){
     const v=V(),gift=giftReady();
-    root.append(top('Lâu đài của con',close));
+    root.append(top('My little Castle',()=>go('valley')));
     const main=el('main','c2-main'),bar=el('nav','c2-bar');root.append(main,bar);hubBar(bar,v,gift);
     main.append(css(el('div','c2-sky'),{backgroundImage:'url("'+sized(hubItem('hub_sky_01'),1400)+'")'}));
     const castle=el('div','c2-castle');main.append(castle,css(el('div','c2-bloom'),{backgroundImage:'url("'+sized(hubItem('hub_front_01'),1400)+'")'}));
-    const k=Math.max(.05,Math.min((main.clientWidth-8)/VIEW[2],(main.clientHeight-8)/VIEW[3])),X=x=>(x-VIEW[0])*k,Y=y=>(y-VIEW[1])*k;
+    const k=Math.max(.05,.86*Math.min((main.clientWidth-8)/VIEW[2],(main.clientHeight-8)/VIEW[3])),X=x=>(x-VIEW[0])*k,Y=y=>(y-VIEW[1])*k;
     css(castle,{width:VIEW[2]*k+'px',height:VIEW[3]*k+'px'});
     const frame=el('img');frame.alt='';frame.draggable=false;frame.src=sized(hubItem('hub_castle_01'),1400);css(frame,{width:2688*k+'px',height:1512*k+'px',left:X(0)+'px',top:Y(0)+'px'});castle.append(frame);
     for(const r of ROOMS){
@@ -6163,6 +6180,12 @@ function error312(err){
     return bar;
   }
 
+  function drop(label,list,cur,pick){
+    const sel=el('select','c2-select');sel.setAttribute('aria-label',label);
+    for(const [id,text] of list){const o=el('option','',text);o.value=id;sel.append(o);}
+    sel.value=cur;sel.addEventListener('change',()=>pick(sel.value));return sel;
+  }
+
   // Đổi xong hoặc lấy từ kho: chọn phòng rồi đặt ngay.
   function goPlace(it,roomTo){
     dropOverlays();shopping=false;pv=null;screen='room';roomId=roomTo;deco=true;sel=null;doll.room=null;paint();bring(it);
@@ -6282,13 +6305,15 @@ function error312(err){
   function shopPanel(){
     const t=el('aside','c2-drawer'+(drawer?'':' shut'));
     if(!drawer){t.append(btn('pri',undefined,'Mở danh sách đồ',()=>{drawer=true;redraw();}));t.firstChild.append(el('span','','🛒'),el('small','','Mở đồ'));return t;}
-    const head=el('div','c2-row');head.append(btn('','👗 Tủ đồ','Mua quần áo',()=>{pv=null;shopping=false;go('wardrobe');}),btn('on','🛋️ Đồ phòng','Đồ phòng',()=>{}),css(el('div'),{flex:'1'}),btn('ico','⇥','Thu gọn danh sách',()=>{drawer=false;redraw();}));
-    const rooms=chips(ROOMS.filter(r=>C.unlocked(V(),r.id)).map(r=>[r.id,r.icon+' '+r.vi]),roomId,id=>{roomId=id;doll.room=null;if(pv)pv.col=null;paint();});
-    const groups=GROUPS.filter(g=>g[0]!=='tudo'),cats=chips([['all','Tất cả'],...groups.map(g=>[g[0],g[1]+' '+g[2]])],shopFilter?null:shopTab,id=>{shopTab=id;shopFilter=null;paint();});
+    const head=el('div','c2-filters'),groups=GROUPS.filter(g=>g[0]!=='tudo');
+    head.append(btn('ico','👗','Sang tủ đồ',()=>{pv=null;shopping=false;go('wardrobe');}),
+      drop('Chọn phòng',ROOMS.filter(r=>C.unlocked(V(),r.id)).map(r=>[r.id,r.icon+' '+r.vi]),roomId,id=>{roomId=id;doll.room=null;if(pv)pv.col=null;page=0;paint();}),
+      drop('Chọn loại đồ',[...(shopFilter?[['care','⭐ Cần dùng']]:[]),['all','🧺 Tất cả'],...groups.map(g=>[g[0],g[1]+' '+g[2]])],shopFilter?'care':(groups.some(g=>g[0]===shopTab)?shopTab:'all'),id=>{shopTab=id;shopFilter=null;paint();}),
+      btn('ico','⇥','Thu gọn danh sách',()=>{drawer=false;redraw();}));
     const v=V(),bal=C.balance(v),rank=it=>waiting(it)?2:C.priceOf(v,it)<=bal?0:1;
     const use=shopFilter||(it=>shopTab==='all'||shopTab==='tudo'||groupOf(it)===shopTab);
     const list=Cat.all().filter(it=>it.type!=='hub'&&it.type!=='wear'&&!it.starter&&use(it)).sort((a,b)=>rank(a)-rank(b)||C.priceOf(v,a)-C.priceOf(v,b)||a.id.localeCompare(b.id));
-    t.append(head,rooms,cats,lazyCards(list,it=>{const b=card(it,async x=>{if(x.hold||(dead.has(x.id)&&!await probe(x)))return toast('⏳ Món này sắp có nhé!');preview(x);});if(pv?.it.id===it.id)b.classList.add('trying');return b;}));
+    t.append(head,lazyCards(list,it=>{const b=card(it,async x=>{if(x.hold||(dead.has(x.id)&&!await probe(x)))return toast('⏳ Món này sắp có nhé!');preview(x);});if(pv?.it.id===it.id)b.classList.add('trying');return b;}));
     return t;
   }
   function confirmBar(){
@@ -6374,8 +6399,9 @@ function error312(err){
     else bag.append(el('p','','👆 Chạm vào món đồ để mặc thử'));
     fit.append(mir,bag);
     const group=WGROUPS.find(g=>g[0]===wearTab)||WGROUPS[0];
-    panel.append(chips(WGROUPS.map(g=>[g[0],g[1]]),group[0],id=>{wearTab=id;wearSub='all';page=0;paint();}));
-    if(group[2]?.length>1)panel.append(chips([['all','Tất cả'],...group[2].map(x=>[x,WNAME[x]])],wearSub,id=>{wearSub=id;page=0;paint();}));
+    const filters=el('div','c2-filters');panel.append(filters);
+    filters.append(drop('Chọn nhóm đồ',WGROUPS.map(g=>[g[0],g[1]]),group[0],id=>{wearTab=id;wearSub='all';page=0;paint();}));
+    if(group[2]?.length>1)filters.append(drop('Chọn loại',[['all','Tất cả loại'],...group[2].map(x=>[x,WNAME[x]])],wearSub,id=>{wearSub=id;page=0;paint();}));
     const rank=it=>waiting(it)?2:owns(it)?1:0;
     const list=all.filter(it=>(!group[2]||group[2].includes(it.slot))&&(wearSub==='all'||it.slot===wearSub)&&(wearView!=='mine'||owns(it))&&(wearView!=='try'||trial[it.slot]===it.id)).sort((a,b)=>rank(a)-rank(b));
     const grid=el('div','c2-grid2'),pager=el('div','c2-pager');panel.append(grid,pager);
@@ -6397,9 +6423,9 @@ function error312(err){
   }
   function open(which='room'){
     if(!DB.scope())return false;
-    if(!root){root=el('section','castle-v3 c2');root.id='castleV3';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Lâu đài của con');doc.body.append(root);
+    if(!root){root=el('section','castle-v3 c2');root.id='castleV3';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','My little Castle');doc.body.append(root);
       let w=0,h=0,t=0;global.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(!root.hidden&&(w!==innerWidth||Math.abs(h-innerHeight)>90)&&!root.querySelector('.c2-ask')){w=innerWidth;h=innerHeight;paint();}},200);});}
-    root.hidden=false;screen=which==='wardrobe'?'wardrobe':'hub';roomId=null;doll.room=null;deco=false;sel=null;undo=[];trial={};shopping=false;pv=null;wearView='shop';lit.clear();lastDay=today();paint();
+    root.hidden=false;screen=which==='wardrobe'?'wardrobe':'valley';roomId=null;doll.room=null;deco=false;sel=null;undo=[];trial={};shopping=false;pv=null;wearView='shop';lit.clear();lastDay=today();paint();
     void Cat.findBase().then(r=>{if(r.changed){dead.clear();scouted=false;wmFrom=null;if(!root.hidden&&!root.querySelector('.c2-ask,.c2-sheet'))paint();}void scout();});return true;
   }
   function close(){if(!root||root.hidden)return;++token;root.hidden=true;root.replaceChildren();room=null;host.exit();}
@@ -6420,7 +6446,7 @@ function error312(err){
   // ---- Khu vực phụ huynh ----
   function mountParent(node){
     const draw=()=>{
-      if(!node.isConnected)return;if(!DB.scope()){node.replaceChildren(el('h2','','Lâu đài của con'),el('p','','Chọn hồ sơ bé rồi mở lại khu vực phụ huynh.'));return;}
+      if(!node.isConnected)return;if(!DB.scope()){node.replaceChildren(el('h2','','My little Castle'),el('p','','Chọn hồ sơ bé rồi mở lại khu vực phụ huynh.'));return;}
       const v=V(),i=DB.info(),p=el('div','c2p'),t=today(),line=(title,...n)=>{const l=el('div','line');l.append(el('strong','',title),...n);p.append(l);};
       const pick=(vals,cur,label,fn)=>vals.map(x=>{const b=btn('',label(x),'',()=>{fn(x);draw();});b.setAttribute('aria-pressed',String(x===cur));return b;});
       line('Sao còn: '+C.balance(v),el('span','mut','Hôm nay '+C.starsOn(v,t)+'/'+C.capOn(v,t)+' sao · '+Object.keys(v.owned||{}).filter(k=>!k.startsWith('room_')).length+' món · '+ROOMS.filter(r=>C.unlocked(v,r.id)).length+'/7 phòng'));
@@ -6437,7 +6463,7 @@ function error312(err){
       for(let k=0;k<7;k++){const d=C.dayOf(now()-k*864e5),c=v.care?.[d]||{},tr=el('tr');for(const x of [d.slice(8)+'/'+d.slice(5,7),C.starsOn(v,d),...C.CARE.map(y=>c[y]?'✓':''),C.has(v.gift,d)?'🎁':''])tr.append(el('td','',String(x)));tb.append(tr);}
       p.append(tb);
       const l=C.layout(v,map()).rooms,rs=ROOMS.filter(r=>l[r.id].length);if(rs.length)line('Cất đồ của một phòng về kho',...rs.map(r=>btn('',r.icon+' '+r.vi+' ('+l[r.id].length+')','',()=>{if(global.confirm('Cất tất cả đồ trong '+r.vi+' về kho? Không mất món nào.')){act(...C.layout(V(),map()).rooms[r.id].map(x=>({t:'stow',room:r.id,uid:x.uid,at:now()})));draw();}})));
-      node.replaceChildren(el('h2','','Lâu đài của con'),p);
+      node.replaceChildren(el('h2','','My little Castle'),p);
     };
     const off=DB.on(()=>node.isConnected?draw():off());draw();
   }
@@ -8133,7 +8159,7 @@ const lands=[
  ['listen','Listen & Tap','s2','bunny','butterfly','🔊'],
  ['speak','Look & Say','s3','princess','apple','🎤'],
  ['sequence','Connect','s4','bigDuck','littleDuck','🧩'],
- ['album','Lâu đài của bé','s5','chest','star','🏰'],
+ ['album','My little Castle','s5','chest','star','🏰'],
  ['story','Magic Garden','s3','tree','basket','✨']
 ]
 function artPanel(id){
@@ -8164,10 +8190,10 @@ function vSummary(){
  const done=s.pops===34
  return `<div class="wrap fit sum prize37">
  <header class="prizeHead"><div>${mascotBadgeHTML(curProf()?.mascot||'princess','58px')}</div><div><h1>${done?'You did it!':'Great job, '+esc(curProf()?.name||'friend')+'!'}</h1><div class="sum-hint">${done?'Your stickers':'Pop the bubbles!'}</div></div>
- ${prize39(s)}<button class="haul" data-act="goalbum" aria-label="Lâu đài của bé">⭐ <span id="wonCount" data-castle-stars>${castleCountT5().stars}</span></button></header>
+ ${prize39(s)}<button class="haul" data-act="goalbum" aria-label="My little Castle">⭐ <span id="wonCount" data-castle-stars>${castleCountT5().stars}</span></button></header>
  <section id="lake" aria-label="Bubble garden"><img class="lake371" data-art371="reward.pond" alt=""><div id="wave37"></div><div id="prizes37" hidden></div></section>
  <div class="trail37">${lane330()}<progress hidden id="bubbleProgress" max="34" value="${s.pops}"></progress><span id="bubbleCount">${s.pops} / 34</span></div>
- <div class="row sum-bar"><button class="mint" data-act="replaymode">↻ Play Again</button><button class="gold" data-act="${s.dress327?'closet38':'goalbum'}">${s.dress327?'👗 Phòng thay đồ':'🏰 Lâu đài của bé'}</button><button data-act="gohome">⌂ Home</button></div></div>`
+ <div class="row sum-bar"><button class="mint" data-act="replaymode">↻ Play Again</button><button class="gold" data-act="${s.dress327?'closet38':'goalbum'}">${s.dress327?'👗 Phòng thay đồ':'🏰 My little Castle'}</button><button data-act="gohome">⌂ Home</button></div></div>`
 }
 function showHaul(open){
  if(S.sess?.pops===34)open=true
@@ -8858,7 +8884,7 @@ function gateBox(){
 }
 
 /* V2: local artwork, existing mascot and sticker assets; no new external dependencies. */
-const V2_PLACES=[['learn','Word Castle','Read a Story','🏰','castle'],['listen','Rescue Station','Listen & Tap','🚁','rescue'],['speak','Princess Stage','Look & Say','🎤','stage'],['sequence','Connect the Pictures','Connect & Learn','🦋','garden'],['album','Doll Castle','Lâu đài của bé','🏰','palace']];
+const V2_PLACES=[['learn','Word Castle','Read a Story','🏰','castle'],['listen','Rescue Station','Listen & Tap','🚁','rescue'],['speak','Princess Stage','Look & Say','🎤','stage'],['sequence','Connect the Pictures','Connect & Learn','🦋','garden'],['album','Doll Castle','My little Castle','🏰','palace']];
 // Four daily themes. Calendar day is computed in Viet Nam (UTC+7), independent of reloads.
 const DAILY_KINGDOMS=[{"name": "Land", "url": "https://ik.imagekit.io/dreamteams/english_adventure/assets/theme/land.webp", "rects": [[3, 16, 28, 39], [36, 4, 28, 48], [71, 20, 27, 35], [6, 56, 33, 40], [61, 55, 29, 41]]}, {"name": "Sky", "url": "https://ik.imagekit.io/dreamteams/english_adventure/assets/theme/sky.webp", "rects": [[3, 14, 30, 51], [35, 2, 30, 61], [69, 20, 28, 46], [19, 63, 29, 36], [54, 59, 25, 40]]}, {"name": "Ocean", "url": "https://ik.imagekit.io/dreamteams/english_adventure/assets/theme/ocean.webp", "rects": [[3, 14, 30, 44], [35, 2, 30, 53], [68, 20, 29, 38], [9, 59, 34, 39], [56, 56, 32, 42]]}, {"name": "Jungle", "url": "https://ik.imagekit.io/dreamteams/english_adventure/assets/theme/jungle.webp", "rects": [[7, 20, 25, 40], [38, 3, 28, 59], [71, 24, 22, 32], [14, 60, 28, 35], [64, 56, 23, 40]]}];
 const KINGDOM_ORDER=['rescue','castle','stage','garden','palace'];
@@ -8911,7 +8937,7 @@ function vHome(){
  </div><div class="rim313"></div></div>
  <div class="nav313"><button data-act="kingdom312" aria-label="Royal Kingdom">⌂</button></div>
   ${roamBunny()}
- <div class="nav313 end313"><button data-act="goalbum" aria-label="Lâu đài của bé">⭐ <span data-castle-stars>${castleCountT5().stars}</span></button><button id="lockBtn" data-act="gate" aria-label="Phụ huynh">🔒</button></div>
+ <div class="nav313 end313"><button data-act="goalbum" aria-label="My little Castle">⭐ <span data-castle-stars>${castleCountT5().stars}</span></button><button id="lockBtn" data-act="gate" aria-label="Phụ huynh">🔒</button></div>
  <div class="short326">${V2_PLACES.map(([id,title,sub,icon])=>`<button data-act="place313" data-m="${id}"><b>${icon}</b>${id==='learn'?title:sub}</button>`).join('')}<button data-act="magicGarden"><b>🐇</b>Magic Garden</button></div>
  </main>${S.gate?gateBox():''}`
 }
@@ -11918,7 +11944,7 @@ const TABS=[
   ['words','📚 Từ vựng'],
   ['import','📥 Nhập dữ liệu'],
   ['stickers','⭐ Quản lý My Stickers'],
-  ['castle2','👑 Lâu đài của con'],
+  ['castle2','👑 My little Castle'],
   ['castleAssets','🏰 Tài nguyên lâu đài'],
   ['castleCheck','🔍 Kiểm tra ảnh'],
   ['ipad','⚙️ Offline & iPad'],
